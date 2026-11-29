@@ -57,6 +57,8 @@
         </div>
     </section>
 
+    <div class="intro-fade" aria-hidden="true"></div>
+
     <header class="site-header">
         <div class="site-id">
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
@@ -66,7 +68,6 @@
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="play.html">Play</a>
             <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
             <p class="header-status" data-status>It's late in London, so I'm probably prototyping, testing, or figuring something out.</p>
         </nav>
@@ -74,9 +75,36 @@
 
     <div class="shell is-solo" id="work">
         <main>
-            <h2 class="visually-hidden">Work</h2>
+            <section class="section-hero">
+                <h2 class="section-title">Projects</h2>
+                <!-- <p class="section-intro">
+                    Things I've shipped, and the thinking behind them. Start with <strong>what's live right now,</strong>
+                    then the case studies walk through <strong>the research, the decisions I made,</strong>
+                    and <strong>what changed once it was live.</strong>
+                </p> -->
+            </section>
 
             <ul class="project-grid">
+                <li data-category="built">
+                    <a class="card" href="https://dedrox2k.github.io/dedrox/airpaste.html" target="_blank" rel="noopener">
+                        <div class="card-media">
+                            <img src="images/proj-1.png" alt="AirPaste canvas with pinned images, notes and links" width="437" height="437" loading="eager" decoding="async">
+                            <span class="card-badge arrow-out">Try the beta</span>
+                            <ul class="tags"><li data-category="built">Personal project</li><li>Desktop app</li><li>Beta</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">AirPaste</h3><p class="card-desc">A local-first canvas for people who think in pictures</p></div>
+                    </a>
+                </li>
+                <li data-category="built">
+                    <a class="card" href="https://www.listenr.in/" target="_blank" rel="noopener">
+                        <div class="card-media">
+                            <img src="images/proj-2.png" alt="Listenr website homepage" width="437" height="437" loading="eager" decoding="async">
+                            <span class="card-badge arrow-out">listenr.in</span>
+                            <ul class="tags"><li data-category="built">Web</li><li>Backend</li><li>Live</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Listenr</h3><p class="card-desc">Building and running the website and backend behind Listenr</p></div>
+                    </a>
+                </li>
                 <li data-category="case">
                     <a class="card" href="databridge.html">
                         <div class="card-media is-contain">
@@ -137,11 +165,6 @@
         </main>
     </div>
 
-    <nav class="dock" aria-label="Sections">
-        <a class="dock-item" href="./" data-dock="home" aria-current="page">Home</a>
-        <a class="dock-item" href="live.html" data-dock="live">Live Projects</a>
-        <a class="dock-item" href="about.html" data-dock="about">About Me</a>
-    </nav>
 
     <script src="site.js" defer></script>
 </body>

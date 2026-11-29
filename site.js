@@ -715,7 +715,8 @@
             // on the home page the header sits under the full-screen intro, so it
             // only starts hiding once it has actually stuck to the top
             var intro = document.querySelector(".intro");
-            var start = intro ? intro.offsetHeight : 0;
+            var fade = document.querySelector(".intro-fade");
+            var start = intro ? intro.offsetHeight + (fade ? fade.offsetHeight : 0) : 0;
             var hide = dy > 0 && y > start + header.offsetHeight;
             header.classList.toggle("is-hidden", hide);
             lastY = y;
@@ -1387,6 +1388,7 @@
         var rows = [["?", "Show this list"]];
         if (hasSide) rows.push(["[", "Show or hide the side panel"]);
         if (hasRead) rows.push(["T", "Switch between Full and TL;DR"]);
+        rows.push(["1 2 3", "Projects, Play, About"]);
         if (isCase) rows.push(["N", "Next case study"], ["P", "Previous case study"], ["← →", "Previous / next image in the viewer"]);
         rows.push(["L", "Lights on or off"], ["Esc", "Close any panel or viewer"]);
 
@@ -2137,40 +2139,215 @@
     })();
     // #endregion highlighter
 
-    /* ---------- Dock (bottom nav): Home / Live Projects / About Me ----------
-       Plain links; each page marks its own item with aria-current. While the
-       home intro is on screen the dock shrinks and peeks up from the bottom edge. */
-    (function () {
-        var dock = document.querySelector(".dock");
-        if (!dock) return;
-        document.body.classList.add("has-dock");
-        var intro = document.querySelector(".intro");
-        if (!intro) return;
-        function sync() {
-            dock.classList.toggle("is-peek", window.scrollY < intro.offsetHeight * .5);
+    /* ---------- Page transitions: a quick fade between pages ----------
+       Browsers with cross-document view transitions do it in CSS
+       (@view-transition in site.css), and the dock keeps its place across the
+       swap. Elsewhere, internal links fade the page out before leaving. */
+    var nativePageTransitions = "PageRevealEvent" in window;
+    function pageGo(href) {
+        if (nativePageTransitions || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            location.href = href;
+            return;
         }
-        window.addEventListener("scroll", sync, { passive: true });
-        window.addEventListener("resize", sync);
-        sync();
+        document.documentElement.classList.add("is-leaving");
+        setTimeout(function () { location.href = href; }, 180);
+    }
+    (function () {
+        window.addEventListener("pageshow", function () { document.documentElement.classList.remove("is-leaving"); });
+        if (nativePageTransitions) return;
+        document.addEventListener("click", function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var a = e.target.closest && e.target.closest("a[href]");
+            if (!a || a.target || a.hasAttribute("download")) return;
+            var url = new URL(a.href, location.href);
+            if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+            if (url.pathname === location.pathname && url.search === location.search) return; // same page / hash link
+            e.preventDefault();
+            pageGo(url.href);
+        });
     })();
 
-    /* ---------- Intro: the dither strip eases away as you leave the intro ---------- */
+    /* ---------- Dock (bottom nav): Projects / Play / About ----------
+       Built here so every page gets the same one (case studies keep their own
+       side panel, so they get the shortcuts but not the dock). Keys 1 2 3 jump
+       between the three; the first time someone sees the dock it shows the key
+       caps and a one-line hint, then never again. */
     (function () {
+        var TABS = [
+            { key: "1", id: "cases", label: "Projects", href: "./#work", // lands on the grid, not the intro
+                icon: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
+            { key: "2", id: "play", label: "Play", href: "play.html",
+                icon: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>' },
+            { key: "3", id: "about", label: "About", href: "about.html",
+                icon: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.1-3.6 3.8-5.5 7-5.5s5.9 1.9 7 5.5"/>' }
+        ];
+        var path = location.pathname.split("/").pop() || "index.html";
+        var current = /^play/.test(path) ? "play" : /^about/.test(path) ? "about" : /^(index\.html)?$/.test(path) ? "cases" : "";
+        var isCase = !!document.querySelector(".case-body");
+
+        function go(tab) {
+            if (tab.id === current) {
+                // already here: on the home page jump to the grid, elsewhere to the top
+                var y = homeIntro ? projectsTop() : 0;
+                window.scrollTo({ top: y, behavior: "smooth" });
+                return;
+            }
+            track("Dock", { item: tab.id, via: "key" });
+            pageGo(tab.href);
+        }
+        document.addEventListener("keydown", function (e) {
+            if (!plainKey(e) || e.repeat) return;
+            var t = e.target;
+            if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+            if (document.querySelector("dialog[open]")) return;
+            for (var i = 0; i < TABS.length; i++) {
+                if (TABS[i].key === e.key) { e.preventDefault(); dismissHint(); go(TABS[i]); return; }
+            }
+        });
+
+        var dock = null, hint = null, hintTimer = 0;
+        function dismissHint() {
+            if (!dock || !dock.classList.contains("is-hint")) return;
+            clearTimeout(hintTimer);
+            dock.classList.remove("is-hint");
+        }
+        if (isCase) return;
+
+        dock = document.createElement("nav");
+        dock.className = "dock";
+        dock.setAttribute("aria-label", "Sections");
+        dock.innerHTML = '<p class="dock-hint" aria-hidden="true">Tip: press <b>1</b> <b>2</b> <b>3</b> to jump between pages</p>' +
+            TABS.map(function (t) {
+                return '<a class="dock-item" href="' + t.href + '" data-dock="' + t.id + '" aria-keyshortcuts="' + t.key + '"' +
+                    (t.id === current ? ' aria-current="page"' : "") + ">" +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + "</svg>" +
+                    "<span class=\"dock-label\">" + t.label + "</span>" +
+                    '<kbd class="dock-key" aria-hidden="true">' + t.key + "</kbd></a>";
+            }).join("");
+        document.body.appendChild(dock);
+        document.body.classList.add("has-dock");
+        hint = dock.querySelector(".dock-hint");
+        dock.addEventListener("click", function (e) {
+            var a = e.target.closest(".dock-item");
+            if (!a) return;
+            dismissHint();
+            if (a.getAttribute("data-dock") === current) {
+                e.preventDefault();
+                go({ id: current });
+            }
+        });
+
+        // first sighting: show the key caps + hint once the dock is actually on
+        // screen (on the home page that's after leaving the intro)
+        var seen = false;
+        try { seen = localStorage.getItem("dockHint") === "1"; } catch (e) { }
+        if (seen || window.matchMedia("(pointer: coarse)").matches) return;
+        function maybeShow() {
+            if (homeIntro && window.scrollY < projectsTop() * .6) return; // still on the intro
+            window.removeEventListener("scroll", maybeShow);
+            try { localStorage.setItem("dockHint", "1"); } catch (e) { }
+            setTimeout(function () {
+                dock.classList.add("is-hint");
+                hintTimer = setTimeout(dismissHint, 7000);
+            }, 500);
+        }
+        window.addEventListener("scroll", maybeShow, { passive: true });
+        requestAnimationFrame(maybeShow);
+    })();
+
+    /* ---------- Home intro: hero state, word-by-word drop-in, dither fade ----------
+       While the intro is on screen <body> gets .on-hero, which hides the dock and
+       the accessibility button. Positions: 0 = intro, projectsTop() = the work
+       grid; the white-to-grey band between them is never a resting place. */
+    var homeIntro = document.querySelector(".intro");
+    var homeFade = document.querySelector(".intro-fade");
+    function projectsTop() {
+        return homeIntro ? homeIntro.offsetHeight + (homeFade ? homeFade.offsetHeight : 0) : 0;
+    }
+    (function () {
+        if (!homeIntro) return;
+        // ./#work (the Projects tab from another page) opens straight onto the grid,
+        // with the dock already in place rather than fading in again
+        if (location.hash === "#work") {
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            window.scrollTo({ top: projectsTop(), behavior: "instant" });
+        }
         var strip = document.querySelector(".intro-dither");
-        var intro = document.querySelector(".intro");
-        if (!strip || !intro) return;
         var ticking = false;
         function update() {
             ticking = false;
-            var p = Math.min(1, Math.max(0, window.scrollY / (intro.offsetHeight * .6)));
-            var e = 1 - Math.pow(1 - p, 3); // ease-out
-            strip.style.opacity = String(1 - e);
-            strip.style.transform = "translateY(" + (-e * 100) + "%)";
+            var y = window.scrollY, top = projectsTop();
+            document.body.classList.toggle("on-hero", y < top * .6);
+            if (strip) {
+                var p = Math.min(1, Math.max(0, y / (top * .5)));
+                var e = 1 - Math.pow(1 - p, 3); // ease-out
+                strip.style.opacity = String(1 - e);
+                strip.style.transform = "translateY(" + (-e * 100) + "%)";
+            }
         }
         window.addEventListener("scroll", function () {
             if (!ticking) { ticking = true; requestAnimationFrame(update); }
         }, { passive: true });
+        window.addEventListener("resize", update);
         update();
+    })();
+
+    // Words drop in one after another. Links and chips drop as one piece;
+    // serif / bold spans are split so their words keep the rhythm.
+    (function () {
+        if (!homeIntro) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "reduce";
+        if (reduce) return;
+        var i = 0, STEP = 26;
+        function wrap(node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+                if (n.nodeType === 3) {
+                    var parts = n.textContent.split(/(\s+)/);
+                    var frag = document.createDocumentFragment();
+                    // punctuation straight after a link ("Aircards,") must not wrap away from it
+                    var prev = n.previousSibling;
+                    if (parts[0] && /^[,.;:!?)]/.test(parts[0]) && prev && prev.nodeType === 1 && prev.classList.contains("w")) {
+                        var glue = document.createElement("span");
+                        glue.className = "w-glue";
+                        node.insertBefore(glue, prev);
+                        glue.appendChild(prev);
+                        var pw = document.createElement("span");
+                        pw.className = "w";
+                        pw.style.setProperty("--d", prev.style.getPropertyValue("--d"));
+                        pw.textContent = parts.shift();
+                        glue.appendChild(pw);
+                    }
+                    parts.forEach(function (p) {
+                        if (!p) return;
+                        if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+                        var s = document.createElement("span");
+                        s.className = "w";
+                        s.style.setProperty("--d", (i++ * STEP) + "ms");
+                        s.textContent = p;
+                        frag.appendChild(s);
+                    });
+                    n.parentNode.replaceChild(frag, n);
+                } else if (n.nodeType === 1) {
+                    if (n.tagName === "A" || n.tagName === "BR" || n.classList.contains("chip")) {
+                        if (n.tagName !== "BR") {
+                            n.classList.add("w");
+                            n.style.setProperty("--d", (i++ * STEP) + "ms");
+                        }
+                    } else {
+                        wrap(n);
+                    }
+                }
+            });
+        }
+        var title = homeIntro.querySelector(".intro-title");
+        if (title) wrap(title);
+        // the figure lands just after the headline
+        var fig = homeIntro.querySelector(".intro-figure");
+        if (fig) fig.style.setProperty("--d", (i * STEP + 60) + "ms");
+        i += 6;
+        homeIntro.querySelectorAll(".intro-lede, .intro-now").forEach(wrap);
+        homeIntro.classList.add("is-words");
     })();
 
     /* ---------- Custom page scrollbar: a slim, soft thumb that shows while scrolling ---------- */
@@ -2248,30 +2425,45 @@
         render();
     })();
 
-    /* ---------- Intro: one scroll gesture snaps between the intro and the work grid ---------- */
+    /* ---------- Home: one scroll gesture snaps between the intro and the work grid ----------
+       Anywhere between 0 and projectsTop() is the transition band: a gesture there
+       always finishes at one end, and if the page comes to rest inside it (a
+       scrollbar drag, restored scroll, a stray trackpad flick) it settles to the
+       nearer end. */
     (function () {
-        var intro = document.querySelector(".intro");
-        var work = document.getElementById("work");
-        if (!intro || !work) return;
-        var busy = false;
+        if (!homeIntro) return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        if (!location.hash) window.scrollTo(0, 0);
+        var busy = false, restTimer = 0;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        function workTop() { return intro.offsetHeight; } // header is sticky right under the intro
         function go(y) {
             busy = true;
+            clearTimeout(restTimer);
             window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-            setTimeout(function () { busy = false; }, reduce ? 50 : 900);
+            setTimeout(function () { busy = false; settle(); }, reduce ? 60 : 850);
         }
+        function inBand(y) { return y > 1 && y < projectsTop() - 1; }
         // returns true if it handled the gesture
         function step(dir) {
-            var y = window.scrollY, top = workTop();
-            if (dir > 0 && y < top - 4) { go(top); return true; }
-            if (dir < 0 && y > 0 && y <= top + 4) { go(0); return true; }
+            var y = window.scrollY, top = projectsTop();
+            if (dir > 0 && y < top - 1) { go(top); return true; }
+            if (dir < 0 && y > 1 && y <= top + 1) { go(0); return true; }
             return false;
         }
+        function settle() {
+            if (busy) return;
+            var y = window.scrollY, top = projectsTop();
+            if (inBand(y)) go(y < top / 2 ? 0 : top);
+        }
+        window.addEventListener("scroll", function () {
+            clearTimeout(restTimer);
+            restTimer = setTimeout(settle, 160);
+        }, { passive: true });
         window.addEventListener("wheel", function (e) {
             if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-            if (busy) { if (window.scrollY < workTop() + 4) e.preventDefault(); return; }
-            if (Math.abs(e.deltaY) < 4) return;
+            var y = window.scrollY, top = projectsTop();
+            if (busy) { if (y < top + 1) e.preventDefault(); return; }
+            if (Math.abs(e.deltaY) < 2) { if (y < top - 1) e.preventDefault(); return; }
             if (step(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
         }, { passive: false });
         var ty = null;
@@ -2279,9 +2471,9 @@
         window.addEventListener("touchmove", function (e) {
             if (ty === null) return;
             var dy = ty - e.touches[0].clientY;
-            var y = window.scrollY, top = workTop();
-            // hold the page still while inside the intro, then snap on release
-            if ((dy > 0 && y < top - 4) || (dy < 0 && y > 0 && y <= top + 4)) e.preventDefault();
+            var y = window.scrollY, top = projectsTop();
+            // hold the page still inside the intro / band, then snap on release
+            if ((dy > 0 && y < top - 1) || (dy < 0 && y > 1 && y <= top + 1)) e.preventDefault();
         }, { passive: false });
         window.addEventListener("touchend", function (e) {
             if (ty === null) return;
@@ -2293,7 +2485,7 @@
             if (busy || !plainKey(e)) return;
             var t = e.target;
             if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-            var dir = { ArrowDown: 1, PageDown: 1, " ": e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+            var dir = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1, Home: -1 }[e.key];
             if (dir && step(dir)) e.preventDefault();
         });
     })();

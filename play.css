@@ -15,28 +15,16 @@
 }
 
 /* ---------- Index ---------- */
+/* same 75% measure as the home and live grids, so cards stay compact and readable */
 .play {
-    max-width: 1440px;
+    width: 75%;
     margin: 0 auto;
-    padding: 48px calc(var(--gutter) + 32px) 40px var(--gutter);
+    padding: 48px 0 140px;
 }
-.play-hero { max-width: 760px; margin-bottom: 64px; }
-.play-title {
-    margin: 0 0 20px;
-    font-size: clamp(48px, 6vw, 96px);
-    font-weight: 400;
-    letter-spacing: -.035em;
-    line-height: 1;
+@media (max-width: 700px) {
+    .play { width: auto; padding-inline: var(--gutter); }
 }
-.play-intro {
-    margin: 0;
-    font-size: clamp(18px, 1.6vw, 24px);
-    line-height: 1.45;
-    letter-spacing: -.01em;
-    color: var(--ink-2);
-    text-wrap: pretty;
-}
-.play-intro strong { font-weight: 400; color: var(--ink); }
+/* .play-hero / .play-title / .play-intro are the shared section hero in site.css */
 .play-grid { margin-bottom: 96px; }
 .play-footer { border-top: 1px solid var(--line); }
 

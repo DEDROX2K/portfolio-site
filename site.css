@@ -1183,25 +1183,27 @@ a:hover kubai-icon { color: var(--ink); }
     z-index: 40;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 24px;
+    height: 24px;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-sm);
     background: var(--ink);
     color: var(--on-ink);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
     cursor: pointer;
-    transition: transform var(--fast) var(--ease);
+    transition: transform var(--fast) var(--ease), opacity var(--slow) var(--ease), visibility 0s;
 }
+/* keeps a comfortable 40px hit area around the small button */
+.a11y-btn::before { content: ""; position: absolute; inset: -8px; }
 .a11y-btn:active { transform: scale(.96); }
-.a11y-btn kubai-icon { color: var(--on-ink); width: 24px; height: 24px; }
+.a11y-btn kubai-icon { color: var(--on-ink); width: 14px; height: 14px; }
 
 .a11y-panel {
     position: fixed;
     right: 20px;
-    bottom: 80px;
+    bottom: 56px;
     z-index: 41;
     width: min(340px, calc(100vw - 40px));
     max-height: calc(100vh - 100px);
@@ -3658,7 +3660,6 @@ kbd {
     --dock-item: rgba(255, 255, 255, .07);
     --dock-item-hover: rgba(255, 255, 255, .13);
     --dock-on: #f4f4f5;
-    --intro-bg: var(--bg);
     --thumb: rgba(255, 255, 255, .3);
     --thumb-hover: rgba(255, 255, 255, .5);
 }
@@ -3692,6 +3693,14 @@ kbd {
     position: relative;
     min-height: 100svh;
     background: var(--intro-bg);
+    /* the intro is always a white page, whatever the reading theme */
+    color-scheme: light;
+    --ink: #171717;
+    --ink-2: #4f4f52;
+    --muted: #6e6e73;
+    --surface: #f0f0f1;
+    --line: rgba(23, 23, 23, .1);
+    color: var(--ink);
     display: grid;
     place-items: center;
     padding: clamp(56px, 8vh, 96px) var(--gutter) clamp(72px, 10vh, 112px);
@@ -3720,7 +3729,7 @@ kbd {
 .intro-title {
     margin: 0;
     font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.24;
     letter-spacing: -.015em;
     animation: intro-in 900ms var(--ease) both;
@@ -3731,7 +3740,7 @@ kbd {
 .intro-figure {
     /* margin: clamp(20px, 5vh, 56px) 0 clamp(20px, 5vh, 56px); */
     width: clamp(200px, min(22vw, 40vh), 400px);
-    animation: intro-rise 900ms var(--ease) 120ms backwards; /* backwards: once done, no transform is left to isolate the multiply blend */
+    animation: intro-rise 700ms var(--ease) var(--d, 120ms) backwards; /* backwards: once done, no transform is left to isolate the multiply blend */
 }
 .intro-figure img {
     width: 100%;
@@ -3740,10 +3749,6 @@ kbd {
     mix-blend-mode: multiply;
     user-select: none;
     -webkit-user-drag: none;
-}
-:root:is([data-theme="dark"], [data-theme="oled"], [data-theme="slate"]) .intro-figure img {
-    mix-blend-mode: normal;
-    border-radius: var(--r-card);
 }
 
 .intro-lede {
@@ -3812,13 +3817,12 @@ kbd {
 /* ---------- Work grid without the side panel ---------- */
 .shell.is-solo {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 1440px;
+    width: 75%;
+    max-width: none;
     margin-inline: auto;
-    padding: 24px var(--gutter) 140px;
+    padding: 32px 0 140px;
 }
 .is-solo .project-grid {
-    max-width: 1360px;
-    margin-inline: auto;
     gap: clamp(40px, 4vw, 64px) clamp(20px, 2.4vw, 40px);
 }
 .is-solo .card-media { border-radius: var(--r-card); }
@@ -3850,69 +3854,154 @@ kbd {
     color: var(--muted);
 }
 
-.page-intro { max-width: 1360px; margin: 0 auto 40px; }
-.page-intro h1 { margin: 0; font-size: clamp(28px, 2.5vw, 44px); font-weight: 400; letter-spacing: -.015em; line-height: 1.2; }
-.page-intro p { margin: 12px 0 0; max-width: 56ch; font-size: clamp(15px, 1.1vw, 18px); color: var(--muted); }
 
-/* ---------- Dock (bottom nav) ---------- */
+/* ---------- Dock (bottom nav, built by site.js) ----------
+   A small floating toolbar. Each tab is an icon + label; the current one is a
+   dark full pill, the others are quiet squircles that pick up a fill on hover.
+   The first time it's seen, key caps slide out beside each label and a hint
+   bubble floats above, then both tuck away for good. */
 .dock {
     position: fixed;
     left: 50%;
     bottom: max(16px, env(safe-area-inset-bottom));
     z-index: 35;
     display: flex;
-    gap: 3px;
-    padding: 3px;
-    border-radius: var(--r-lg);
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--r-xl);
     background: var(--dock-bg);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .06);
     transform: translateX(-50%);
-    transform-origin: 50% 100%;
-    transition: transform var(--spring-dur) var(--spring), bottom var(--spring-dur) var(--spring), opacity var(--slow) var(--ease);
-    animation: dock-in 700ms var(--ease) 450ms backwards;
+    transition: opacity var(--slow) var(--ease), translate var(--slow) var(--ease), visibility 0s;
+    /* the same dock on every page: view transitions keep it in place while
+       the rest of the page cross-fades, so it never re-enters */
+    view-transition-name: dock;
 }
-/* on the intro: smaller, and tucked a little under the bottom edge */
-.dock.is-peek {
-    bottom: -7px;
-    transform: translateX(-50%) scale(.82);
-    opacity: .92;
-}
-.dock.is-peek:is(:hover, :focus-within) {
-    bottom: max(16px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    opacity: 1;
-}
+/* Icon-only by default. Hovering (or focusing) a tab slides its label out
+   beside the icon. The current tab is a dark pill showing just its name. */
 .dock-item {
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: 30px;
-    padding: 0 12px;
-    border-radius: var(--r-md);
-    background: var(--dock-item);
-    color: var(--dock-ink);
+    height: 34px;
+    padding: 0 9px;
+    border-radius: var(--radius-ctl);
+    color: var(--ink-2);
     font-size: 13.5px;
     font-weight: 450;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
     transition:
+        padding var(--slow) var(--spring),
         border-radius var(--spring-dur) var(--spring),
         background-color var(--fast) var(--ease),
-        box-shadow var(--fast) var(--ease),
+        color var(--fast) var(--ease),
         transform var(--fast) var(--ease);
 }
-.dock-item:hover { background: var(--dock-item-hover); border-radius: var(--radius-ctl); }
-.dock-item:active { transform: scale(.95); }
-.dock-item[aria-current="page"] {
-    border-radius: 15px;
-    corner-shape: round;
-    background: var(--dock-on);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+.dock-item svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    transition: width var(--slow) var(--spring), opacity var(--fast) var(--ease), transform var(--spring-dur) var(--spring);
 }
-:root:is([data-theme="dark"], [data-theme="oled"], [data-theme="slate"]) .dock-item[aria-current="page"] { color: #171717; }
+.dock-label {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width var(--slow) var(--spring), margin var(--slow) var(--spring), opacity var(--fast) var(--ease);
+}
+.dock-item:is(:hover, :focus-visible) { background: var(--dock-item-hover); color: var(--ink); border-radius: var(--r-md); padding: 0 12px 0 10px; }
+.dock-item:is(:hover, :focus-visible) .dock-label { max-width: 120px; margin-left: 7px; opacity: 1; }
+.dock-item:hover svg { transform: rotate(-6deg); }
+.dock-item:active { transform: scale(.95); }
+
+.dock-item[aria-current="page"],
+.dock-item[aria-current="page"]:is(:hover, :focus-visible) {
+    padding: 0 14px;
+    border-radius: 17px;
+    corner-shape: round;
+    background: var(--ink);
+    color: var(--on-ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+.dock-item[aria-current="page"] svg { width: 0; opacity: 0; transform: none; }
+.dock-item[aria-current="page"] .dock-label { max-width: 120px; margin-left: 0; opacity: 1; }
 .dock-item:focus-visible { outline-offset: 2px; }
+
+/* page transitions: a quick cross-fade (supporting browsers) ... */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: var(--ease); }
+::view-transition-group(dock) { animation-duration: 260ms; }
+/* ... and a fade-out before leaving everywhere else (site.js adds .is-leaving) */
+html.is-leaving body { opacity: 0; transition: opacity 180ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* key caps: collapsed to nothing until the first-visit hint */
+.dock-key {
+    display: inline-grid;
+    place-items: center;
+    min-width: 0;
+    width: 0;
+    height: 18px;
+    margin-left: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--r-xs);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: none;
+    font-family: var(--code);
+    font-size: 11px;
+    line-height: 1;
+    color: inherit;
+    opacity: 0;
+    transition: width var(--slow) var(--spring), margin var(--slow) var(--spring), opacity var(--fast) var(--ease);
+}
+.dock.is-hint .dock-key { width: 18px; margin-left: 6px; opacity: .85; }
+
+.dock-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: var(--r-md);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 12.5px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px) scale(.96);
+    transform-origin: 50% 100%;
+    transition: opacity var(--fast) var(--ease), transform var(--slow) var(--spring), visibility 0s linear var(--fast);
+    pointer-events: none;
+}
+.dock-hint b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    margin: 0 1px;
+    padding: 0 4px;
+    border-radius: var(--r-xs);
+    background: rgba(255, 255, 255, .18);
+    font-family: var(--code);
+    font-size: 11px;
+    font-weight: 500;
+}
+.dock.is-hint .dock-hint {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity var(--fast) var(--ease), transform var(--slow) var(--spring), visibility 0s;
+}
 
 @keyframes dock-in {
     from { opacity: 0; translate: 0 24px; }
@@ -3967,4 +4056,63 @@ html.is-scrubbing * { user-select: none !important; }
     .card-info { padding: 16px 4px 0; }
 }
 .has-dock .about { padding-bottom: 120px; }
+
+/* ---------- Transition band between the intro and the work: white into the page grey.
+   Never a resting place: site.js always finishes a scroll at one end of it. ---------- */
+.intro-fade {
+    height: clamp(160px, 28vh, 320px);
+    background: linear-gradient(180deg, var(--intro-bg) 0%, var(--bg) 100%);
+}
+
+/* ---------- Word-by-word drop-in (site.js wraps each word in .w) ---------- */
+.intro.is-words :is(.intro-title, .intro-lede, .intro-now) { animation: none; }
+.intro .w-glue { white-space: nowrap; }
+.intro .w {
+    display: inline-block;
+    animation: word-drop 560ms cubic-bezier(.16, 1, .3, 1) var(--d, 0ms) backwards;
+}
+@keyframes word-drop {
+    from { opacity: 0; transform: translateY(-.6em); filter: blur(3px); }
+    60% { opacity: 1; filter: none; }
+    to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- On the intro the dock and the accessibility button stay out of the way ---------- */
+.on-hero :is(.dock, .a11y-btn) {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 16px;
+    pointer-events: none;
+    transition: opacity var(--fast) var(--ease), translate var(--fast) var(--ease), visibility 0s linear var(--fast);
+}
+.on-hero .a11y-btn { transition: opacity var(--fast) var(--ease), visibility 0s linear var(--fast); }
+.a11y-btn { transition: transform var(--fast) var(--ease), opacity var(--slow) var(--ease), visibility 0s; }
+
+/* ---------- Section hero: big title + intro paragraph at the top of every section
+   (Play, case studies, live projects, about) ---------- */
+.section-hero,
+.play-hero { max-width: 760px; margin-bottom: 64px; }
+.section-title,
+.play-title {
+    margin: 0 0 20px;
+    font-size: clamp(48px, 6vw, 96px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1;
+}
+.section-intro,
+.play-intro {
+    margin: 0;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: var(--ink-2);
+    text-wrap: pretty;
+}
+:is(.section-intro, .play-intro) strong { font-weight: 400; color: var(--ink); }
+.about > .section-hero { margin-bottom: 56px; }
+
+@media (max-width: 700px) {
+    .shell.is-solo { width: auto; padding-inline: var(--gutter); }
+}
 /* #endregion home-v3 */
