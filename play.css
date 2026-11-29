@@ -542,3 +542,112 @@
     .lab-code-meta { display: none; }
     .lab-code-tools { margin-left: auto; }
 }
+
+/* Cozy Rally card: one sodium lamp in a night street, dot snow drifting through its glow (opens the game in a new tab) */
+@font-face { font-family: "Obel Mono"; src: url("games/cozy-rally/ObelMono-Regular.ttf") format("truetype"); font-display: swap; }
+.pv-cozy {
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0b1218 0%, #111b22 62%, #1b2329 100%);
+    isolation: isolate;
+}
+.pv-cozy-glow {
+    position: absolute;
+    left: 62%;
+    top: 30%;
+    width: 70%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(circle, rgba(255, 184, 102, .55) 0 6%, rgba(255, 160, 80, .22) 18%, rgba(255, 150, 70, .08) 38%, transparent 62%);
+    animation: pv-cozy-buzz 6s steps(1) infinite;
+}
+.pv-cozy-lamp {
+    position: absolute;
+    left: 72%;
+    top: 26%;
+    width: 3px;
+    height: 74%;
+    background: #05080a;
+}
+.pv-cozy-lamp::before { /* arm curving over the road */
+    content: "";
+    position: absolute;
+    right: 1px;
+    top: -4px;
+    width: 22px;
+    height: 14px;
+    border: 3px solid #05080a;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 14px 0 0 0;
+}
+.pv-cozy-lamp::after { /* lamp head + bulb */
+    content: "";
+    position: absolute;
+    right: 20px;
+    top: -2px;
+    width: 18px;
+    height: 5px;
+    background: #ffd9a0;
+    box-shadow: 0 0 10px 3px rgba(255, 190, 110, .8);
+}
+.pv-cozy-snow {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .95) 1.2px, transparent 1.6px),
+        radial-gradient(circle, rgba(255, 255, 255, .7) 1px, transparent 1.4px);
+    background-size: 46px 46px, 29px 29px;
+    background-position: 0 0, 13px 17px;
+    animation: pv-cozy-fall 7s linear infinite;
+}
+.pv-cozy-snow--far {
+    opacity: .45;
+    background-size: 23px 23px, 17px 17px;
+    animation-name: pv-cozy-fall-far;
+    animation-duration: 12s;
+}
+.pv-cozy-title,
+.pv-cozy-hint {
+    position: absolute;
+    left: 7%;
+    font-family: "Obel Mono", ui-monospace, Menlo, Consolas, monospace;
+    color: #fff;
+    background: rgba(0, 0, 0, .86);
+    padding: 6px 10px;
+    letter-spacing: .06em;
+    z-index: 1;
+}
+.pv-cozy-title { top: 9%; font-size: clamp(18px, 2vw, 28px); }
+.pv-cozy-hint { top: calc(9% + clamp(18px, 2vw, 28px) + 22px); font-size: 12px; opacity: .75; transition: opacity var(--fast) var(--ease); }
+.card:hover .pv-cozy-hint,
+.card:focus-visible .pv-cozy-hint { opacity: 1; color: #ffb866; }
+.card:hover .pv-cozy-snow { animation-duration: 3.5s; }
+.card:hover .pv-cozy-snow--far { animation-duration: 6s; }
+@keyframes pv-cozy-fall {
+    from { background-position: 0 0, 13px 17px; }
+    to { background-position: -46px 184px, -16px 133px; }
+}
+@keyframes pv-cozy-fall-far {
+    from { background-position: 0 0, 13px 17px; }
+    to { background-position: -46px 184px, -21px 153px; }
+}
+@keyframes pv-cozy-buzz {
+    0%, 37%, 41%, 100% { opacity: 1; }
+    39% { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pv-cozy-snow, .pv-cozy-glow { animation: none; }
+}
+
+/* the Cozy Rally card is a still from the game's title screen; it eases in a touch on hover */
+.pv-cozy-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--slow) var(--ease);
+}
+.card:hover .pv-cozy-shot { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .card:hover .pv-cozy-shot { transform: none; } }
