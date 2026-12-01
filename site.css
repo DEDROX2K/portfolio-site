@@ -3897,15 +3897,15 @@ kbd {
     gap: 4px;
     padding: var(--dock-pad);
     border-radius: calc(var(--radius-ctl) + var(--dock-pad)); /* tab corner + the gap, so the curves nest */
-    background: var(--dock-bg);
+    background:rgba(239, 239, 239, 0);
     -webkit-backdrop-filter: blur(20px) saturate(1.6);
     backdrop-filter: blur(20px) saturate(1.6);
     /* hairline edge + a soft lift so the bar holds its shape over any image */
-    box-shadow:
+    /* box-shadow:
         0 0 0 1px var(--dock-edge),
         inset 0 1px 0 rgba(255, 255, 255, .55),
         0 12px 32px rgba(0, 0, 0, .12),
-        0 2px 6px rgba(0, 0, 0, .06);
+        0 2px 6px rgba(0, 0, 0, .06); */
     transform: translateX(-50%);
     transition:
         opacity var(--slow) var(--ease),

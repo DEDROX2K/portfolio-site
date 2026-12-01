@@ -934,9 +934,16 @@
        Add slides here. src: image path (leave "" for a grey stand-in),
        date: bold label, caption: muted text after it, location: chip at the bottom. */
     var STORIES = [
-        { src: "", date: "Nov 2026", caption: "", location: "London, UK" },
-        { src: "", date: "Oct 2026", caption: "", location: "" },
-        { src: "", date: "Sep 2026", caption: "", location: "" }
+        // the About page photos, for now. Add a date / caption / location to each when you have them.
+        { src: "images/mg1.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg2.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg3.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg0.png", date: "", caption: "", location: "" },
+        { src: "images/mg4.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg5.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg6.png", date: "", caption: "", location: "" },
+        { src: "images/mg7.jpg", date: "", caption: "", location: "" },
+        { src: "images/mg8.jpg", date: "", caption: "", location: "" }
     ];
     var STORY_MS = 5000;
 
