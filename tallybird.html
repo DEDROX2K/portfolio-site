@@ -61,9 +61,9 @@
                     <li><a href="#users">Who files</a></li>
                     <li><a href="#filing">How filing works</a></li>
                     <li><a href="#problem">What was broken</a></li>
-                    <li><a href="#goals">Design goals</a></li>
+                    <li><a href="#goals">Design rules</a></li>
                     <li><a href="#moments">Where people quit</a></li>
-                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#impact">Results</a></li>
                     <li><a href="#learnings">What I learned</a></li>
                     <li><a href="#principles">Principles used</a></li>
                 </ul>
@@ -89,35 +89,29 @@
                     <div><dt>Skills</dt><dd>UX research, IA, prototyping, user testing, visual design</dd></div>
                 </dl>
 
-                <p class="cs-label">Long story short</p>
-                <h2 class="case-lss">I redesigned the filing flow end to end, and self-filed returns tripled in a year.</h2>
-                <p>Tallybird is a London fintech that helps people across the UK file their Self Assessment tax return online. Years of new features had stacked up, and people were getting lost halfway through. I spent three months redesigning the filing web app: the structure, the flows and the visual language.</p>
+                <h2 class="case-lss">I redesigned how people file their tax return on Tallybird. A year later, three times as many people were filing on their own.</h2>
+                <p>Tallybird is a London company that helps people across the UK do their Self Assessment tax return online. Features had piled up over the years, and people were getting lost halfway through. I spent three months redesigning the whole filing app: how it's organised, how each step flows, and how it looks.</p>
 
                 <ol class="case-points">
                     <li>
                         <h3><span>01</span>Research</h3>
-                        <p>Combined Hotjar, FullStory, Zendesk tickets and moderated tests to find the three screens where people gave up.</p>
+                        <p>I watched session recordings, read support tickets and ran my own tests to find the three screens where people gave up.</p>
                     </li>
                     <li>
                         <h3><span>02</span>Design</h3>
-                        <p>Rebuilt navigation, forms and hierarchy around three rules: show the next step, fewer clicks, earn trust.</p>
+                        <p>I rebuilt the menu, the forms and the layout around three rules: always show the next step, cut clicks, and earn trust.</p>
                     </li>
                     <li>
-                        <h3><span>03</span>Strategy</h3>
-                        <p>Gave the product a structure that could hold filing and the next bet, tax planning, side by side.</p>
+                        <h3><span>03</span>Room to grow</h3>
+                        <p>The company wanted to add tax planning next, so I gave the app a structure that could hold both.</p>
                     </li>
                 </ol>
-
-                <div class="case-hmw">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5h-1A3.5 3.5 0 0 1 3 14V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 3v-3Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.5-.7 1v.3M12 15.6v.01"/></svg>
-                    <p>How might we help people file their own tax return without getting lost halfway through?</p>
-                </div>
 
                 <div class="case-rows">
                     <div class="case-row">
                         <h3>Challenge</h3>
                         <div>
-                            <p>People file Self Assessment once a year and forget everything in between. Years of design and engineering debt meant they <mark class="cs-mark">lost their place, skipped required items and only found the errors at submit</mark>. And the business needed the same product to stretch into tax planning.</p>
+                            <p>People do their tax return once a year and forget how it works in between. Years of quick fixes meant they <mark class="cs-mark">lost their place, skipped things they had to fill in, and only found out when they tried to submit</mark>. On top of that, the same app had to stretch to tax planning.</p>
                         </div>
                     </div>
                     <div class="case-row">
@@ -130,15 +124,15 @@
             </section>
 
             <section class="case-section" id="users">
-                <p class="cs-kicker">Context</p>
+                <p class="cs-kicker">Who it's for</p>
                 <h2>Who files with Tallybird</h2>
                 <p>
-                    Tallybird is a software-as-a-service platform for individuals and small businesses. It handles tax
-                    filing today, and the company wanted it to handle tax planning next.
+                    Tallybird is an online tool for individuals and small businesses. Right now it does tax returns,
+                    and the company wanted it to do tax planning next.
                 </p>
                 <p>
-                    The user is anyone in the UK who has to file Self Assessment. Freelancers. Landlords. Sole traders.
-                    Company directors. Employees with a side income. People with one income, and people with five.
+                    Anyone in the UK who has to do Self Assessment could be using it. Freelancers, landlords, company
+                    directors, people with a job and a bit on the side. Some have one income, some have five.
                 </p>
 
                 <div class="cs-persona">
@@ -165,11 +159,11 @@
                 </div>
             </section>
             <section class="case-section" id="filing">
-                <p class="cs-kicker">Context</p>
+                <p class="cs-kicker">The basics</p>
                 <h2>How filing works</h2>
                 <p>
-                    Before the design, the domain. Filing a Self Assessment tax return with HMRC comes down to four steps.
-                    Tap through them.
+                    I had to understand the tax return before I could simplify it. Filing with HMRC comes down to four
+                    steps. Tap through them.
                 </p>
 
                 <div class="stages cs-flow">
@@ -206,107 +200,100 @@
                     </div>
                 </div>
 
-                <div class="note">Each step leans on the one before it. Miss something in step 1 and it only shows up as an error in step 3. That single fact shaped most of the redesign.</div>
+                <div class="note">Each step depends on the one before. Miss something in step 1 and you only find out in step 3. Most of the redesign came back to that.</div>
             </section>
             <section class="case-section" id="problem">
-                <p class="cs-kicker">Problem</p>
+                <p class="cs-kicker">The problem</p>
                 <h2>What was broken</h2>
                 <p>
-                    The original product had done what it set out to do. But over time it collected <strong>design debt
-                    and engineering debt</strong>: patches on patches, no shared design language, and flows that no
-                    longer matched how people actually filed.
+                    The original app did its job. But years of <strong>quick fixes stacked on quick fixes</strong> had
+                    left it inconsistent, and the flows no longer matched how people actually filed.
                 </p>
 
                 <div class="cs-grid2">
                     <div class="cs-card">
                         <h4><span>01</span>Navigation</h4>
-                        <p>The structure was unclear, and some features existed twice. People lost their place, and with it the context of what they were doing.</p>
+                        <p>It wasn't clear how the app was organised, and some features appeared twice. People lost their place and forgot what they'd been doing.</p>
                         <ul class="cs-chips"><li><a href="#p-recognition">Recognition over recall</a></li><li><a href="#p-status">Visibility of system status</a></li></ul>
                     </div>
                     <div class="cs-card">
                         <h4><span>02</span>Discoverability</h4>
-                        <p>No clear primary action. Input fields faded into the page. People couldn't tell what to click, so they hesitated.</p>
+                        <p>There was no obvious main button, and the input boxes blended into the page. People couldn't tell what to click, so they hesitated.</p>
                         <ul class="cs-chips"><li><a href="#p-signifiers">Signifiers</a></li><li><a href="#p-fitts">Fitts's law</a></li></ul>
                     </div>
                     <div class="cs-card">
                         <h4><span>03</span>Visual hierarchy</h4>
-                        <p>In testing, people kept getting confused. Everything looked equally important, so nothing stood out.</p>
+                        <p>Everything looked equally important, so nothing stood out. In testing, people kept getting confused about where to look.</p>
                         <ul class="cs-chips"><li><a href="#p-hierarchy">Visual hierarchy</a></li><li><a href="#p-vonrestorff">Von Restorff effect</a></li></ul>
                     </div>
                     <div class="cs-card">
                         <h4><span>04</span>Scalability</h4>
-                        <p>The business was moving into tax planning. The old structure couldn't hold filing and planning side by side without a rebuild.</p>
+                        <p>The company was moving into tax planning. The old layout couldn't fit filing and planning side by side without starting again.</p>
                         <ul class="cs-chips"><li><a href="#p-progressive">Progressive disclosure</a></li><li><a href="#p-consistency">Consistency</a></li></ul>
                     </div>
                 </div>
 
                 <h3>Finding where it hurt</h3>
                 <p>
-                    I didn't want to redesign from opinion. So I pulled together every signal we had: session
-                    recordings, funnels, support tickets and our own testing sessions.
+                    I didn't want to redesign based on hunches. So I gathered everything we had: recordings of real
+                    sessions, where people dropped out, support tickets, and our own testing.
                 </p>
-                <div class="cs-research" role="img" aria-label="Diagram: Hotjar, FullStory, Zendesk and user testing feed into synthesis, which produced three drop-off moments">
+                <div class="cs-research" role="img" aria-label="Diagram: Hotjar, FullStory, Zendesk and user testing are combined to find patterns, which pointed to three moments where people gave up">
                     <div class="col">
-                        <div class="box">Hotjar<small>Heatmaps, recordings</small></div>
-                        <div class="box">FullStory<small>Session replays, funnels</small></div>
+                        <div class="box">Hotjar<small>Where people click and scroll</small></div>
+                        <div class="box">FullStory<small>Replays, where they drop out</small></div>
                         <div class="box">Zendesk<small>Support tickets</small></div>
-                        <div class="box">User testing<small>Moderated sessions</small></div>
+                        <div class="box">User testing<small>Sessions I ran</small></div>
                     </div>
                     <span class="arrow" aria-hidden="true"></span>
-                    <div class="col"><div class="box">Synthesis<small>Patterns across sources</small></div></div>
+                    <div class="col"><div class="box">Patterns<small>What kept coming up</small></div></div>
                     <span class="arrow" aria-hidden="true"></span>
-                    <div class="col"><div class="box is-key">3 drop-off moments<small>Where people gave up</small></div></div>
+                    <div class="col"><div class="box is-key">3 moments<small>Where people gave up</small></div></div>
                 </div>
                 <p style="margin-top:40px">
-                    Put together, the drop-off data and the new tax planning scope made the call for us. Patching wasn't
-                    enough. The product needed a full redesign and rebuild.
+                    Between where people were dropping out and the plan to add tax planning, the answer was clear.
+                    Small fixes wouldn't do it. The app needed redesigning and rebuilding.
                 </p>
             </section>
             <section class="case-section" id="goals">
-                <p class="cs-kicker">Process</p>
-                <h2>Design goals</h2>
-                <p class="cs-lead">Make it simple, but significant.</p>
+                <p class="cs-kicker">Design rules</p>
+                <h2>Three rules for every screen</h2>
                 <p>
-                    The hard part of tax software isn't the visuals. It's taking a mountain of required information and
-                    making it feel small. Before drawing a single screen, I agreed three rules with the team. Every
-                    design decision had to pass all three.
+                    The hard part of tax software isn't making it look nice. It's asking for a lot of information
+                    without it feeling like a lot.
+                </p>
+                <p>
+                    Before I drew anything, I agreed three rules with the team. Every design decision had to pass all
+                    three.
                 </p>
 
                 <div class="cs-goals">
                     <div class="cs-goal">
                         <h4>Always show the next step</h4>
-                        <p>Intuitive and transparent. At any point, you know where you are, what's left, and what to do now.</p>
+                        <p>At any point, you know where you are, what's left, and what to do now.</p>
                         <ul class="cs-chips"><li><a href="#p-status">Visibility of system status</a></li><li><a href="#p-goal">Goal-gradient effect</a></li></ul>
                     </div>
                     <div class="cs-goal">
                         <h4>Fewer clicks, less time</h4>
-                        <p>Cut every click that doesn't earn its place. Fewer steps means less time on task, and fewer chances to give up.</p>
+                        <p>If a click isn't needed, it goes. Fewer steps means less time, and fewer chances to give up.</p>
                         <ul class="cs-chips"><li><a href="#p-hicks">Hick's law</a></li><li><a href="#p-fitts">Fitts's law</a></li><li><a href="#p-progressive">Progressive disclosure</a></li></ul>
                     </div>
                     <div class="cs-goal">
                         <h4>Earn trust</h4>
-                        <p>People are handing over their finances. A calm, consistent interface that catches mistakes early makes them believe the final number.</p>
+                        <p>People are trusting us with their money. A calm app that catches mistakes early helps them believe the number at the end.</p>
                         <ul class="cs-chips"><li><a href="#p-aesthetic">Aesthetic-usability effect</a></li><li><a href="#p-consistency">Consistency</a></li><li><a href="#p-error">Error prevention</a></li></ul>
                     </div>
                 </div>
 
-                <div data-draft data-full>
-                    <h3>From rules to screens</h3>
-                    <p>The three rules turned into sketches first, then wireframes we could test, then the shipped UI.</p>
-                    <div class="evo">
-                        <figure><img src="images/case/tb-sketch.jpg" alt="Early sketch" loading="lazy" decoding="async"><figcaption>Sketch</figcaption></figure>
-                        <figure><img src="images/case/tb-wireframe.jpg" alt="Low-fidelity wireframe" loading="lazy" decoding="async"><figcaption>Wireframe</figcaption></figure>
-                        <figure><img src="images/case/tb-cover.svg" alt="The shipped filing screen" loading="lazy" decoding="async"><figcaption>Shipped</figcaption></figure>
-                    </div>
-                </div>
             </section>
             <section class="case-section" id="moments" data-tldr>
-                <p class="cs-kicker">Solution</p>
+                <p class="cs-kicker">The fixes</p>
                 <h2>Three moments people quit</h2>
                 <p>
-                    The data kept pointing at the same three screens. For each one, drag the slider to compare the old
-                    product with what we shipped. The numbered pins match the notes underneath.
+                    Everything kept pointing at the same three screens. Drag the slider on each to compare the old app
+                    with what we shipped.
                 </p>
+                <p>The numbers on the screens match the notes underneath.</p>
 
                 <!-- Moment 1 -->
                 <div class="cs-pain">
@@ -392,7 +379,7 @@
                         <div>
                             <h4>Before</h4>
                             <ol>
-                                <li><span class="cs-num">1</span><span>You're in UK property, but nothing says so. Nothing hints that Income has five parts, either.</span></li>
+                                <li><span class="cs-num">1</span><span>You're in UK property, but nothing tells you. Nothing hints that Income has five parts, either.</span></li>
                                 <li><span class="cs-num">2</span><span>Pale, empty fields. You have to know what to type before you start.</span></li>
                             </ol>
                         </div>
@@ -494,16 +481,16 @@
                             <h4>Before</h4>
                             <ol>
                                 <li><span class="cs-num">1</span><span>No sense of progress. Is this step two, or step twelve?</span></li>
-                                <li><span class="cs-num">2</span><span>Required and optional cards look identical. People skipped the required ones, then hit errors at the very end. This was one of the biggest causes of drop-off.</span></li>
+                                <li><span class="cs-num">2</span><span>Must-do and optional cards look the same. People skipped the must-do ones and hit errors at the very end. This was one of the biggest reasons people gave up.</span></li>
                                 <li><span class="cs-num">3</span><span>“Next” lets you move on with missing information.</span></li>
                             </ol>
                         </div>
                         <div class="is-good">
                             <h4>After</h4>
                             <ol>
-                                <li><span class="cs-num">1</span><span>A stepper shows where you are in the whole filing.</span></li>
-                                <li><span class="cs-num">2</span><span>Required items are flagged, counted and grouped first. Mistakes get caught here, not at submit.</span></li>
-                                <li><span class="cs-num">3</span><span>Optional items step back visually, so they don't compete for attention.</span></li>
+                                <li><span class="cs-num">1</span><span>A row of steps along the top shows where you are in the whole return.</span></li>
+                                <li><span class="cs-num">2</span><span>Must-do items are marked, counted and listed first. Mistakes get caught here, not when you submit.</span></li>
+                                <li><span class="cs-num">3</span><span>Optional items are quieter, so they don't fight for attention.</span></li>
                             </ol>
                             <ul class="cs-chips"><li><a href="#p-error">Error prevention</a></li><li><a href="#p-vonrestorff">Von Restorff effect</a></li><li><a href="#p-goal">Goal-gradient effect</a></li></ul>
                         </div>
@@ -599,7 +586,7 @@
                             <ol>
                                 <li><span class="cs-num">1</span><span>Three equal options, so no choice looks more “right” than the others.</span></li>
                                 <li><span class="cs-num">2</span><span>A plain-language line under each one, plus a hint for the unsure.</span></li>
-                                <li><span class="cs-num">3</span><span>One clear primary button, right where your eye lands next.</span></li>
+                                <li><span class="cs-num">3</span><span>One clear main button, right where your eye lands next.</span></li>
                             </ol>
                             <ul class="cs-chips"><li><a href="#p-minimal">Aesthetic and minimalist design</a></li><li><a href="#p-hicks">Hick's law</a></li><li><a href="#p-fitts">Fitts's law</a></li></ul>
                         </div>
@@ -607,23 +594,13 @@
                 </div>
 
 
-                <div class="cs-tradeoff" data-draft data-full>
-                    <p class="cs-label">A call I lost</p>
-                    <h3>[The decision you didn't win, in one line]</h3>
-                    <dl>
-                        <div><dt>What I pushed for</dt><dd>[What you argued for, e.g. a beta group for the new navigation before the full rollout]</dd></div>
-                        <div><dt>What we did</dt><dd>[What the team shipped instead]</dd></div>
-                        <div><dt>Why</dt><dd>[The constraint behind it: deadline, engineering cost, a business priority]</dd></div>
-                        <div><dt>What I took from it</dt><dd>[How it turned out, and what you'd do with that next time]</dd></div>
-                    </dl>
-                </div>
             </section>
             <section class="case-section" id="impact" data-tldr>
-                <p class="cs-kicker">Impact</p>
-                <h2>Impact</h2>
+                <p class="cs-kicker">Results</p>
+                <h2>What changed</h2>
                 <p>
-                    After the redesign of these data-heavy layouts, the number of people filing on their own, without
-                    help from a tax expert, tripled in a single year.
+                    In the year after the redesign, three times as many people filed their return on their own, without
+                    a tax expert's help.
                 </p>
 
                 <div class="cs-impact" data-impact>
@@ -642,21 +619,17 @@
                         </div>
                     </div>
                 </div>
-                <p style="margin-top:24px">And a handful of people took the time to tweet about it, which honestly made my week.</p>
-
-                <div class="metric-grid" data-draft>
-                    <div class="metric"><span class="n">[x]% → [y]%</span><span class="d">[A second checked number: filing completion rate, support tickets per 1,000 returns, or median time to file]</span></div>
-                </div>
+                <p style="margin-top:24px">A few people even tweeted about it, which honestly made my week.</p>
             </section>
             <section class="case-section" id="learnings" data-tldr>
-                <p class="cs-kicker">Reflection</p>
+                <p class="cs-kicker">Lessons</p>
                 <h2>What I learned</h2>
                 <ul class="cs-learn">
-                    <li><b>Learn the domain first</b>I had no fintech background. I had to learn how UK Self Assessment actually works before I could simplify it for anyone else.</li>
-                    <li><b>Know the business, not just the user</b>Sitting with stakeholders showed me the targets behind the brief, and why tax planning mattered so much.</li>
-                    <li><b>Behaviour beats opinion</b>Watching real sessions told me more than any guess. Tracking patterns kept our goals honest.</li>
-                    <li><b>Design is a team sport</b>The data lived with different teams. Staying in constant contact with them was the only way to see the full picture.</li>
-                    <li><b>Ship, test, adjust, repeat</b>Every feedback session changed something. Keep testing until you understand your users, then test again.</li>
+                    <li><b>Understand the tax return first</b>I'd never worked in finance. I had to learn how Self Assessment actually works before I could make it simpler for anyone else.</li>
+                    <li><b>Understand the company too</b>Sitting with the people who set the brief showed me what they were aiming for, and why tax planning mattered so much to them.</li>
+                    <li><b>Watch what people do</b>Real sessions told me more than any guess. They kept our goals honest.</li>
+                    <li><b>Stay close to the other teams</b>The data was spread across different teams. Talking to them constantly was the only way to see the whole picture.</li>
+                    <li><b>Keep testing</b>Every feedback session changed something. I kept going until the same problems stopped coming up.</li>
                 </ul>
 
                 <div data-draft>
@@ -671,7 +644,7 @@
             <section class="case-section" id="principles">
                 <p class="cs-kicker">Appendix</p>
                 <h2>Principles used</h2>
-                <p>The UX principles behind the decisions above. Tap any one to read what it means here.</p>
+                <p>The design principles behind the choices above. Tap one to see how it applied here.</p>
                 <div class="cs-gloss">
                     <details id="p-status"><summary>Visibility of system status<small>Nielsen #1</small></summary><div><p>Always tell people what's going on. The expandable menu, running totals and the stepper all answer “where am I, and what's left?”</p></div></details>
                     <details id="p-recognition"><summary>Recognition over recall<small>Nielsen #6</small></summary><div><p>Show options instead of making people remember them. Pre-shown property types beat an empty dropdown.</p></div></details>
@@ -691,8 +664,8 @@
             </section>
 
             <nav class="case-pager" aria-label="More case studies">
-                <a class="prev-case" href="databridge.html" rel="prev"><small>Previous case study</small><span>Databridge</span></a>
-                <a class="next-case" href="carerelay.html" rel="next"><small>Next case study</small><span>CareRelay</span></a>
+                <a class="prev-case" href="opendatabay.html" rel="prev"><small>Previous case study</small><span>Opendatabay</span></a>
+                <a class="next-case" href="case3.html" rel="next"><small>Next case study</small><span>Research phase</span></a>
             </nav>
 
         </main>

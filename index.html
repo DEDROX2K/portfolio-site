@@ -18,7 +18,7 @@
     <link rel="icon" href="logo.png" type="image/png">
     <meta name="theme-color" content="#ffffff">
     <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
-    <script>try{var d=document.documentElement,s=localStorage;["theme","font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <script>document.documentElement.classList.add("js");try{var d=document.documentElement,s=localStorage;["theme","font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
     <link rel="canonical" href="https://raghavprasanna.co.uk/">
     <meta property="og:url" content="https://raghavprasanna.co.uk/">
     <script type="application/ld+json">
@@ -36,15 +36,14 @@
     <section class="intro" id="top" aria-labelledby="intro-title">
         <div class="intro-dither" aria-hidden="true"></div>
         <div class="intro-inner">
-            <h1 class="intro-title" id="intro-title">Raghav is a product designer based in<br class="br-wide"> the <em class="serif">United Kingdom</em></h1>
+            <h1 class="intro-title" id="intro-title">Raghav is a Creative Technologist based in<br class="br-wide"> the <em class="serif">United Kingdom</em></h1>
 
             <figure class="intro-figure">
                 <img src="images/isometric%20me%201.png" alt="Raghav, holding a coffee and mid-conversation" width="600" height="600" decoding="async" fetchpriority="high">
             </figure>
 
             <p class="intro-lede">
-                Product development assistant &amp; Design Technologist for <span class="chip">4+ yrs</span> shipping 0-to-1
-                AI, spatial computing across UX design, hardware, and full-stack development with <span class="chip">40+ freelance</span> projects delivered.
+                Creative coder, inventor, and technical artist with  <span class="chip">4+ yrs</span>of experience in agency building end-to-end AI creative pipelines, agentic workflows, and interactive brand experiences with <span class="chip">40+ freelance</span> projects delivered.
             </p>
 
             <p class="intro-now">
@@ -69,7 +68,7 @@
         </div>
         <nav class="site-nav" aria-label="Main">
             <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <p class="header-status" data-status>It's late in London, so I'm probably prototyping, testing, or figuring something out.</p>
+            <!-- <p class="header-status" data-status>It's late in London, so I'm probably prototyping, testing, or figuring something out.</p> -->
         </nav>
     </header>
 
@@ -90,9 +89,9 @@
                         <div class="card-media">
                             <img src="images/proj-1.png" alt="AirPaste canvas with pinned images, notes and links" width="437" height="437" loading="eager" decoding="async">
                             <span class="card-badge arrow-out">Try the beta</span>
-                            <ul class="tags"><li data-category="built">Personal project</li><li>Desktop app</li><li>Beta</li></ul>
+                            <ul class="tags"><li>Personal project</li><li>Desktop app</li><li>Beta</li></ul>
                         </div>
-                        <div class="card-info"><h3 class="card-name">AirPaste</h3><p class="card-desc">A local-first canvas for people who think in pictures</p></div>
+                        <div class="card-info"><h3 class="card-name">AirPaste</h3><p class="card-desc">Free bookmark + planning tool for Visual thinkers</p></div>
                     </a>
                 </li>
                 <li data-category="built">
@@ -100,18 +99,28 @@
                         <div class="card-media">
                             <img src="images/proj-2.png" alt="Listenr website homepage" width="437" height="437" loading="eager" decoding="async">
                             <span class="card-badge arrow-out">listenr.in</span>
-                            <ul class="tags"><li data-category="built">Web</li><li>Backend</li><li>Live</li></ul>
+                            <ul class="tags"><li>Web</li><li>Backend</li><li>Live</li></ul>
                         </div>
                         <div class="card-info"><h3 class="card-name">Listenr</h3><p class="card-desc">Building and running the website and backend behind Listenr</p></div>
                     </a>
                 </li>
+<li data-category="case">
+                    <a class="card" href="case3.html">
+                        <div class="card-media">
+                            <img src="images\Research process case cover.png" alt="Research board for a new app idea" loading="lazy" decoding="async">
+                            <ul class="tags"><li>UX research</li><li>Desk research</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Research process</h3><p class="card-desc">How I research a new app idea before designing it</p></div>
+                    </a>
+                </li>
+
                 <li data-category="case">
-                    <a class="card" href="databridge.html">
+                    <a class="card" href="opendatabay.html">
                         <div class="card-media is-contain">
-                            <img src="images/case/db-supplier-dashboard.svg" alt="Databridge supplier dashboard" loading="eager" decoding="async">
+                            <img src="images/case/db-supplier-dashboard.svg" alt="Opendatabay seller upload screen" loading="eager" decoding="async">
                             <ul class="tags"><li>Concept</li><li>Product design</li><li>AI</li></ul>
                         </div>
-                        <div class="card-info"><h3 class="card-name">Databridge</h3><p class="card-desc">Designing trust for an AI data marketplace</p></div>
+                        <div class="card-info"><h3 class="card-name">Opendatabay</h3><p class="card-desc">Making an AI data marketplace that sellers and buyers can both trust</p></div>
                     </a>
                 </li>
                 <li data-category="case">
@@ -123,6 +132,7 @@
                         <div class="card-info"><h3 class="card-name">Tallybird</h3><p class="card-desc">Tripling self-filed tax returns by redesigning Tallybird</p></div>
                     </a>
                 </li>
+                
                 <li data-category="case">
                     <a class="card" href="carerelay.html">
                         <div class="card-media is-contain">
@@ -135,14 +145,14 @@
                 <li data-category="case">
                     <a class="card" href="Case1.html">
                         <div class="card-media">
-                            <img src="images/DEDROX.DSGN/CB1.jpg" alt="Clear Breath app screens" loading="lazy" decoding="async">
+                            <img src="images\clear breath.png" alt="Clear Breath app screens" loading="lazy" decoding="async">
                             <div class="ribbon"><span>Older case study</span></div>
                             <ul class="tags"><li>Health</li><li>Mobile app</li><li>CBT</li></ul>
                         </div>
                         <div class="card-info"><h3 class="card-name">Clear Breath</h3><p class="card-desc">Logging a cigarette in 3 steps instead of 7</p></div>
                     </a>
                 </li>
-                <li data-category="case">
+                <!-- <li data-category="case">
                     <a class="card" href="Case2.html">
                         <div class="card-media">
                             <img src="images/DEDROX.DSGN/AN1.jpg" alt="Air Buddy navigation app screens" loading="lazy" decoding="async">
@@ -151,16 +161,7 @@
                         </div>
                         <div class="card-info"><h3 class="card-name">Air Buddy</h3><p class="card-desc">Finding your gate, and your family, in a busy airport</p></div>
                     </a>
-                </li>
-                <li data-category="case">
-                    <a class="card" href="case3.html">
-                        <div class="card-media">
-                            <img src="images/DEDROX.DSGN/f1.png" alt="Research board for a new app idea" loading="lazy" decoding="async">
-                            <ul class="tags"><li>UX research</li><li>Desk research</li></ul>
-                        </div>
-                        <div class="card-info"><h3 class="card-name">Research process</h3><p class="card-desc">How I research a new app idea before designing it</p></div>
-                    </a>
-                </li>
+                </li> -->
             </ul>
         </main>
     </div>

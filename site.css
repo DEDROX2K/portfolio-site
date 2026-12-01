@@ -621,8 +621,17 @@ a:hover kubai-icon { color: var(--ink); }
     color: var(--muted);
 }
 
-.image-stack { display: grid; gap: 24px; margin-top: 32px; }
-.image-stack img { width: 100%; border-radius: var(--radius); background: var(--surface); }
+/* Older case studies: the slides were designed as one continuous flow, so they
+   sit edge to edge as a single block with rounded outer corners. */
+.image-stack {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+    overflow: hidden;
+    border-radius: var(--r-2xl);
+    background: var(--surface);
+}
+.image-stack img { display: block; width: 100%; height: auto; border-radius: 0; }
 
 .metric-grid {
     display: grid;
@@ -715,17 +724,21 @@ a:hover kubai-icon { color: var(--ink); }
    About page
    -------------------------------------------------------------------------- */
 
+/* Same 75% column as the home, Play and Live pages, so the whole site reads
+   as one. Sections share one quiet heading style and one row pattern. */
 .about {
-    max-width: 1440px;
+    width: 75%;
     margin: 0 auto;
-    padding: 48px calc(var(--gutter) + 32px) 40px var(--gutter);
+    padding: 48px 0 40px;
 }
 
-.about-hero {
+/* photo carousel + a short facts list, side by side */
+.about-profile {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 8vw, 120px);
-    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: end;
+    margin-bottom: clamp(72px, 8vw, 120px);
 }
 .about-portrait {
     width: 100%;
@@ -773,52 +786,67 @@ a:hover kubai-icon { color: var(--ink); }
 }
 .about-carousel-dots span.is-active { background: #fff; }
 
-.about-intro {
+.about-facts { margin: 0; }
+.about-facts > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+.about-facts > div:last-child { border-bottom: 1px solid var(--line); }
+.about-facts dt {
+    padding-top: 3px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.about-facts dd {
     margin: 0;
-    font-size: clamp(20px, 2vw, 32px);
-    line-height: 1.4;
-    letter-spacing: -.01em;
-    color: var(--ink-2);
+    max-width: 44ch;
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.45;
+    color: var(--ink);
     text-wrap: pretty;
 }
-.about-intro strong { font-weight: 400; color: var(--ink); }
 
-.about-logos {
-    margin: 96px 0 72px;
-    overflow: hidden;
+/* sections: a small label heading, then content */
+.about-section { margin-bottom: clamp(64px, 7vw, 104px); }
+.about-heading {
+    margin: 0 0 20px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
 }
+
+.about-logos { overflow: hidden; }
 .about-logos img {
     width: 100%;
     height: auto;
-    opacity: .45;
+    opacity: .5;
     filter: var(--logo-filter);
 }
 
-.about-section { margin-bottom: 72px; }
-.about-heading {
-    margin: 0 0 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
-    font-size: clamp(16px, 1.2vw, 20px);
-    font-weight: 500;
+/* experience / education: date | role | organisation */
+.exp-list { list-style: none; margin: 0; padding: 0; }
+.exp-list li {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) minmax(0, 30ch);
+    gap: 4px 24px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    font-size: clamp(15px, 1.1vw, 17px);
 }
-.about-section .exp-list li { font-size: clamp(15px, 1.1vw, 18px); }
-
-.about-copy p {
-    margin: 0 0 1.4em;
-    max-width: 64ch;
-    font-size: clamp(16px, 1.4vw, 22px);
-    line-height: 1.55;
-    color: var(--ink-2);
-}
-.about-copy p:last-child { margin-bottom: 0; }
-.about-copy strong { font-weight: 400; color: var(--ink); }
+.exp-list li:last-child { border-bottom: 1px solid var(--line); }
+.exp-date { color: var(--muted); font-size: .88em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exp-role { color: var(--ink); }
+.exp-org { color: var(--muted); text-align: right; }
 
 .about-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
-    margin: 96px 0;
+    margin: 0 0 clamp(64px, 7vw, 104px);
 }
 /* Hidden until real photos replace the placeholders */
 .about-photos:has(.is-placeholder) { display: none; }
@@ -830,23 +858,21 @@ a:hover kubai-icon { color: var(--ink); }
     background: var(--surface);
 }
 
-.about-connect {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding-bottom: 72px;
-    border-bottom: 1px solid var(--line);
+/* contact: the address itself is the call to action */
+.contact-line { margin: 0 0 8px; font-size: clamp(15px, 1.15vw, 18px); color: var(--ink-2); }
+.contact-email {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: clamp(22px, 2.4vw, 36px);
+    letter-spacing: -.015em;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--fast) var(--ease);
+    overflow-wrap: anywhere;
 }
-.connect-title {
-    margin: 0 0 20px;
-    font-size: clamp(32px, 3.6vw, 56px);
-    font-weight: 400;
-    letter-spacing: -.025em;
-    line-height: 1.1;
-}
-.connect-title span { color: var(--muted); }
+.contact-email:hover { text-decoration-color: var(--ink); }
 .connect-links {
     display: flex;
     flex-wrap: wrap;
@@ -857,6 +883,10 @@ a:hover kubai-icon { color: var(--ink); }
     font-size: 15px;
     color: var(--ink-2);
 }
+.connect-links a { transition: color var(--fast) var(--ease); }
+.connect-links a:hover { color: var(--ink); }
+
+/* still used by older pages */
 .btn-dark {
     display: inline-flex;
     align-items: center;
@@ -874,31 +904,21 @@ a:hover kubai-icon { color: var(--ink); }
 
 .about-footer {
     padding-top: 24px;
+    border-top: 1px solid var(--line);
     font-size: 14px;
     color: var(--ink);
 }
 .about-footer span { color: var(--muted); }
 
 @media (max-width: 760px) {
-    .about-hero { grid-template-columns: minmax(0, 1fr); }
+    .about { width: auto; padding-inline: var(--gutter); }
+    .about-profile { grid-template-columns: minmax(0, 1fr); }
     .about-portrait { max-width: 420px; }
     .about-photos { grid-template-columns: minmax(0, 1fr); }
-    .about-logos { margin: 64px 0 48px; }
+    .about-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
+    .exp-list li { grid-template-columns: minmax(0, 1fr); }
+    .exp-org { text-align: left; }
 }
-
-/* About page bits */
-.exp-list { list-style: none; margin: 0; padding: 0; }
-.exp-list li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-}
-.exp-list li:first-child { padding-top: 0; }
-.exp-role { color: var(--ink); }
-.exp-org { grid-column: 1; color: var(--muted); font-size: .85em; }
-.exp-date { grid-row: 1; grid-column: 2; color: var(--muted); font-size: .85em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* #region pullcord */
 /* --------------------------------------------------------------------------
@@ -2417,7 +2437,7 @@ a:hover kubai-icon { color: var(--ink); }
 .side {
     transition: opacity var(--fast) var(--ease), visibility 0s linear 0s;
 }
-:root[data-side="collapsed"] .shell {
+:root[data-side="collapsed"] .shell:not(.is-solo) {
     grid-template-columns: 0 minmax(0, 1fr);
     column-gap: 0;
 }
@@ -2473,7 +2493,7 @@ a:hover kubai-icon { color: var(--ink); }
     .a11y-panel { right: 16px; bottom: 76px; width: calc(100vw - 32px); }
     .site-header,
     .shell,
-    .about { padding-right: calc(var(--gutter) + 20px); }
+    .about { padding-right: var(--gutter); }
 }
 /* small phones: three nav links (Play, About, Résumé) plus the name need a little less air */
 @media (max-width: 420px) {
@@ -3643,11 +3663,12 @@ kbd {
     --serif: "Averia Serif Libre", Georgia, "Times New Roman", serif;
     --code: "Google Sans Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --r-card: 28px;
-    --dock-bg: rgba(226, 226, 228, .78);
-    --dock-item: rgba(255, 255, 255, .58);
-    --dock-item-hover: rgba(255, 255, 255, .85);
+    --dock-bg: rgba(255, 255, 255, .42);
+    --dock-item: rgba(244, 244, 245, .92);
+    --dock-item-hover: #ffffff;
     --dock-on: #ffffff;
     --dock-ink: var(--ink);
+    --dock-edge: rgba(0, 0, 0, .08);
     --intro-bg: #ffffff;
     --thumb: rgba(0, 0, 0, .3);
     --thumb-hover: rgba(0, 0, 0, .46);
@@ -3656,10 +3677,11 @@ kbd {
     :root { --r-card: 48px; }
 }
 :root:is([data-theme="dark"], [data-theme="oled"], [data-theme="slate"]) {
-    --dock-bg: rgba(44, 44, 47, .8);
-    --dock-item: rgba(255, 255, 255, .07);
-    --dock-item-hover: rgba(255, 255, 255, .13);
+    --dock-bg: rgba(30, 30, 32, .5);
+    --dock-item: rgba(255, 255, 255, .1);
+    --dock-item-hover: rgba(255, 255, 255, .18);
     --dock-on: #f4f4f5;
+    --dock-edge: rgba(255, 255, 255, .12);
     --thumb: rgba(255, 255, 255, .3);
     --thumb-hover: rgba(255, 255, 255, .5);
 }
@@ -3674,7 +3696,7 @@ kbd {
     border: 0;
 }
 
-.serif { font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: 0; }
+.serif { font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: -3px; }
 .chip {
     display: inline-block;
     padding: .06em .4em;
@@ -3860,76 +3882,86 @@ kbd {
    dark full pill, the others are quiet squircles that pick up a fill on hover.
    The first time it's seen, key caps slide out beside each label and a hint
    bubble floats above, then both tuck away for good. */
+/* Material 3 Expressive style: a frosted bar holding three tabs. The current
+   tab is a white full pill; the others are light grey squircle boxes. The bar's
+   own corners follow the selection: if the first tab is current, the bar's left
+   end becomes a full round too (and the right end for the last tab). */
 .dock {
+    --dock-h: 36px;
+    --dock-pad: 4px;
     position: fixed;
     left: 50%;
     bottom: max(16px, env(safe-area-inset-bottom));
     z-index: 35;
     display: flex;
-    gap: 2px;
-    padding: 4px;
-    border-radius: var(--r-xl);
+    gap: 4px;
+    padding: var(--dock-pad);
+    border-radius: calc(var(--radius-ctl) + var(--dock-pad)); /* tab corner + the gap, so the curves nest */
     background: var(--dock-bg);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5);
-    backdrop-filter: blur(18px) saturate(1.5);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .06);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    /* hairline edge + a soft lift so the bar holds its shape over any image */
+    box-shadow:
+        0 0 0 1px var(--dock-edge),
+        inset 0 1px 0 rgba(255, 255, 255, .55),
+        0 12px 32px rgba(0, 0, 0, .12),
+        0 2px 6px rgba(0, 0, 0, .06);
     transform: translateX(-50%);
-    transition: opacity var(--slow) var(--ease), translate var(--slow) var(--ease), visibility 0s;
+    transition:
+        opacity var(--slow) var(--ease),
+        translate var(--slow) var(--ease),
+        visibility 0s,
+        border-radius var(--spring-dur) var(--spring);
     /* the same dock on every page: view transitions keep it in place while
        the rest of the page cross-fades, so it never re-enters */
     view-transition-name: dock;
 }
-/* Icon-only by default. Hovering (or focusing) a tab slides its label out
-   beside the icon. The current tab is a dark pill showing just its name. */
+.dock:has(> .dock-item:first-child[aria-current="page"]) {
+    border-top-left-radius: calc(var(--dock-h) / 2 + var(--dock-pad));
+    border-bottom-left-radius: calc(var(--dock-h) / 2 + var(--dock-pad));
+    corner-top-left-shape: round;
+    corner-bottom-left-shape: round;
+}
+.dock:has(> .dock-item:last-child[aria-current="page"]) {
+    border-top-right-radius: calc(var(--dock-h) / 2 + var(--dock-pad));
+    border-bottom-right-radius: calc(var(--dock-h) / 2 + var(--dock-pad));
+    corner-top-right-shape: round;
+    corner-bottom-right-shape: round;
+}
+
 .dock-item {
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: 34px;
-    padding: 0 9px;
+    height: var(--dock-h);
+    padding: 0 14px;
     border-radius: var(--radius-ctl);
-    color: var(--ink-2);
-    font-size: 13.5px;
+    background: var(--dock-item);
+    color: var(--muted);
+    font-size: 14.5px;
     font-weight: 450;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
     transition:
-        padding var(--slow) var(--spring),
         border-radius var(--spring-dur) var(--spring),
         background-color var(--fast) var(--ease),
         color var(--fast) var(--ease),
         transform var(--fast) var(--ease);
 }
-.dock-item svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    transition: width var(--slow) var(--spring), opacity var(--fast) var(--ease), transform var(--spring-dur) var(--spring);
-}
-.dock-label {
-    display: inline-block;
-    max-width: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-width var(--slow) var(--spring), margin var(--slow) var(--spring), opacity var(--fast) var(--ease);
-}
-.dock-item:is(:hover, :focus-visible) { background: var(--dock-item-hover); color: var(--ink); border-radius: var(--r-md); padding: 0 12px 0 10px; }
-.dock-item:is(:hover, :focus-visible) .dock-label { max-width: 120px; margin-left: 7px; opacity: 1; }
-.dock-item:hover svg { transform: rotate(-6deg); }
+.dock-item:hover { background: var(--dock-item-hover); color: var(--ink); border-radius: var(--r-md); }
 .dock-item:active { transform: scale(.95); }
-
-.dock-item[aria-current="page"],
-.dock-item[aria-current="page"]:is(:hover, :focus-visible) {
-    padding: 0 14px;
-    border-radius: 17px;
+.dock-item[aria-current="page"] {
+    padding: 0 18px;
+    border-radius: calc(var(--dock-h) / 2);
     corner-shape: round;
-    background: var(--ink);
-    color: var(--on-ink);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    background: var(--dock-on);
+    color: var(--dock-ink);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
 }
-.dock-item[aria-current="page"] svg { width: 0; opacity: 0; transform: none; }
-.dock-item[aria-current="page"] .dock-label { max-width: 120px; margin-left: 0; opacity: 1; }
 .dock-item:focus-visible { outline-offset: 2px; }
+.dock-label { display: inline-block; }
+:root:is([data-theme="dark"], [data-theme="oled"], [data-theme="slate"]) .dock-item[aria-current="page"] { color: #171717; }
 
 /* page transitions: a quick cross-fade (supporting browsers) ... */
 @view-transition { navigation: auto; }
@@ -3942,18 +3974,20 @@ html.is-leaving body { opacity: 0; transition: opacity 180ms var(--ease); }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* key caps: collapsed to nothing until the first-visit hint */
+/* First-visit hint: for 2 seconds a round key cap (1 2 3) slides out beside
+   each tab name, then tucks away for good. */
 .dock-key {
     display: inline-grid;
     place-items: center;
-    min-width: 0;
     width: 0;
+    min-width: 0; /* the global kbd style sets 24px, which left a gap in every tab */
     height: 18px;
     margin-left: 0;
     padding: 0;
     overflow: hidden;
-    border-radius: var(--r-xs);
-    background: color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 50%;
+    corner-shape: round;
+    background: color-mix(in srgb, currentColor 14%, transparent);
     box-shadow: none;
     font-family: var(--code);
     font-size: 11px;
@@ -3962,46 +3996,7 @@ html.is-leaving body { opacity: 0; transition: opacity 180ms var(--ease); }
     opacity: 0;
     transition: width var(--slow) var(--spring), margin var(--slow) var(--spring), opacity var(--fast) var(--ease);
 }
-.dock.is-hint .dock-key { width: 18px; margin-left: 6px; opacity: .85; }
-
-.dock-hint {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 10px);
-    margin: 0;
-    padding: 7px 12px;
-    border-radius: var(--r-md);
-    background: var(--ink);
-    color: var(--on-ink);
-    font-size: 12.5px;
-    white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 6px) scale(.96);
-    transform-origin: 50% 100%;
-    transition: opacity var(--fast) var(--ease), transform var(--slow) var(--spring), visibility 0s linear var(--fast);
-    pointer-events: none;
-}
-.dock-hint b {
-    display: inline-grid;
-    place-items: center;
-    min-width: 18px;
-    height: 18px;
-    margin: 0 1px;
-    padding: 0 4px;
-    border-radius: var(--r-xs);
-    background: rgba(255, 255, 255, .18);
-    font-family: var(--code);
-    font-size: 11px;
-    font-weight: 500;
-}
-.dock.is-hint .dock-hint {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-    transition: opacity var(--fast) var(--ease), transform var(--slow) var(--spring), visibility 0s;
-}
+.dock.is-hint .dock-key { width: 18px; margin-left: 7px; opacity: .9; }
 
 @keyframes dock-in {
     from { opacity: 0; translate: 0 24px; }
@@ -4094,7 +4089,7 @@ html.is-scrubbing * { user-select: none !important; }
 .play-hero { max-width: 760px; margin-bottom: 64px; }
 .section-title,
 .play-title {
-    margin: 0 0 20px;
+    margin: 60px 0 20px;
     font-size: clamp(48px, 6vw, 96px);
     font-weight: 400;
     letter-spacing: -.035em;
@@ -4116,3 +4111,19 @@ html.is-scrubbing * { user-select: none !important; }
     .shell.is-solo { width: auto; padding-inline: var(--gutter); }
 }
 /* #endregion home-v3 */
+
+/* Hero text stays hidden until site.js has split it into words, so it never
+   shows in full, vanishes, then drops in. If the script never runs, it shows
+   anyway after a beat. */
+html.js .intro:not(.is-words) :is(.intro-title, .intro-lede, .intro-now) {
+    opacity: 0;
+    animation: intro-failsafe 0s linear 2.5s forwards;
+}
+@keyframes intro-failsafe { to { opacity: 1; } }
+.intro.is-words :is(.intro-title, .intro-lede, .intro-now) { opacity: 1; }
+
+/* The header lines up with the 75% content column on the pages that use it */
+body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: 12.5%; padding-right: 12.5%; }
+@media (max-width: 700px) {
+    body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: var(--gutter); padding-right: var(--gutter); }
+}

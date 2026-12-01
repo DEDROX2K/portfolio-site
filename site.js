@@ -778,9 +778,8 @@
     (function () {
         var root = document.documentElement;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        // the cord only hangs where people settle in to read: case studies, the
-        // about page, and its own demo page (opted in with <body data-pullcord>)
-        if (!document.querySelector(".case-body, main.about, [data-pullcord]")) return;
+        // the cord only hangs on case studies and its own demo page (opted in with <body data-pullcord>)
+        if (!document.querySelector(".case-body, [data-pullcord]")) return;
 
         var cord = document.createElement("div");
         cord.className = "pullcord";
@@ -1113,6 +1112,8 @@
 
     /* ---------- Accessibility panel: reading colour, font, size, motion ---------- */
     (function () {
+        // only case studies get reading settings; home, Play and About always stay in the white theme
+        if (!document.querySelector(".case-body")) return;
         var THEMES = [
             { v: "light", name: "Light", bg: "#f2f2f3", fg: "#171717" },
             { v: "sage", name: "Sage", bg: "#c5cac3", fg: "#262a25" },
@@ -1214,18 +1215,14 @@
         if (!body) return;
         var root = document.documentElement;
 
-        /* reading progress along the top edge */
-        var bar = document.createElement("div");
-        bar.className = "read-progress";
-        bar.setAttribute("aria-hidden", "true");
-        document.body.appendChild(bar);
+        /* how far through the case study someone has read (no bar on screen,
+           just the "read to end" event) */
         var queued = false, readToEnd = false;
         function progress() {
             queued = false;
             var top = body.getBoundingClientRect().top + window.scrollY;
             var span = body.offsetHeight - window.innerHeight;
             var p = span > 0 ? (window.scrollY - top + window.innerHeight * 0.15) / span : 1;
-            bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)).toFixed(4) + ")";
             // the number that matters: did they get to the end?
             if (p >= 0.9 && !readToEnd) {
                 readToEnd = true;
@@ -1390,7 +1387,8 @@
         if (hasRead) rows.push(["T", "Switch between Full and TL;DR"]);
         rows.push(["1 2 3", "Projects, Play, About"]);
         if (isCase) rows.push(["N", "Next case study"], ["P", "Previous case study"], ["← →", "Previous / next image in the viewer"]);
-        rows.push(["L", "Lights on or off"], ["Esc", "Close any panel or viewer"]);
+        if (document.querySelector(".case-body, [data-pullcord]")) rows.push(["L", "Lights on or off"]);
+        rows.push(["Esc", "Close any panel or viewer"]);
 
         var dlg = document.createElement("dialog");
         dlg.className = "keys-dialog";
@@ -2174,12 +2172,9 @@
        caps and a one-line hint, then never again. */
     (function () {
         var TABS = [
-            { key: "1", id: "cases", label: "Projects", href: "./#work", // lands on the grid, not the intro
-                icon: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
-            { key: "2", id: "play", label: "Play", href: "play.html",
-                icon: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>' },
-            { key: "3", id: "about", label: "About", href: "about.html",
-                icon: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.1-3.6 3.8-5.5 7-5.5s5.9 1.9 7 5.5"/>' }
+            { key: "1", id: "cases", label: "Projects", href: "./#work" }, // lands on the grid, not the intro
+            { key: "2", id: "play", label: "Play", href: "play.html" },
+            { key: "3", id: "about", label: "About", href: "about.html" }
         ];
         var path = location.pathname.split("/").pop() || "index.html";
         var current = /^play/.test(path) ? "play" : /^about/.test(path) ? "about" : /^(index\.html)?$/.test(path) ? "cases" : "";
@@ -2205,7 +2200,7 @@
             }
         });
 
-        var dock = null, hint = null, hintTimer = 0;
+        var dock = null, hintTimer = 0;
         function dismissHint() {
             if (!dock || !dock.classList.contains("is-hint")) return;
             clearTimeout(hintTimer);
@@ -2216,17 +2211,16 @@
         dock = document.createElement("nav");
         dock.className = "dock";
         dock.setAttribute("aria-label", "Sections");
-        dock.innerHTML = '<p class="dock-hint" aria-hidden="true">Tip: press <b>1</b> <b>2</b> <b>3</b> to jump between pages</p>' +
+        dock.innerHTML =
             TABS.map(function (t) {
                 return '<a class="dock-item" href="' + t.href + '" data-dock="' + t.id + '" aria-keyshortcuts="' + t.key + '"' +
                     (t.id === current ? ' aria-current="page"' : "") + ">" +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + "</svg>" +
                     "<span class=\"dock-label\">" + t.label + "</span>" +
                     '<kbd class="dock-key" aria-hidden="true">' + t.key + "</kbd></a>";
             }).join("");
         document.body.appendChild(dock);
         document.body.classList.add("has-dock");
-        hint = dock.querySelector(".dock-hint");
+        // (first-visit hint: every tab shows its name + key for 2s, see .is-hint in site.css)
         dock.addEventListener("click", function (e) {
             var a = e.target.closest(".dock-item");
             if (!a) return;
@@ -2248,7 +2242,7 @@
             try { localStorage.setItem("dockHint", "1"); } catch (e) { }
             setTimeout(function () {
                 dock.classList.add("is-hint");
-                hintTimer = setTimeout(dismissHint, 7000);
+                hintTimer = setTimeout(dismissHint, 2000);
             }, 500);
         }
         window.addEventListener("scroll", maybeShow, { passive: true });
@@ -2298,7 +2292,7 @@
         if (!homeIntro) return;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
             document.documentElement.dataset.motion === "reduce";
-        if (reduce) return;
+        if (reduce) { homeIntro.classList.add("is-words"); return; } // text is held hidden until this class lands
         var i = 0, STEP = 26;
         function wrap(node) {
             Array.prototype.slice.call(node.childNodes).forEach(function (n) {

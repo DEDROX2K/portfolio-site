@@ -13,7 +13,7 @@
     <link rel="icon" href="logo.png" type="image/png">
     <meta name="theme-color" content="#ffffff">
     <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
-    <script>try{var d=document.documentElement,s=localStorage;["theme","font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <script>try{var d=document.documentElement,s=localStorage;["motion"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
     <link rel="canonical" href="https://raghavprasanna.co.uk/about.html">
     <meta property="og:url" content="https://raghavprasanna.co.uk/about.html">
     <script type="application/ld+json">
@@ -47,12 +47,13 @@
         <section class="section-hero">
             <h1 class="section-title">About me</h1>
             <p class="section-intro">
-                A designer who also builds. Here's <strong>where I've worked,</strong>
-                <strong>what I studied,</strong> and what I get up to when I'm not at a screen.
+                I'm a product designer and creative technologist, moving towards AI product engineering. I work with
+                founders, engineers and customers to take products from a rough idea to something people use. I care
+                about owning the problem, not just the solution.
             </p>
         </section>
 
-        <section class="about-hero">
+        <section class="about-profile" aria-label="Profile">
             <!-- Drag (or swipe / arrow keys) to move between photos. Add or remove <img> tags to change them. -->
             <div class="about-portrait about-carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos">
                 <div class="about-carousel-track">
@@ -68,50 +69,40 @@
                 </div>
                 <div class="about-carousel-dots" aria-hidden="true"></div>
             </div>
-            <p class="about-intro">
-                Product designer and creative technologist <strong>moving towards AI product engineering</strong>.
-                I've worked across <strong>LLMs, physical kiosks, data platforms and gamified products</strong>,
-                alongside founders, engineers and customers, taking products from concept to delivery. I speak
-                the language of both the user and the engineer, which saves a lot of headaches.
-            </p>
+
+            <dl class="about-facts">
+                <div><dt>Now</dt><dd>Product Development Assistant / Creative Technologist at Aircards</dd></div>
+                <div><dt>Based</dt><dd>London, UK. Moving to India in a few months</dd></div>
+                <div><dt>Worked on</dt><dd>LLM products, physical kiosks, data platforms and gamified products</dd></div>
+                <div><dt>Looking for</dt><dd>A role where I can take ownership, learn from good people and build things worth building</dd></div>
+            </dl>
         </section>
 
         <!-- Logo strip: replace with the logos you want to show (one wide image, black on transparent). -->
-        <div class="about-logos">
-            <img src="images/DEDROX.DSGN/Company-strip.png" alt="Brands I have designed for" decoding="async">
-        </div>
+        <section class="about-section">
+            <h2 class="about-heading">Brands I've designed for</h2>
+            <div class="about-logos">
+                <img src="images/DEDROX.DSGN/Company-strip.png" alt="Logos of brands I have designed for" decoding="async">
+            </div>
+        </section>
 
         <section class="about-section" id="experience">
             <h2 class="about-heading">Experience</h2>
             <ul class="exp-list">
-                <li><span class="exp-role">Product Development Assistant / Creative Technologist</span><span class="exp-org">Aircards</span><span class="exp-date">Mar 2025 – Present</span></li>
-                <li><span class="exp-role">Gamified UX Designer</span><span class="exp-org">Studio Nefce</span><span class="exp-date">Jan 2025 – Mar 2025</span></li>
-                <li><span class="exp-role">Product Designer (Part-time)</span><span class="exp-org">Opendatabay</span><span class="exp-date">Oct 2024 – Jan 2025</span></li>
-                <li><span class="exp-role">Freelance Designer &amp; Developer</span><span class="exp-org">Independent</span><span class="exp-date">2018 – Present</span></li>
+                <li><span class="exp-date">Mar 2025 – Now</span><span class="exp-role">Product Development Assistant / Creative Technologist</span><span class="exp-org">Aircards</span></li>
+                <li><span class="exp-date">Jan – Mar 2025</span><span class="exp-role">Gamified UX Designer</span><span class="exp-org">Studio Nefce</span></li>
+                <li><span class="exp-date">Oct 2024 – Jan 2025</span><span class="exp-role">Product Designer, part-time</span><span class="exp-org">Opendatabay</span></li>
+                <li><span class="exp-date">2018 – Now</span><span class="exp-role">Freelance Designer &amp; Developer</span><span class="exp-org">Independent</span></li>
             </ul>
         </section>
 
         <section class="about-section" id="education">
             <h2 class="about-heading">Education</h2>
             <ul class="exp-list">
-                <li><span class="exp-role">MSc User Experience Design</span><span class="exp-org">Birmingham City University, UK</span><span class="exp-date">2024 – 2025</span></li>
-                <li><span class="exp-role">International Diploma in Communication Design</span><span class="exp-org">NICC International Design College, India</span><span class="exp-date">2019 – 2022</span></li>
-                <li><span class="exp-role">BSc Visual Communication</span><span class="exp-org">Bharathiar University, India</span><span class="exp-date">2019 – 2021</span></li>
+                <li><span class="exp-date">2024 – 2025</span><span class="exp-role">MSc User Experience Design</span><span class="exp-org">Birmingham City University, UK</span></li>
+                <li><span class="exp-date">2019 – 2022</span><span class="exp-role">International Diploma in Communication Design</span><span class="exp-org">NICC International Design College, India</span></li>
+                <li><span class="exp-date">2019 – 2021</span><span class="exp-role">BSc Visual Communication</span><span class="exp-org">Bharathiar University, India</span></li>
             </ul>
-        </section>
-
-        <section class="about-section" id="beyond">
-            <h2 class="about-heading">Beyond the work</h2>
-            <div class="about-copy">
-                <p>
-                    I'm based in the UK and <strong>relocating to India</strong> in a few months. I'm looking for a role
-                    where I can <strong>take ownership</strong>, learn from great people, and build products that are
-                    actually worth building.
-                </p>
-                <p>
-                    I don't just want to own the solution; <strong>I want to own the problem.</strong>
-                </p>
-            </div>
         </section>
 
         <!-- Photos: drop two landscape photos (about 3:2) into images/about/ and swap each
@@ -121,19 +112,18 @@
             <div class="about-photo is-placeholder" role="img" aria-label="Photo coming soon">images/about/life-2.jpg</div>
         </div>
 
-        <section class="about-connect">
-            <div>
-                <h2 class="connect-title"><span>Always happy to</span> connect</h2>
-                <ul class="connect-links">
-                    <li><a class="u-link" href="https://www.linkedin.com/in/raghav-prasanna-b530621b0/" target="_blank" rel="noopener"><span class="arrow-out">LinkedIn</span></a></li>
-                    <li><a class="u-link" href="https://github.com/dedrox2k" target="_blank" rel="noopener"><span class="arrow-out">GitHub</span></a></li>
-                    <li><a class="u-link" href="https://www.behance.net/raghavprasanna" target="_blank" rel="noopener"><span class="arrow-out">Behance</span></a></li>
-                    <li><a class="u-link" href="https://dribbble.com/DEDROX2K" target="_blank" rel="noopener"><span class="arrow-out">Dribbble</span></a></li>
-                    <li><a class="u-link" href="https://medium.com/@RaghavPrasannaUX" target="_blank" rel="noopener"><span class="arrow-out">Medium</span></a></li>
-                    <li><a class="u-link" href="https://www.instagram.com/dedrox__/" target="_blank" rel="noopener"><span class="arrow-out">Instagram</span></a></li>
-                </ul>
-            </div>
-            <a class="btn-dark" href="mailto:raghavprasanna2000@gmail.com"><span class="arrow-out is-mail">Let's talk</span></a>
+        <section class="about-section about-contact" id="contact">
+            <h2 class="about-heading">Get in touch</h2>
+            <p class="contact-line">Email is the quickest way to reach me.</p>
+            <a class="contact-email" href="mailto:raghavprasanna2000@gmail.com">raghavprasanna2000@gmail.com</a>
+            <ul class="connect-links">
+                <li><a href="https://www.linkedin.com/in/raghav-prasanna-b530621b0/" target="_blank" rel="noopener"><span class="arrow-out">LinkedIn</span></a></li>
+                <li><a href="https://github.com/dedrox2k" target="_blank" rel="noopener"><span class="arrow-out">GitHub</span></a></li>
+                <li><a href="https://www.behance.net/raghavprasanna" target="_blank" rel="noopener"><span class="arrow-out">Behance</span></a></li>
+                <li><a href="https://dribbble.com/DEDROX2K" target="_blank" rel="noopener"><span class="arrow-out">Dribbble</span></a></li>
+                <li><a href="https://medium.com/@RaghavPrasannaUX" target="_blank" rel="noopener"><span class="arrow-out">Medium</span></a></li>
+                <li><a href="https://www.instagram.com/dedrox__/" target="_blank" rel="noopener"><span class="arrow-out">Instagram</span></a></li>
+            </ul>
         </section>
 
         <footer class="about-footer"><span>2026</span> Raghav Prasanna</footer>

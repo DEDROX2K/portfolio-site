@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opendatabay — Raghav Prasanna</title>
+    <meta name="description" content="Opendatabay case study: how an AI data marketplace can check datasets for sellers and buyers, price them fairly, and handle data that can't leave its owner.">
+
+    <meta property="og:title" content="Opendatabay — Making an AI data marketplace people can trust">
+    <meta property="og:description" content="Product case study on checking uploads automatically, pricing data by how it's used, and keeping sensitive data where it is.">
+    <meta property="og:image" content="https://raghavprasanna.co.uk/images/id-peek-card.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["theme","font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://raghavprasanna.co.uk/opendatabay.html">
+    <meta property="og:url" content="https://raghavprasanna.co.uk/opendatabay.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://raghavprasanna.co.uk/opendatabay.html#work", "url": "https://raghavprasanna.co.uk/opendatabay.html", "name": "Making an AI data marketplace people can trust", "headline": "Making an AI data marketplace people can trust", "description": "Checking uploads automatically, pricing data by how it's used, and keeping sensitive data where it is, for the Opendatabay AI data marketplace.", "image": "https://raghavprasanna.co.uk/images/case/db-supplier-dashboard.svg", "keywords": "AI, Product design, Concept, Marketplace", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://raghavprasanna.co.uk/#person", "name": "Raghav Prasanna", "url": "https://raghavprasanna.co.uk/"}, "isPartOf": {"@id": "https://raghavprasanna.co.uk/#website"}, "dateCreated": "2026"}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc">London, UK</span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a href="play.html">Play</a>
+            <a href="about.html">About</a>
+            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <span class="site-clock"><time data-clock>--:--</time></span>
+        </nav>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <a class="back-link" href="./" aria-label="Back to home"><span>Back to home</span></a>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#problem">The problem</a></li>
+                    <li><a href="#approach">The idea</a></li>
+                    <li><a href="#how">How it works</a></li>
+                    <li><a href="#screens">The screens</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#sensitive">Private data</a></li>
+                    <li><a href="#next">Next steps</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <figure class="case-hero">
+                <img src="images/case/db-supplier-dashboard.svg" alt="The seller's upload screen: five steps along the top, a warning that three columns contain names, a table of columns marked as personal or clean, and a listing that has been written automatically" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <!-- Intro: the whole case study in one screen -->
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <ul class="tags"><li>Concept</li><li>Product design</li><li>AI</li></ul>
+                <h1 class="case-title">Opendatabay</h1>
+                <p class="case-sub">A marketplace where people sell data to companies training AI, designed so both sides can trust what they're getting.</p>
+
+                <dl class="case-meta">
+                    <div><dt>Timeline</dt><dd>2026 · Concept</dd></div>
+                    <div><dt>Team</dt><dd>Solo</dd></div>
+                    <div><dt>Role</dt><dd>Product &amp; UX, AI systems design</dd></div>
+                    <div><dt>Skills</dt><dd>Product strategy, systems design, pricing, UI</dd></div>
+                </dl>
+
+                <p class="note">This is a concept project. I designed it end to end, but it hasn't been built or launched.</p>
+
+                <h2 class="case-lss">Companies building AI need data. The people who own good data want to sell it. The trouble is that neither side trusts the other.</h2>
+                <p>If you're about to pay for a dataset, you want to know what's in it, whether you're allowed to use it, and whether it's any good. Most sellers can't answer that without days of work. I designed how the marketplace in the middle answers it for them.</p>
+
+                <ol class="case-points">
+                    <li>
+                        <h3><span>01</span>Check it on the way in</h3>
+                        <p>Every upload is checked automatically. The system writes the description, spots personal details and suggests a license.</p>
+                    </li>
+                    <li>
+                        <h3><span>02</span>Pay for what you use</h3>
+                        <p>The price depends on what you'll do with the data, then on how much of it you actually use.</p>
+                    </li>
+                    <li>
+                        <h3><span>03</span>Private data stays put</h3>
+                        <p>Hospitals and banks can't hand their records over. So the data stays with them, and the work goes to it.</p>
+                    </li>
+                </ol>
+
+                <div class="case-rows">
+                    <div class="case-row">
+                        <h3>Challenge</h3>
+                        <div>
+                            <p>Sellers upload files with no description and personal details tucked into free-text notes. Buyers describe what they need instead of searching by name. <mark class="cs-mark">Having someone review every upload by hand would cost more than most datasets earn.</mark></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="case-section" id="problem">
+                <p class="cs-kicker">The problem</p>
+                <h2>Why buyers hesitate</h2>
+                <p>
+                    Say a team needs French legal contracts to train a model. They'll probably find a few datasets that
+                    look right. What they can't tell is whether the files are clean, or whether someone's name and phone
+                    number are buried in a notes column.
+                </p>
+                <p>
+                    They also can't easily tell if the license lets them use it in a product. Get that wrong and you end
+                    up with a weak model, or a legal headache a year later.
+                </p>
+                <p>
+                    Sellers have their own worries. They don't want to share too much, they don't have time to write
+                    documentation, and they've no idea what their data is worth.
+                </p>
+                <p>
+                    Search doesn't help either. People type things like "French legal contracts, fine for commercial
+                    use", and a plain keyword search has no idea what to do with that.
+                </p>
+            </section>
+
+            <section class="case-section" id="approach">
+                <p class="cs-kicker">The idea</p>
+                <h2>Check everything the moment it's uploaded</h2>
+                <p>
+                    Instead of reviewing datasets after they're listed, I moved all the checking to the moment a seller
+                    uploads. The system reads the file, writes a description, flags personal details and suggests a
+                    license. The seller just reads it over and approves.
+                </p>
+                <p>
+                    Publishing goes from a chore to a few minutes. And buyers see facts the platform has checked, not
+                    just whatever the seller wrote.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/db-marketplace.svg" alt="Diagram: sellers' raw uploads on the left go through Opendatabay's checks in the middle (personal data scan, automatic description, license check, quality gate) and come out as matching datasets for AI teams on the right" loading="lazy" decoding="async">
+                    <figcaption>Every upload goes through the same four checks before a buyer can see it.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section" id="how">
+                <p class="cs-kicker">How it works</p>
+                <h2>Two journeys through the same checks</h2>
+                <p>One journey is a seller getting a file listed. The other is a buyer finding the right data. Click through the steps.</p>
+
+                <h3>Seller: from a file to a listing</h3>
+                <div class="stages">
+                    <div class="stage-tabs" role="tablist" aria-label="Seller steps">
+                        <button type="button" class="stage-tab" role="tab">01 Upload</button>
+                        <button type="button" class="stage-tab" role="tab">02 Hold</button>
+                        <button type="button" class="stage-tab" role="tab">03 Scan</button>
+                        <button type="button" class="stage-tab" role="tab">04 Describe</button>
+                        <button type="button" class="stage-tab" role="tab">05 Approve</button>
+                        <button type="button" class="stage-tab" role="tab">06 Publish</button>
+                    </div>
+                    <div class="stage-panels">
+                        <div class="stage-panel" role="tabpanel">
+                            <h4>Upload</h4>
+                            <p>The seller drops in a spreadsheet, a folder of documents or a pack of images. Big uploads can pause and carry on later, and every file gets a virus check.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Hold</h4>
+                            <p>The file waits somewhere buyers can't see it. The system reads the first few rows to work out what each column holds.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Scan</h4>
+                            <p>It looks for names, emails, phone numbers and ID or card numbers. Each column ends up marked as personal, clean, or worth a second look.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Describe</h4>
+                            <p>The system drafts a title, description and tags, and suggests a license. It's only ever a draft. Nothing goes live until the seller says so.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Approve</h4>
+                            <p>A set of rules decides whether to approve it, send it back with a list of fixes, or pass it to a person. Every decision is saved with the reason.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Publish</h4>
+                            <p>The listing goes live. That version of the file and its license are locked, so a buyer always knows exactly what they bought.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Buyer: from a need to a purchase</h3>
+                <div class="stages">
+                    <div class="stage-tabs" role="tablist" aria-label="Buyer steps">
+                        <button type="button" class="stage-tab" role="tab">01 Ask</button>
+                        <button type="button" class="stage-tab" role="tab">02 Understand</button>
+                        <button type="button" class="stage-tab" role="tab">03 Find</button>
+                        <button type="button" class="stage-tab" role="tab">04 Sort</button>
+                        <button type="button" class="stage-tab" role="tab">05 Preview</button>
+                        <button type="button" class="stage-tab" role="tab">06 Access</button>
+                    </div>
+                    <div class="stage-panels">
+                        <div class="stage-panel" role="tabpanel">
+                            <h4>Ask</h4>
+                            <p>The buyer types what they need in a normal sentence, or picks filters for topic, language, license and size.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Understand</h4>
+                            <p>The search splits the sentence into must-haves, like "has to allow commercial use", and nice-to-haves, like "support chats in Portuguese".</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Find</h4>
+                            <p>It looks for matching words and matching meaning at the same time. Anything that breaks a must-have is dropped straight away.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Sort</h4>
+                            <p>Results are ordered by fit, quality, how trusted the seller is and how recent the data is. Each one says why it showed up.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Preview</h4>
+                            <p>Before paying, the buyer sees the columns, what the personal data check found, the license and a cleaned-up sample.</p>
+                        </div>
+                        <div class="stage-panel" role="tabpanel" hidden>
+                            <h4>Access</h4>
+                            <p>Buying gives access for a set purpose and a set time. There's a record of which version of the data went into which model.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p>
+                    Behind the scenes I kept it simple. The checks run as a fixed list of steps rather than an AI deciding
+                    what to do next, because when a listing gets rejected, someone needs to see exactly why.
+                </p>
+            </section>
+
+            <section class="case-section" id="screens" data-tldr>
+                <p class="cs-kicker">The screens</p>
+                <h2>One screen for sellers, one for buyers</h2>
+                <p>
+                    The seller's screen is about getting a messy file listed with as few decisions as possible. Anything
+                    blocking sits in a short to-do list at the top, and each item has a one-click fix.
+                </p>
+                <p>
+                    Sellers can hide a column from buyers without deleting it, which takes the fear out of sharing. A
+                    "see it as a buyer" switch shows exactly what will be public.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/db-supplier-dashboard.svg" alt="The seller's upload screen: progress steps, a warning that three columns contain names with a Redact all button, a column table and the automatically written listing" loading="lazy" decoding="async">
+                    <figcaption>The seller's screen: where the upload is up to, what needs fixing, and a listing that's already written.</figcaption>
+                </figure>
+                <p>
+                    The buyer's screen is a single search box. Under it, small tags show how the search read the
+                    request, like "Language: French". If it got something wrong, you remove the tag.
+                </p>
+                <p>
+                    Each result shows whether the seller is verified, a quality score, the license and why it matched.
+                    Before buying, one click confirms the license covers what you plan to do.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/db-buyer-explorer.svg" alt="The buyer's search screen: a plain-English search, removable tags showing how it was understood, filters on the left and results that each say why they matched" loading="lazy" decoding="async">
+                    <figcaption>The buyer's screen: the search shows how it understood you, and every result explains itself.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section" id="pricing">
+                <p class="cs-kicker">Pricing</p>
+                <h2>Paying for how you use the data</h2>
+                <p>
+                    One flat price for a whole dataset rarely fits. A team testing a model might need a small slice of a
+                    huge file, and a flat price makes them pay for everything they'll never touch.
+                </p>
+                <p>
+                    Teams fine-tuning models run lots of short experiments and would rather pay per run. New rules like
+                    the EU AI Act also mean buyers have to show where their training data came from. So they're paying
+                    for proof they're allowed to use it, not just the rows.
+                </p>
+                <p>
+                    So the price depends first on what you'll do with the data, then on how much you use. There are three
+                    levels, and the license holds you to the one you picked. Doing more later means a new agreement,
+                    never a quiet upgrade.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/lic-tiers.svg" alt="Three ways to license: testing only, commercial training, and open-source release, each with how it's billed, how it's priced, who owns the model and whether the seller can check" loading="lazy" decoding="async">
+                    <figcaption>What you're using the data for sets your price and your rights.</figcaption>
+                </figure>
+                <p>
+                    Paying by usage only works if both sides believe the numbers. Every charge goes into a log nobody
+                    can quietly edit. Sellers can check their own entries, and a buyer's bill points to the exact ones it
+                    came from.
+                </p>
+                <p>
+                    The first thing big companies ask is who owns the model they train. My answer: the buyer owns the
+                    model, the seller keeps the data, and the license says what the model can be used for. Releasing a
+                    model publicly needs the seller's sign-off, because once it's out you can't take it back.
+                </p>
+
+                <div class="cs-tradeoff">
+                    <p class="cs-label">A tradeoff I made</p>
+                    <h3>Pay-per-use, but not only pay-per-use</h3>
+                    <dl>
+                        <div><dt>What I wanted</dt><dd>Price everything by use, so using a small slice costs a small amount.</dd></div>
+                        <div><dt>What I chose</dt><dd>Keep a flat full-dataset price next to pay-per-use. Big buyers take the flat deal, everyone else pays as they go.</dd></div>
+                        <div><dt>Why</dt><dd>Teams who use a dataset heavily would end up paying more per use than they would for a flat deal, and sellers would lose those big sales.</dd></div>
+                        <div><dt>The cost</dt><dd>Two pricing models to explain and enforce, instead of one simple story.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="case-section" id="sensitive">
+                <p class="cs-kicker">Private data</p>
+                <h2>When the data can't leave the building</h2>
+                <p>
+                    Banks, hospitals and big companies won't hand raw records to anyone else. Regulators often want the
+                    data kept in the same country too. No upload screen fixes that, so the platform has to work with data
+                    it never copies.
+                </p>
+                <p>
+                    The first step is letting sellers keep their own storage. They hold the files and the encryption
+                    keys, and our checking tool runs inside their system. We get a temporary key, and only descriptions
+                    and cleaned samples come back.
+                </p>
+                <p>
+                    If they want us out, they change the key. Their legal team's question changes from "where does our
+                    data go?" to "what can this key do?", which is far easier to answer.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/zt-byos.svg" alt="The seller keeps the raw data, the encryption key and our checker on their side. Opendatabay only holds listings, access records, a usage log and job status, and gets a temporary key" loading="lazy" decoding="async">
+                    <figcaption>The raw data never moves. Opendatabay holds a temporary key and the paperwork.</figcaption>
+                </figure>
+                <p>
+                    Buyers who need to train on this kind of data send the training to the data instead. It runs on a
+                    sealed computer on the seller's side that only accepts approved code. The trained model can leave,
+                    the raw rows can't.
+                </p>
+                <p>
+                    A model can still memorise bits of what it learned from. For the most sensitive data, a little
+                    statistical noise is added during training. You lose a bit of accuracy, but individual records stay
+                    private.
+                </p>
+                <figure class="case-figure">
+                    <img src="images/case/zt-tiers.svg" alt="Five levels of protection, from standard storage up to joint analysis where nobody sees the raw data. Each step is more locked down and more expensive" loading="lazy" decoding="async">
+                    <figcaption>Five levels of protection. Each one is safer and costs more, so buyers pick the lowest their lawyers accept.</figcaption>
+                </figure>
+                <p>
+                    Every listing says which level it uses and what that level doesn't cover. The sealed computer, for
+                    example, stops raw data leaving but can't stop a model memorising it.
+                </p>
+            </section>
+
+            <section class="case-section" id="next" data-tldr>
+                <p class="cs-kicker">Next steps</p>
+                <h2>What I'd build first</h2>
+                <p>
+                    I'd start with the "keep your own storage" option, using one dataset and two sellers. The test is
+                    simple: not a single raw row leaves their system.
+                </p>
+                <p>
+                    Next, a small pricing trial with a few sellers and buyers to find out what people will really pay.
+                    Alongside it, license templates for each level, written with a lawyer.
+                </p>
+                <p>
+                    After that comes training on the seller's side for testing jobs. The extra privacy protections come
+                    last, once there's a customer who needs them.
+                </p>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="Case2.html" rel="prev"><small>Previous case study</small><span>Air Buddy</span></a>
+                <a class="next-case" href="tallybird.html" rel="next"><small>Next case study</small><span>Tallybird</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+</body>
+
+</html>

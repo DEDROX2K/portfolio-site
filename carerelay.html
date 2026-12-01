@@ -60,12 +60,12 @@
                     <li><a href="#overview">Overview</a></li>
                     <li><a href="#system">Where it started</a></li>
                     <li><a href="#users">Who it's for</a></li>
-                    <li><a href="#escalation">The escalation chain</a></li>
-                    <li><a href="#alignment">Getting aligned</a></li>
+                    <li><a href="#escalation">The key idea</a></li>
+                    <li><a href="#alignment">Working together</a></li>
                     <li><a href="#priority">What matters most</a></li>
-                    <li><a href="#testing">Testing for speed</a></li>
+                    <li><a href="#testing">Testing</a></li>
                     <li><a href="#designs">Final designs</a></li>
-                    <li><a href="#outcome">Outcome</a></li>
+                    <li><a href="#outcome">Where it landed</a></li>
                     <li><a href="#learnings">What I learned</a></li>
                     <li><a href="#principles">Principles used</a></li>
                 </ul>
@@ -91,80 +91,75 @@
                     <div><dt>Skills</dt><dd>System mapping, interviews, MoSCoW, IA, testing, UI</dd></div>
                 </dl>
 
-                <p class="cs-label">Long story short</p>
-                <h2 class="case-lss">I turned a remote-monitoring vision into an alert dashboard nurses can act on in seconds.</h2>
-                <p>An IoT healthcare company wanted to sell remote patient monitoring (RPM) to clinics and hospitals as a white-label service. They had a vision and a business case, but no product. I was brought in to turn the idea into something they could demo, sell and grow. CareRelay is the name I use here for the platform.</p>
+                <h2 class="case-lss">I designed the screen nurses use when a patient at home needs help, so they can spot the problem and act on it in seconds.</h2>
+                <p>A healthcare company wanted to sell remote patient monitoring to clinics and hospitals under their own brand. Patients wear small devices at home, and staff keep an eye on them from a screen. The company had the idea and the business case, but no product yet.</p>
+                <p>I was brought in to turn the idea into something they could demo, sell and build on. CareRelay is the name I use for it here.</p>
 
                 <ol class="case-points">
                     <li>
-                        <h3><span>01</span>Systems</h3>
-                        <p>Mapped the full alert lifecycle and reframed the product as an escalation system, not a data dashboard.</p>
+                        <h3><span>01</span>The whole picture</h3>
+                        <p>I mapped what happens from a reading to a closed case, and realised the product is really about passing alerts up a chain.</p>
                     </li>
                     <li>
-                        <h3><span>02</span>Prioritisation</h3>
-                        <p>Ranked clinical data into four tiers and scoped the MVP with MoSCoW to fit a tight budget.</p>
+                        <h3><span>02</span>What matters most</h3>
+                        <p>I sorted the medical data into four levels of urgency, and cut the first version down to fit a tight budget.</p>
                     </li>
                     <li>
-                        <h3><span>03</span>Testing</h3>
-                        <p>Ran A/B tests with clinical staff that measured time to find the critical alert, not preference.</p>
+                        <h3><span>03</span>Testing for speed</h3>
+                        <p>I tested layouts with clinical staff by timing how fast they found the urgent patient, not by asking which they liked.</p>
                     </li>
                 </ol>
-
-                <div class="case-hmw">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5h-1A3.5 3.5 0 0 1 3 14V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 3v-3Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.5-.7 1v.3M12 15.6v.01"/></svg>
-                    <p>How might we make sure the right person sees a critical alert, and acts on it, within seconds?</p>
-                </div>
 
                 <div class="case-rows">
                     <div class="case-row">
                         <h3>Challenge</h3>
                         <div>
-                            <p>When a patient presses SOS, someone needs to respond in about eight seconds. RPM produces a flood of numbers, and <mark class="cs-mark">every second a nurse spends hunting through a cluttered screen is a second the patient doesn't have</mark>. All on a short timeline, with a small team and a strict budget.</p>
+                            <p>When a patient presses SOS, someone needs to respond in about eight seconds. The devices send a constant stream of numbers, and <mark class="cs-mark">every second a nurse spends searching a cluttered screen is a second the patient doesn't have</mark>. We had a short timeline, a small team and a tight budget.</p>
                         </div>
                     </div>
                     <div class="case-row">
                         <h3>Outcome</h3>
                         <div>
-                            <p>The client agreed to the recommended changes, including several new features, and the MVP was built around the alert-first layout that won in testing.</p><div class="case-stats"><div><b>~8 sec</b><span>response window every screen was tested against</span></div><div><b>3 levels</b><span>of escalation: nurse, supervisor, doctor</span></div><div><b>2 views</b><span>read and react, or act and manage</span></div></div>
+                            <p>The first version was built around the layout that put alerts first, which won in testing.</p><div class="case-stats"><div><b>~8 sec</b><span>response window every screen was tested against</span></div><div><b>3 levels</b><span>of escalation: nurse, supervisor, doctor</span></div><div><b>2 views</b><span>read and react, or act and manage</span></div></div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <section class="case-section" id="system">
-                <p class="cs-kicker">Context</p>
+                <p class="cs-kicker">The starting point</p>
                 <h2>Where it started</h2>
-                <p>The client had a lot going for them, and one big gap.</p>
+                <p>The client had a clear plan and people behind it. What they didn't have was anything people could use.</p>
                 <div class="cs-grid2 rp-have">
                     <div class="cs-card">
                         <h4>What they had</h4>
-                        <p>A strong vision. A clear business case. Stakeholders who were on board.</p>
+                        <p>A clear idea, a business case, and a team who believed in it.</p>
                     </div>
                     <div class="cs-card">
                         <h4>What they didn't</h4>
-                        <p>A usable product. No dashboard, no workflows, and no shared picture of how nurses and doctors would actually use it day to day.</p>
+                        <p>No dashboard and no flows. Nobody had worked out how nurses and doctors would actually use it day to day.</p>
                     </div>
                 </div>
 
-                <h3>The constraints</h3>
+                <h3>What we were working with</h3>
                 <ul class="rp-tags">
                     <li>Short, fixed timeline</li>
                     <li>Small design and dev team</li>
-                    <li>Strict budget</li>
-                    <li>High clinical expectations</li>
+                    <li>Tight budget</li>
+                    <li>High expectations from clinicians</li>
                 </ul>
-                <div class="note">The biggest risk wasn't under-designing. It was over-designing, or designing before we understood the system.</div>
+                <div class="note">With so little time, the real danger was designing too much, or designing before we understood how it all worked.</div>
 
                 <h3>Three questions first</h3>
                 <p>So before drawing anything, I asked:</p>
                 <ol class="rp-qs">
-                    <li>How does an RPM system actually work?</li>
-                    <li>What job does the dashboard do inside it?</li>
+                    <li>How does remote monitoring actually work?</li>
+                    <li>What does the dashboard need to do within it?</li>
                     <li>Who are we really designing for?</li>
                 </ol>
 
-                <h3>How RPM works, end to end</h3>
-                <p>I mapped the whole lifecycle of an alert, from a sensor reading to a closed case. Tap through it.</p>
+                <h3>How it works, start to finish</h3>
+                <p>I mapped everything that happens to an alert, from a device reading to a closed case. Tap through it.</p>
                 <div class="stages cs-flow rp-flow6">
                     <div class="stage-tabs" role="tablist" aria-label="Remote patient monitoring lifecycle">
                         <button type="button" class="stage-tab" role="tab"><small>01</small><b>Measure</b></button>
@@ -176,21 +171,23 @@
                     </div>
                     <div class="stage-panels">
                         <div class="stage-panel" role="tabpanel"><h4>Measure</h4><p>Wearables and home devices read heart rate, blood oxygen, blood pressure, temperature and breathing rate. The patient also has an SOS button.</p></div>
-                        <div class="stage-panel" role="tabpanel" hidden><h4>Send</h4><p>Readings travel through a gateway to the cloud, continuously.</p></div>
-                        <div class="stage-panel" role="tabpanel" hidden><h4>Check</h4><p>Every reading is compared with thresholds the doctor set for that specific patient.</p></div>
-                        <div class="stage-panel" role="tabpanel" hidden><h4>Alert</h4><p>Cross a threshold, or press SOS, and an alert fires. It goes to the patient's assigned nurse first. <strong>This is where the dashboard lives.</strong></p></div>
-                        <div class="stage-panel" role="tabpanel" hidden><h4>Respond</h4><p>Someone acknowledges, checks in, or acts. If nobody does, the alert climbs the escalation chain.</p></div>
-                        <div class="stage-panel" role="tabpanel" hidden><h4>Record</h4><p>Everything is logged: who saw it, who acted, how long it took. That history feeds the next decision, and the audit trail.</p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Send</h4><p>Readings are sent online all the time, through a small hub in the patient's home.</p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Check</h4><p>Every reading is compared with the limits the doctor set for that particular patient.</p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Alert</h4><p>If a reading goes past a limit, or the patient presses SOS, an alert goes to their nurse first. <strong>This is where the dashboard comes in.</strong></p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Respond</h4><p>Someone picks it up, checks in, or acts. If nobody does, it passes to the next person up.</p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Record</h4><p>Everything is saved: who saw it, who acted and how long it took. That history helps with the next decision, and with any review later.</p></div>
                     </div>
                 </div>
             </section>
             <section class="case-section" id="users">
-                <p class="cs-kicker">Context</p>
+                <p class="cs-kicker">The people</p>
                 <h2>Who it's for</h2>
                 <p>
-                    I focused on the decisions each person is responsible for, not just their job title. Healthcare
-                    personas helped me map who touches the dashboard most, and interviews with each group showed me
-                    what could break the platform for them.
+                    I looked at the decisions each person makes, not just their job title. That showed me who uses the
+                    dashboard most.
+                </p>
+                <p>
+                    Talking to each group showed me what would make the product fail for them.
                 </p>
                 <div class="cs-grid2">
                     <div class="cs-card">
@@ -205,25 +202,25 @@
                     </div>
                     <div class="cs-card">
                         <h4><span>P3</span>Doctor</h4>
-                        <p><strong>Decides:</strong> what's the treatment, and what should the thresholds be?</p>
-                        <p style="margin-top:8px"><strong>Needs:</strong> every patient across wards, trends over time, and controls to add patients and adjust limits.</p>
+                        <p><strong>Decides:</strong> what's the treatment, and where should each patient's limits be?</p>
+                        <p style="margin-top:8px"><strong>Needs:</strong> every patient across the wards, how readings change over time, and a way to add patients and change their limits.</p>
                     </div>
                     <div class="cs-card">
-                        <h4><span>!</span>The common thread</h4>
-                        <p>Nobody wanted more data. Everyone wanted less noise. Too many low-priority alerts train people to ignore all of them.</p>
+                        <h4><span>!</span>What they all said</h4>
+                        <p>Nobody asked for more data. They all wanted fewer interruptions. Get too many minor alerts and you start ignoring all of them.</p>
                         <ul class="cs-chips"><li><a href="#p-fatigue">Alarm fatigue</a></li></ul>
                     </div>
                 </div>
             </section>
             <section class="case-section" id="escalation">
-                <p class="cs-kicker">Problem</p>
-                <h2>The insight: it's an escalation system</h2>
+                <p class="cs-kicker">The key idea</p>
+                <h2>Alerts get passed up a chain</h2>
                 <p>
-                    Mapping the lifecycle changed how I saw the product. This isn't a data dashboard. It's a relay.
-                    Alerts pass up three levels until someone picks them up.
+                    Mapping it all out changed how I saw the product. It wasn't really a screen full of data. It was a
+                    relay, where an alert moves up three people until someone takes it.
                 </p>
                 <p>
-                    Try it. Trigger an SOS, then respond, or let it time out and watch it climb.
+                    Try it. Trigger an SOS, then respond, or wait and watch it move up.
                 </p>
 
                 <div class="rp-esc" data-escalation>
@@ -254,18 +251,17 @@
 
                 <h3>Why this had to be right</h3>
                 <p>
-                    If the dashboard is confusing, people respond slower. In this setting, slower means real harm.
-                    Every extra second a nurse spends hunting for the alert, reading a cluttered screen or wondering
-                    what to click is a second the patient doesn't have.
+                    A confusing screen slows people down, and here slow can mean someone gets hurt. Every second spent
+                    looking for the alert or working out what to click is time the patient might not have.
                 </p>
                 <ul class="cs-chips"><li><a href="#p-status">Visibility of system status</a></li><li><a href="#p-preattentive">Preattentive processing</a></li></ul>
             </section>
             <section class="case-section" id="alignment">
-                <p class="cs-kicker">Process</p>
-                <h2>Getting everyone aligned</h2>
+                <p class="cs-kicker">Working together</p>
+                <h2>Getting everyone on the same page</h2>
                 <p>
-                    A product like this needs more than good ideas. It needs everyone pulling the same way. So I set up
-                    a clear product vision early, and a tight loop with PMs and engineers that kept approvals fast.
+                    Early on, I wrote a one-page summary of what we were building that everyone signed up to. Then I
+                    kept a quick back-and-forth going with the product managers and engineers so decisions didn't stall.
                 </p>
                 <ol class="rp-loop">
                     <li>Share the vision<small>One page everyone agrees on</small></li>
@@ -274,33 +270,35 @@
                     <li>Feedback<small>Concerns raised early</small></li>
                 </ol>
                 <p>
-                    Regular check-ins meant concerns came up early, when they were cheap to fix. It's a big part of why
-                    we moved fast, and why everyone felt they owned the result.
+                    Regular check-ins meant worries came up early, while they were still easy to fix. That's a big part
+                    of why we moved quickly, and why everyone felt the result was theirs.
                 </p>
-                <h3>Advocating for UX</h3>
+                <h3>Pushing for the users</h3>
                 <p>
-                    The client was used to top-down decisions. Bringing in a user-centred process meant pushing back
-                    sometimes: asking for interviews before features, and testing before sign-off. Once the first
-                    test results came in, the process sold itself.
+                    The client was used to decisions coming from the top. Sometimes I had to push back: talk to users
+                    before adding features, test before signing anything off.
+                </p>
+                <p>
+                    Once the first test results came in, nobody needed convincing any more.
                 </p>
             </section>
             <section class="case-section" id="priority">
-                <p class="cs-kicker">Process</p>
+                <p class="cs-kicker">Priorities</p>
                 <h2>Deciding what matters most</h2>
                 <p>
-                    Before any layout, one question shaped everything: <strong>which data deserves attention, and when?</strong>
-                    RPM produces a flood of numbers. Show all of it and you slow everyone down.
+                    Before any layout, one question shaped everything: <strong>which information deserves attention, and
+                    when?</strong> The devices send a lot of numbers, and showing all of them slows everyone down.
                 </p>
-                <p>The priorities didn't come from guesses. They came from:</p>
+                <p>I didn't guess the priorities. They came from:</p>
                 <div class="cs-research rp-sources">
                     <div class="col">
-                        <div class="box">Stakeholders &amp; domain experts<small>What clinicians act on</small></div>
-                        <div class="box">RPM workflows &amp; standards<small>Industry practice</small></div>
-                        <div class="box">Vitals &amp; alert thresholds<small>Common clinical limits</small></div>
-                        <div class="box">Patient-safety SLAs<small>Required response times</small></div>
+                        <div class="box">The client &amp; clinicians<small>What staff actually act on</small></div>
+                        <div class="box">How others do it<small>Common practice in the field</small></div>
+                        <div class="box">Normal ranges<small>Usual limits for each reading</small></div>
+                        <div class="box">Safety rules<small>How fast someone must respond</small></div>
                     </div>
                     <span class="arrow" aria-hidden="true"></span>
-                    <div class="col"><div class="box">Synthesis<small>Rank by urgency</small></div></div>
+                    <div class="col"><div class="box">Ranking<small>Sorted by urgency</small></div></div>
                     <span class="arrow" aria-hidden="true"></span>
                     <div class="col"><div class="box is-key">4 priority tiers<small>What shows, and when</small></div></div>
                 </div>
@@ -323,10 +321,13 @@
                 </div>
                 <ul class="cs-chips"><li><a href="#p-progressive">Progressive disclosure</a></li><li><a href="#p-load">Cognitive load</a></li></ul>
 
-                <h3>Scoping the MVP with MoSCoW</h3>
+                <h3>Deciding what goes in the first version</h3>
                 <p>
-                    With little time and budget, I had to be ruthless. A MoSCoW analysis decided what made the first
-                    release: enough to fix the core problems, nothing that would sink the schedule.
+                    With little time and money, I had to be strict. I sorted every feature into must, should, could and
+                    won't.
+                </p>
+                <p>
+                    The first version got enough to fix the main problems, and nothing that would blow the schedule.
                 </p>
                 <div class="rp-moscow">
                     <div>
@@ -348,55 +349,31 @@
                 </div>
 
 
-                <div class="cs-tradeoff" data-draft data-full>
-                    <p class="cs-label">A call I lost</p>
-                    <h3>[The decision you didn't win, in one line]</h3>
-                    <dl>
-                        <div><dt>What I pushed for</dt><dd>[e.g. vitals trend graphs in the first release, if you argued for them]</dd></div>
-                        <div><dt>What we did</dt><dd>[What MoSCoW or the client decided instead]</dd></div>
-                        <div><dt>Why</dt><dd>[The constraint: timeline, budget, engineering effort]</dd></div>
-                        <div><dt>What I took from it</dt><dd>[What happened after, and what you'd do with that next time]</dd></div>
-                    </dl>
-                </div>
-                <h3>Learning from competitors</h3>
-                <p>I studied competing RPM dashboards for good patterns, new ideas and gaps we could fill.</p>
+                <h3>Looking at competitors</h3>
+                <p>I went through other monitoring dashboards to see what worked, and what they were missing.</p>
                 <div class="cs-grid2">
                     <div class="cs-card">
                         <h4>Worth keeping</h4>
-                        <p>Patient lists sorted by status. Consistent colours for severity. Vitals as compact cards with a small trend line.</p>
+                        <p>Patient lists sorted by how they're doing. The same colours for how serious something is. Readings as small cards with a mini graph.</p>
                     </div>
                     <div class="cs-card">
-                        <h4>Gaps we could own</h4>
-                        <p>Alerts that look like every other notification. Escalation that's invisible to the person it passes to. One view crammed with every role's tools.</p>
+                        <h4>What they missed</h4>
+                        <p>Alerts that looked like any other notification. No sign when an alert had been passed to you. One screen stuffed with every role's tools.</p>
                     </div>
                 </div>
-                <p style="margin-top:24px">
-                    With user feedback, a UX review and the competitive picture together, the client agreed to the
-                    recommended changes, including several new features.
-                </p>
             </section>
             <section class="case-section" id="testing">
-                <p class="cs-kicker">Process</p>
-                <h2>Testing for speed, not taste</h2>
+                <p class="cs-kicker">Testing</p>
+                <h2>Timing people, not asking opinions</h2>
                 <p>
-                    To check the priorities early, I made several versions of the dashboard: sketches, low-fidelity
-                    wireframes and simple UI models. Then I ran informal A/B tests with clinical staff.
+                    To check the priorities early, I made a few rough versions of the dashboard. Then I put two side by
+                    side in front of clinical staff.
                 </p>
                 <p>
-                    I wasn't asking which one they liked. I was measuring <strong>how fast they found the critical alert</strong>,
-                    what drew their eye, and what got buried. Try it yourself.
+                    I didn't ask which one they liked. I timed <strong>how fast they found the urgent patient</strong>,
+                    and watched what caught their eye and what got lost. Try it yourself.
                 </p>
 
-
-                <div data-draft data-full style="margin-bottom:40px">
-                    <h3>From sketch to screen</h3>
-                    <p>The versions I tested, from paper to the final UI.</p>
-                    <div class="evo">
-                        <figure><img src="images/case/cr-sketch.jpg" alt="Early sketch" loading="lazy" decoding="async"><figcaption>Sketch</figcaption></figure>
-                        <figure><img src="images/case/cr-wireframe.jpg" alt="Low-fidelity wireframe" loading="lazy" decoding="async"><figcaption>Wireframe</figcaption></figure>
-                        <figure><img src="images/case/cr-cover.svg" alt="The final nurse dashboard" loading="lazy" decoding="async"><figcaption>Final UI</figcaption></figure>
-                    </div>
-                </div>
                 <div class="rp-test" data-spot>
                     <div class="rp-test-frame">
                         <div class="rp-wire-head" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -413,13 +390,13 @@
                 </div>
 
                 <p style="margin-top:24px">
-                    The results reshaped the hierarchy: less density, fewer competing numbers, and critical data
-                    that stays loud and actionable.
+                    The results changed the layout. Less crammed in, fewer numbers fighting for attention, and urgent
+                    information that stays loud with the action right next to it.
                 </p>
                 <ul class="cs-chips"><li><a href="#p-preattentive">Preattentive processing</a></li><li><a href="#p-hicks">Hick's law</a></li></ul>
 
-                <h3>The sitemap</h3>
-                <p>Two roles, two shapes. The nurse app stays shallow so nothing is more than a tap away. The doctor app goes deeper.</p>
+                <h3>How the screens are organised</h3>
+                <p>Nurses and doctors get different setups. The nurse version is flat, so nothing is more than a tap away. The doctor version goes deeper.</p>
                 <div class="rp-maps">
                     <div class="rp-map">
                         <b>Nurse</b>
@@ -448,9 +425,9 @@
                 </div>
             </section>
             <section class="case-section" id="designs" data-tldr>
-                <p class="cs-kicker">Solution</p>
+                <p class="cs-kicker">The designs</p>
                 <h2>Final designs</h2>
-                <p>Switch between the states below. The notes underneath change with each one.</p>
+                <p>Switch between the screens below. The notes underneath change with each one.</p>
 
                 <div data-states>
                     <div class="rp-dash-bar">
@@ -567,53 +544,48 @@
                     <div class="cs-notes rp-notes1">
                         <div data-state-note="normal">
                             <h4>Nurse dashboard, normal</h4>
-                            <p>Her assigned patients sit in the list on the right. The selected patient's profile, five key vitals and recent alert history stay in view. Nothing shouts, because nothing needs to.</p>
+                            <p>Her patients are listed on the right. The one she's looking at shows their details, five key readings and recent alerts. Nothing is flashing, because nothing needs to.</p>
                             <ul class="cs-chips"><li><a href="#p-recognition">Recognition over recall</a></li><li><a href="#p-load">Cognitive load</a></li></ul>
                         </div>
                         <div data-state-note="vital">
                             <h4>Vital alert</h4>
-                            <p>Margaret's heart rate crossed the 110 bpm limit her doctor set. A banner names the patient, the reading and the limit, with Acknowledge and Escalate right there. The vital card and her row in the list turn red too, so the alert reads from anywhere on screen.</p>
+                            <p>Margaret's heart rate went past the 110 bpm limit her doctor set. A banner shows her name, the reading and the limit, with Acknowledge and Escalate right there. Her heart rate card and her row in the list turn red too, so you see it wherever you're looking.</p>
                             <ul class="cs-chips"><li><a href="#p-preattentive">Preattentive processing</a></li><li><a href="#p-colour">Not colour alone</a></li><li><a href="#p-fitts">Fitts's law</a></li></ul>
                         </div>
                         <div data-state-note="sos">
                             <h4>SOS</h4>
-                            <p>The patient pressed for help. This one interrupts everything: a full-screen takeover with the patient, the location, a countdown and one big primary action. The countdown shows exactly when it will pass to the supervisor.</p>
+                            <p>The patient pressed for help, so this takes over the whole screen. It shows who and where, a countdown, and one big button. The countdown shows exactly when it will pass to the supervisor.</p>
                             <ul class="cs-chips"><li><a href="#p-status">Visibility of system status</a></li><li><a href="#p-hicks">Hick's law</a></li><li><a href="#p-fatigue">Alarm fatigue</a></li></ul>
                         </div>
                         <div data-state-note="doctor">
                             <h4>Doctor view</h4>
-                            <p>The nurse view is read and react. The doctor view is for acting and managing. Doctors see patients across every ward, add new ones, open graphs and history, and set the thresholds that drive every alert.</p>
+                            <p>Nurses spot problems and respond. Doctors manage the bigger picture: they see patients on every ward, add new ones, look back through graphs, and set the limits that trigger every alert.</p>
                             <ul class="cs-chips"><li><a href="#p-progressive">Progressive disclosure</a></li><li><a href="#p-consistency">Consistency</a></li></ul>
                         </div>
                     </div>
                 </div>
             </section>
             <section class="case-section" id="outcome" data-tldr>
-                <p class="cs-kicker">Impact</p>
-                <h2>Outcome</h2>
+                <p class="cs-kicker">Outcome</p>
+                <h2>Where it landed</h2>
                 <p>
-                    With user feedback, a UX review and the competitive picture side by side, the client agreed to the
-                    recommended changes, including several new features. The MVP was scoped around the alert-first
-                    hierarchy that tested faster with clinical staff, and split into two role-based views.
+                    I took the user feedback, a review of the old designs and the competitor research back to the
+                    client. They agreed to the changes I recommended, including several new features.
                 </p>
-                <div class="metric-grid" data-draft>
-                    <div class="metric"><span class="n">[x] s → [y] s</span><span class="d">[Average time to find the critical alert, variant A vs B, n = [z] clinical staff]</span></div>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric"><span class="n">~8 sec</span><span class="d">to respond to an SOS, the bar every screen was tested against</span></div>
-                    <div class="metric"><span class="n">3 levels</span><span class="d">of escalation: nurse, supervisor, doctor</span></div>
-                    <div class="metric"><span class="n">2 views</span><span class="d">one to read and react, one to act and manage</span></div>
-                </div>
+                <p>
+                    The first version was built around the alerts-first layout that staff found faster in testing, with
+                    separate screens for nurses and doctors.
+                </p>
             </section>
 
             <section class="case-section" id="learnings" data-tldr>
-                <p class="cs-kicker">Reflection</p>
+                <p class="cs-kicker">Lessons</p>
                 <h2>What I learned</h2>
                 <ul class="cs-learn">
-                    <li><b>Understand the system before the screen</b>Mapping the lifecycle showed me this was an escalation system. That one insight shaped every screen after it.</li>
-                    <li><b>Scope is a design decision</b>With a fixed timeline, saying no early with MoSCoW protected the things that mattered.</li>
-                    <li><b>Measure reaction time, not preference</b>In clinical tools, "which do you like?" is the wrong question. "How fast did you find it?" is the right one.</li>
-                    <li><b>Alignment is speed</b>A shared vision and short feedback loops made approvals fast, and helped a top-down team trust a user-centred process.</li>
+                    <li><b>Map the whole thing before drawing screens</b>Seeing everything an alert goes through showed me it gets passed up a chain. That shaped every screen after it.</li>
+                    <li><b>Saying no is part of the design</b>On a fixed timeline, cutting features early protected the ones that mattered.</li>
+                    <li><b>Time people, don't poll them</b>For medical tools, "which do you like?" is the wrong question. "How fast did you find it?" is the right one.</li>
+                    <li><b>Getting on the same page saves time</b>One shared plan and quick feedback kept decisions moving, and helped a top-down team trust a process built around users.</li>
                 </ul>
 
                 <div data-draft>
@@ -627,7 +599,7 @@
             <section class="case-section" id="principles">
                 <p class="cs-kicker">Appendix</p>
                 <h2>Principles used</h2>
-                <p>The UX principles behind the decisions above. Tap any one to see how it applied.</p>
+                <p>The design principles behind the choices above. Tap one to see how it applied here.</p>
                 <div class="cs-gloss">
                     <details id="p-preattentive"><summary>Preattentive processing<small>Perception</small></summary><div><p>The eye spots colour, size and motion before we consciously read. Alerts use all three so they're seen in a fraction of a second.</p></div></details>
                     <details id="p-fatigue"><summary>Alarm fatigue<small>Clinical safety</small></summary><div><p>Too many alerts, and people stop reacting to any of them. Only critical events are allowed to interrupt.</p></div></details>
@@ -644,7 +616,7 @@
             </section>
 
             <nav class="case-pager" aria-label="More case studies">
-                <a class="prev-case" href="tallybird.html" rel="prev"><small>Previous case study</small><span>Tallybird</span></a>
+                <a class="prev-case" href="case3.html" rel="prev"><small>Previous case study</small><span>Research phase</span></a>
                 <a class="next-case" href="Case1.html" rel="next"><small>Next case study</small><span>Clear Breath</span></a>
             </nav>
 
