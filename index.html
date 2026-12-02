@@ -34,6 +34,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400&family=Google+Sans+Code:wght@400;500&display=swap">
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="play.css">
 </head>
 
 <body class="home">
@@ -120,8 +121,8 @@
 
                 <li data-category="case">
                     <a class="card" href="opendatabay.html">
-                        <div class="card-media is-contain">
-                            <img src="images/case/screens/opendatabay-seller-upload.png" width="1200" height="600" alt="Opendatabay seller upload screen" loading="eager" decoding="async">
+                        <div class="card-media">
+                            <img src="images/Opendatabay%20cover.png" width="1600" height="1200" alt="Opendatabay: connecting a seller's own storage with a temporary key" loading="eager" decoding="async">
                             <ul class="tags"><li>Concept</li><li>Product design</li><li>AI</li></ul>
                         </div>
                         <div class="card-info"><h3 class="card-name">Opendatabay</h3><p class="card-desc">Making an AI data marketplace that sellers and buyers can both trust</p></div>
@@ -129,8 +130,8 @@
                 </li>
                 <li data-category="case">
                     <a class="card" href="tallybird.html">
-                        <div class="card-media is-contain">
-                            <img src="images/case/screens/tallybird-hero.jpg" width="1200" height="800" alt="Redesigned Tallybird tax filing screen with an expandable income menu" loading="eager" decoding="async">
+                        <div class="card-media">
+                            <img src="images/Tallybird%20cover.png" width="1600" height="1200" alt="Tallybird: the review and submit step, showing what you owe" loading="eager" decoding="async">
                             <ul class="tags"><li>Fintech</li><li>Web app</li><li>Shipped</li></ul>
                         </div>
                         <div class="card-info"><h3 class="card-name">Tallybird</h3><p class="card-desc">Tripling self-filed tax returns by redesigning Tallybird</p></div>
@@ -139,8 +140,8 @@
                 
                 <li data-category="case">
                     <a class="card" href="carerelay.html">
-                        <div class="card-media is-contain">
-                            <img src="images/case/screens/carerelay-vital-alert.png" width="1200" height="800" alt="CareRelay nurse dashboard showing a heart rate alert" loading="eager" decoding="async">
+                        <div class="card-media">
+                            <img src="images/CareRelay%20cover.png" width="1600" height="1200" alt="CareRelay: the nurse dashboard with an SOS on a phone" loading="eager" decoding="async">
                             <ul class="tags"><li>Healthcare</li><li>IoT</li><li>Dashboard</li></ul>
                         </div>
                         <div class="card-info"><h3 class="card-name">CareRelay</h3><p class="card-desc">Designing an alert system where eight seconds matter</p></div>
@@ -168,6 +169,138 @@
                 </li> -->
             </ul>
         </main>
+    </div>
+
+    <!-- Play: small interactive experiments (was play.html) -->
+    <div class="shell is-solo home-section" id="play">
+        <section>
+            <div class="section-hero">
+                <h2 class="section-title">Play</h2>
+            </div>
+            <ul class="project-grid play-grid">
+                <li>
+                    <a class="card" href="play-highlighter.html">
+                        <div class="card-media play-preview" aria-hidden="true">
+                            <div class="pv-highlighter">
+                                <div class="pv-menu"><span>Copy</span><i></i><b style="--dot: var(--hl-yellow)"></b><b style="--dot: var(--hl-green)"></b><b style="--dot: var(--hl-pink)"></b><b style="--dot: var(--hl-blue)"></b></div>
+                                <p>Select a few words, <span class="hl-paint" data-c="yellow" data-v="1187">pick Highlight</span>, and every stroke comes out <span class="hl-paint" data-c="pink" data-v="40219">a little different</span>.</p>
+                            </div>
+                            <ul class="tags"><li>Interaction</li><li>Vanilla JS</li><li>Live on every page</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Highlighter</h3><p class="card-desc">iOS-style selection and a marker that never draws the same stroke twice</p></div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="play-pullcord.html">
+                        <div class="card-media play-preview pv-cord-scene" aria-hidden="true">
+                            <div class="pv-cord"><span class="pv-rope"></span><span class="pv-knob"></span></div>
+                            <ul class="tags"><li>Physics</li><li>Vanilla JS</li><li>Live on every page</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Pull cord</h3><p class="card-desc">A lamp switch for dark mode, with a rope that hangs, swings and settles</p></div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card plausible-event-name=Play+Cozy+Rally" href="games/cozy-rally/" target="_blank" rel="noopener">
+                        <div class="card-media play-preview pv-cozy" aria-hidden="true">
+                            <img class="pv-cozy-shot" src="images/Play%20game%20cozy%20rally.png" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+                            <ul class="tags"><li>Game</li><li>Unity WebGL</li><li>Opens in a new tab</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Cozy Rally</h3><p class="card-desc">A snowy night drive through a PS1-style blizzard, one street lamp at a time</p></div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- About (was about.html) -->
+    <div class="shell is-solo home-section" id="about">
+        <section class="about-in-home">
+    
+            <section class="section-hero">
+                <h2 class="section-title">About me</h2>
+                <p class="section-intro">
+                    I'm a product designer and creative technologist, moving towards AI product engineering. I work with
+                    founders, engineers and customers to take products from a rough idea to something people use. I care
+                    about owning the problem, not just the solution.
+                </p>
+            </section>
+    
+            <section class="about-profile" aria-label="Profile">
+                <!-- Drag (or swipe / arrow keys) to move between photos. Add or remove <img> tags to change them. -->
+                <div class="about-portrait about-carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos">
+                    <div class="about-carousel-track">
+                        <img src="images/mg1.jpg" alt="Photo 1 of 9" draggable="false" decoding="async">
+                        <img src="images/mg2.jpg" alt="Photo 2 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg3.jpg" alt="Photo 3 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg0.png" alt="Photo 4 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg4.jpg" alt="Photo 5 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg5.jpg" alt="Photo 6 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg6.png" alt="Photo 7 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg7.jpg" alt="Photo 8 of 9" draggable="false" decoding="async" loading="lazy">
+                        <img src="images/mg8.jpg" alt="Photo 9 of 9" draggable="false" decoding="async" loading="lazy">
+                    </div>
+                    <div class="about-carousel-dots" aria-hidden="true"></div>
+                </div>
+    
+                <dl class="about-facts">
+                    <div><dt>Now</dt><dd>Product Development Assistant / Creative Technologist at Aircards</dd></div>
+                    <div><dt>Based</dt><dd>London, UK. Moving to India in a few months</dd></div>
+                    <div><dt>Worked on</dt><dd>LLM products, physical kiosks, data platforms and gamified products</dd></div>
+                    <div><dt>Looking for</dt><dd>A role where I can take ownership, learn from good people and build things worth building</dd></div>
+                </dl>
+            </section>
+    
+            <!-- Logo strip: replace with the logos you want to show (one wide image, black on transparent). -->
+            <section class="about-section">
+                <h2 class="about-heading">Brands I've designed for</h2>
+                <div class="about-logos">
+                    <img src="images/DEDROX.DSGN/Company-strip.png" alt="Logos of brands I have designed for" decoding="async">
+                </div>
+            </section>
+    
+            <section class="about-section" id="experience">
+                <h2 class="about-heading">Experience</h2>
+                <ul class="exp-list">
+                    <li><span class="exp-date">Mar 2025 – Now</span><span class="exp-role">Product Development Assistant / Creative Technologist</span><span class="exp-org">Aircards</span></li>
+                    <li><span class="exp-date">Jan – Mar 2025</span><span class="exp-role">Gamified UX Designer</span><span class="exp-org">Studio Nefce</span></li>
+                    <li><span class="exp-date">Oct 2024 – Jan 2025</span><span class="exp-role">Product Designer, part-time</span><span class="exp-org">Opendatabay</span></li>
+                    <li><span class="exp-date">2018 – Now</span><span class="exp-role">Freelance Designer &amp; Developer</span><span class="exp-org">Independent</span></li>
+                </ul>
+            </section>
+    
+            <section class="about-section" id="education">
+                <h2 class="about-heading">Education</h2>
+                <ul class="exp-list">
+                    <li><span class="exp-date">2024 – 2025</span><span class="exp-role">MSc User Experience Design</span><span class="exp-org">Birmingham City University, UK</span></li>
+                    <li><span class="exp-date">2019 – 2022</span><span class="exp-role">International Diploma in Communication Design</span><span class="exp-org">NICC International Design College, India</span></li>
+                    <li><span class="exp-date">2019 – 2021</span><span class="exp-role">BSc Visual Communication</span><span class="exp-org">Bharathiar University, India</span></li>
+                </ul>
+            </section>
+    
+            <!-- Photos: drop two landscape photos (about 3:2) into images/about/ and swap each
+                 placeholder div for <img class="about-photo" src="images/about/life-1.jpg" alt="..."> -->
+            <div class="about-photos">
+                <div class="about-photo is-placeholder" role="img" aria-label="Photo coming soon">images/about/life-1.jpg</div>
+                <div class="about-photo is-placeholder" role="img" aria-label="Photo coming soon">images/about/life-2.jpg</div>
+            </div>
+    
+            <section class="about-section about-contact" id="contact">
+                <h2 class="about-heading">Get in touch</h2>
+                <p class="contact-line">Email is the quickest way to reach me.</p>
+                <a class="contact-email" href="mailto:raghavprasanna2000@gmail.com">raghavprasanna2000@gmail.com</a>
+                <ul class="connect-links">
+                    <li><a href="https://www.linkedin.com/in/raghav-prasanna-b530621b0/" target="_blank" rel="noopener"><span class="arrow-out">LinkedIn</span></a></li>
+                    <li><a href="https://github.com/dedrox2k" target="_blank" rel="noopener"><span class="arrow-out">GitHub</span></a></li>
+                    <li><a href="https://www.behance.net/raghavprasanna" target="_blank" rel="noopener"><span class="arrow-out">Behance</span></a></li>
+                    <li><a href="https://dribbble.com/DEDROX2K" target="_blank" rel="noopener"><span class="arrow-out">Dribbble</span></a></li>
+                    <li><a href="https://medium.com/@RaghavPrasannaUX" target="_blank" rel="noopener"><span class="arrow-out">Medium</span></a></li>
+                    <li><a href="https://www.instagram.com/dedrox__/" target="_blank" rel="noopener"><span class="arrow-out">Instagram</span></a></li>
+                </ul>
+            </section>
+    
+            <footer class="about-footer"><span>2026</span> Raghav Prasanna</footer>
+    
+        </section>
     </div>
 
 

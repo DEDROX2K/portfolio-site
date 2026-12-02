@@ -2144,6 +2144,10 @@
     })();
     // #endregion highlighter
 
+    // set early: the dock (built before the intro code below) needs to know it's on the home page
+    var homeIntro = document.querySelector(".intro");
+    var homeFade = document.querySelector(".intro-fade");
+
     /* ---------- Page transitions: a quick fade between pages ----------
        Browsers with cross-document view transitions do it in CSS
        (@view-transition in site.css), and the dock keeps its place across the
@@ -2178,23 +2182,31 @@
        between the three; the first time someone sees the dock it shows the key
        caps and a one-line hint, then never again. */
     (function () {
+        // Projects, Play and About are sections of the home page. On the home page
+        // the tabs scroll to them and the current tab follows your scroll; on any
+        // other page they link back to that section.
         var TABS = [
-            { key: "1", id: "cases", label: "Projects", href: "./#work" }, // lands on the grid, not the intro
-            { key: "2", id: "play", label: "Play", href: "play.html" },
-            { key: "3", id: "about", label: "About", href: "about.html" }
+            { key: "1", id: "cases", section: "work", label: "Projects", href: "./#work" },
+            { key: "2", id: "play", section: "play", label: "Play", href: "./#play" },
+            { key: "3", id: "about", section: "about", label: "About", href: "./#about" }
         ];
         var path = location.pathname.split("/").pop() || "index.html";
-        var current = /^play/.test(path) ? "play" : /^about/.test(path) ? "about" : /^(index\.html)?$/.test(path) ? "cases" : "";
+        var onHome = !!homeIntro;
+        var current = onHome ? "cases" : /^play/.test(path) ? "play" : /^about/.test(path) ? "about" : "";
         var isCase = !!document.querySelector(".case-body");
 
+        function sectionTop(tab) {
+            if (tab.section === "work") return projectsTop();
+            var el = document.getElementById(tab.section);
+            return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+        }
         function go(tab) {
-            if (tab.id === current) {
-                // already here: on the home page jump to the grid, elsewhere to the top
-                var y = homeIntro ? projectsTop() : 0;
-                window.scrollTo({ top: y, behavior: "smooth" });
+            if (onHome) {
+                window.scrollTo({ top: sectionTop(tab), behavior: "smooth" });
+                track("Dock", { item: tab.id });
                 return;
             }
-            track("Dock", { item: tab.id, via: "key" });
+            track("Dock", { item: tab.id });
             pageGo(tab.href);
         }
         document.addEventListener("keydown", function (e) {
@@ -2220,23 +2232,44 @@
         dock.setAttribute("aria-label", "Sections");
         dock.innerHTML =
             TABS.map(function (t) {
-                return '<a class="dock-item" href="' + t.href + '" data-dock="' + t.id + '" aria-keyshortcuts="' + t.key + '"' +
+                return '<a class="dock-item" href="' + (onHome ? "#" + t.section : t.href) + '" data-dock="' + t.id + '" aria-keyshortcuts="' + t.key + '"' +
                     (t.id === current ? ' aria-current="page"' : "") + ">" +
                     "<span class=\"dock-label\">" + t.label + "</span>" +
                     '<kbd class="dock-key" aria-hidden="true">' + t.key + "</kbd></a>";
             }).join("");
         document.body.appendChild(dock);
         document.body.classList.add("has-dock");
-        // (first-visit hint: every tab shows its name + key for 2s, see .is-hint in site.css)
         dock.addEventListener("click", function (e) {
             var a = e.target.closest(".dock-item");
             if (!a) return;
             dismissHint();
-            if (a.getAttribute("data-dock") === current) {
-                e.preventDefault();
-                go({ id: current });
-            }
+            if (!onHome) return; // a normal link to the home section
+            e.preventDefault();
+            var id = a.getAttribute("data-dock");
+            go(TABS.filter(function (t) { return t.id === id; })[0]);
         });
+
+        // home page: the highlighted tab follows the section you're reading
+        if (onHome) {
+
+            var spy = function () {
+
+                var line = window.innerHeight * .4, now = "cases";
+                TABS.forEach(function (t) {
+                    if (t.section === "work") return;
+                    var el = document.getElementById(t.section);
+                    if (el && el.getBoundingClientRect().top <= line) now = t.id;
+                });
+                if (now === current) return;
+                current = now;
+                Array.prototype.forEach.call(dock.querySelectorAll(".dock-item"), function (a) {
+                    if (a.getAttribute("data-dock") === now) a.setAttribute("aria-current", "page");
+                    else a.removeAttribute("aria-current");
+                });
+            };
+            window.addEventListener("scroll", spy, { passive: true }); // two rect reads, cheap enough to run on every scroll
+            spy();
+        }
 
         // first sighting: show the key caps + hint once the dock is actually on
         // screen (on the home page that's after leaving the intro)
@@ -2260,8 +2293,8 @@
        While the intro is on screen <body> gets .on-hero, which hides the dock and
        the accessibility button. Positions: 0 = intro, projectsTop() = the work
        grid; the white-to-grey band between them is never a resting place. */
-    var homeIntro = document.querySelector(".intro");
-    var homeFade = document.querySelector(".intro-fade");
+    homeIntro = document.querySelector(".intro");
+    homeFade = document.querySelector(".intro-fade");
     function projectsTop() {
         return homeIntro ? homeIntro.offsetHeight + (homeFade ? homeFade.offsetHeight : 0) : 0;
     }
@@ -2272,6 +2305,16 @@
         if (location.hash === "#work") {
             if ("scrollRestoration" in history) history.scrollRestoration = "manual";
             window.scrollTo({ top: projectsTop(), behavior: "instant" });
+        } else if (/^#(play|about)$/.test(location.hash)) {
+            // Play and About are sections further down; land on them (again once images
+            // above have loaded, since they push the section down)
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            var toSection = function () {
+                var el = document.getElementById(location.hash.slice(1));
+                if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+            };
+            toSection();
+            window.addEventListener("load", toSection, { once: true });
         }
         var strip = document.querySelector(".intro-dither");
         var ticking = false;

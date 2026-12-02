@@ -2651,6 +2651,7 @@ a:hover kubai-icon { color: var(--ink); }
 }
 .case-hero.is-cover img { object-fit: cover; object-position: top center; }
 .case-hero.is-wide { aspect-ratio: 2 / 1; }
+.case-hero.is-43 { aspect-ratio: 4 / 3; }
 
 /* "Older case study" corner ribbon (hero and home cards) */
 .ribbon {
@@ -4233,3 +4234,14 @@ body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-l
     .cs-people.is-3, .cs-split.is-even { grid-template-columns: minmax(0, 1fr); }
     .cs-beat { padding-left: 18px; }
 }
+
+/* ---------- Home: Projects → Play → About as one page ----------
+   Each later section opens with a hairline across the 75% column and the same
+   big title. Scrolling settles on a section's start when you get close to it. */
+.shell.is-solo#work { padding-bottom: 96px; }
+.home-section { padding: 88px 0 96px; border-top: 1px solid var(--line); }
+.home-section#about { padding-bottom: 140px; }
+.home-section .section-hero { margin-bottom: 48px; }
+.about-in-home .about-profile { margin-bottom: clamp(64px, 7vw, 104px); }
+html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+.home-section { scroll-snap-align: start; }
