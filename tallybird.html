@@ -25,7 +25,7 @@
     <link rel="canonical" href="https://raghavprasanna.co.uk/tallybird.html">
     <meta property="og:url" content="https://raghavprasanna.co.uk/tallybird.html">
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://raghavprasanna.co.uk/tallybird.html#work", "url": "https://raghavprasanna.co.uk/tallybird.html", "name": "Tripling self-filed tax returns by redesigning Tallybird", "headline": "Tripling self-filed tax returns by redesigning Tallybird", "description": "Redesigning UK Self Assessment tax filing so people could finish on their own. Self-filed returns went up 3×.", "image": "https://raghavprasanna.co.uk/images/case/tb-cover.svg", "keywords": "Fintech, Web app, UX research, Information architecture", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://raghavprasanna.co.uk/#person", "name": "Raghav Prasanna", "url": "https://raghavprasanna.co.uk/"}, "isPartOf": {"@id": "https://raghavprasanna.co.uk/#website"}}
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://raghavprasanna.co.uk/tallybird.html#work", "url": "https://raghavprasanna.co.uk/tallybird.html", "name": "Tripling self-filed tax returns by redesigning Tallybird", "headline": "Tripling self-filed tax returns by redesigning Tallybird", "description": "Redesigning UK Self Assessment tax filing so people could finish on their own. Self-filed returns went up 3×.", "image": "https://raghavprasanna.co.uk/images/case/screens/tallybird-hero.jpg", "keywords": "Fintech, Web app, UX research, Information architecture", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://raghavprasanna.co.uk/#person", "name": "Raghav Prasanna", "url": "https://raghavprasanna.co.uk/"}, "isPartOf": {"@id": "https://raghavprasanna.co.uk/#website"}}
     </script>
     <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
     <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
@@ -63,14 +63,15 @@
             <nav aria-label="On this page">
                 <ul class="toc">
                     <li><a href="#overview">Overview</a></li>
-                    <li><a href="#users">Who files</a></li>
-                    <li><a href="#filing">How filing works</a></li>
-                    <li><a href="#problem">What was broken</a></li>
-                    <li><a href="#goals">Design rules</a></li>
-                    <li><a href="#moments">Where people quit</a></li>
+                    <li><a href="#context">The basics</a></li>
+                    <li><a href="#research">Finding the problem</a></li>
+                    <li><a href="#moment-1">Losing your place</a></li>
+                    <li><a href="#moment-2">Thinking you're finished</a></li>
+                    <li><a href="#moment-3">Not knowing what to click</a></li>
+                    <li><a href="#review">The payoff</a></li>
+                    <li><a href="#grow">Room to grow</a></li>
                     <li><a href="#impact">Results</a></li>
                     <li><a href="#learnings">What I learned</a></li>
-                    <li><a href="#principles">Principles used</a></li>
                 </ul>
             </nav>
         </aside>
@@ -78,7 +79,7 @@
         <main class="case-body has-tldr">
 
             <figure class="case-hero">
-                <img src="images/case/tb-cover.svg" alt="The redesigned filing screen: an expandable Income menu on the left showing five income types with amounts, and a UK property form with pre-shown options on the right" loading="eager" fetchpriority="high" decoding="async">
+                <img src="images/case/screens/tallybird-hero.jpg" width="1200" height="800" alt="The redesigned filing screen: an expandable Income menu on the left showing five income types with amounts, and a UK property form with pre-shown options on the right" loading="eager" fetchpriority="high" decoding="async">
             </figure>
 
             <!-- Intro: the whole case study in one screen -->
@@ -94,154 +95,46 @@
                     <div><dt>Skills</dt><dd>UX research, IA, prototyping, user testing, visual design</dd></div>
                 </dl>
 
-                <h2 class="case-lss">I redesigned how people file their tax return on Tallybird. A year later, three times as many people were filing on their own.</h2>
-                <p>Tallybird is a London company that helps people across the UK do their Self Assessment tax return online. Features had piled up over the years, and people were getting lost halfway through. I spent three months redesigning the whole filing app: how it's organised, how each step flows, and how it looks.</p>
-
-                <ol class="case-points">
-                    <li>
-                        <h3><span>01</span>Research</h3>
-                        <p>I watched session recordings, read support tickets and ran my own tests to find the three screens where people gave up.</p>
-                    </li>
-                    <li>
-                        <h3><span>02</span>Design</h3>
-                        <p>I rebuilt the menu, the forms and the layout around three rules: always show the next step, cut clicks, and earn trust.</p>
-                    </li>
-                    <li>
-                        <h3><span>03</span>Room to grow</h3>
-                        <p>The company wanted to add tax planning next, so I gave the app a structure that could hold both.</p>
-                    </li>
-                </ol>
-
-                <div class="case-rows">
-                    <div class="case-row">
-                        <h3>Challenge</h3>
-                        <div>
-                            <p>People do their tax return once a year and forget how it works in between. Years of quick fixes meant they <mark class="cs-mark">lost their place, skipped things they had to fill in, and only found out when they tried to submit</mark>. On top of that, the same app had to stretch to tax planning.</p>
-                        </div>
+                <!-- The whole story at a glance: problem, what I did, result -->
+                <div class="cs-snap">
+                    <div>
+                        <span class="cs-snap-k">The problem</span>
+                        <p>People got lost halfway through their tax return, skipped things they had to fill in, and only found out when they tried to submit.</p>
                     </div>
-                    <div class="case-row">
-                        <h3>Impact</h3>
-                        <div>
-                            <div class="case-stats"><div><b>3×</b><span>more returns filed without a tax expert</span></div><div><b>24,072</b><span>self-filed returns in 2021-22, up from 7,934</span></div><div><b>3 months</b><span>from research to the shipped redesign</span></div></div>
-                        </div>
+                    <div>
+                        <span class="cs-snap-k">What I did</span>
+                        <p>Found the three screens where people gave up, and redesigned each one around a simple rule.</p>
+                    </div>
+                    <div class="is-result">
+                        <span class="cs-snap-k">The result</span>
+                        <b>3×</b>
+                        <p>as many people filed on their own the following year.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="case-section" id="users">
-                <p class="cs-kicker">Who it's for</p>
-                <h2>Who files with Tallybird</h2>
-                <p>
-                    Tallybird is an online tool for individuals and small businesses. Right now it does tax returns,
-                    and the company wanted it to do tax planning next.
-                </p>
-                <p>
-                    Anyone in the UK who has to do Self Assessment could be using it. Freelancers, landlords, company
-                    directors, people with a job and a bit on the side. Some have one income, some have five.
-                </p>
-
-                <div class="cs-persona">
-                    <div class="cs-quote">
-                        <p>“Just tell me what to do next, and tell me I got it right.”</p>
-                        <small>The average Self Assessment filer, in one line</small>
-                    </div>
-                    <div>
-                        <h4>What they need</h4>
-                        <ul>
-                            <li>A clear path from start to filed</li>
-                            <li>Plain words, not tax jargon</li>
-                            <li>Confidence that the final number is correct</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>What gets in the way</h4>
-                        <ul>
-                            <li>They file once a year and forget everything in between</li>
-                            <li>Several income sources, each with its own rules</li>
-                            <li>Fear of a mistake, and of a penalty letter from HMRC</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-            <section class="case-section" id="filing">
+            <section class="case-section" id="context">
                 <p class="cs-kicker">The basics</p>
-                <h2>How filing works</h2>
+                <h2>A tax return in four steps</h2>
                 <p>
-                    I had to understand the tax return before I could simplify it. Filing with HMRC comes down to four
-                    steps. Tap through them.
+                    Anyone in the UK with income outside a normal salary files Self Assessment once a year: freelancers,
+                    landlords, people with a job and a bit on the side. Tallybird walks them through it online.
                 </p>
-
-                <div class="stages cs-flow">
-                    <div class="stage-tabs" role="tablist" aria-label="Steps to file an income tax return">
-                        <button type="button" class="stage-tab" role="tab"><small>Step 1</small><b>Add income</b></button>
-                        <button type="button" class="stage-tab" role="tab"><small>Step 2</small><b>Claim reliefs</b></button>
-                        <button type="button" class="stage-tab" role="tab"><small>Step 3</small><b>Review</b></button>
-                        <button type="button" class="stage-tab" role="tab"><small>Step 4</small><b>File</b></button>
-                    </div>
-                    <div class="stage-panels">
-                        <div class="stage-panel" role="tabpanel">
-                            <h4>Add up every income</h4>
-                            <p>Pull together everything you earned in the tax year. The return splits it into sections like these:</p>
-                            <ul>
-                                <li>Employment</li>
-                                <li>Self-employment</li>
-                                <li>UK property</li>
-                                <li>Savings and dividends</li>
-                                <li>Capital gains</li>
-                            </ul>
-                        </div>
-                        <div class="stage-panel" role="tabpanel" hidden>
-                            <h4>Claim reliefs and allowances</h4>
-                            <p>Bring the taxable amount down with what you're allowed to claim: allowable expenses, pension contributions, Gift Aid, and tax already taken through PAYE.</p>
-                        </div>
-                        <div class="stage-panel" role="tabpanel" hidden>
-                            <h4>Review everything</h4>
-                            <p>Check every figure against your documents. This is where earlier mistakes surface, and where most people get stuck.</p>
-                        </div>
-                        <div class="stage-panel" role="tabpanel" hidden>
-                            <h4>Submit to HMRC</h4>
-                            <p>Submit the return before the 31 January deadline and see what you owe. Done for the year.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="note">Each step depends on the one before. Miss something in step 1 and you only find out in step 3. Most of the redesign came back to that.</div>
+                <ol class="cs-steps4">
+                    <li><b>Add income</b><span>Everything you earned: job, property, savings, shares.</span></li>
+                    <li><b>Claim reliefs</b><span>Expenses, pension payments and tax already paid.</span></li>
+                    <li><b>Review</b><span>Check every figure against your paperwork.</span></li>
+                    <li><b>Submit</b><span>Send it to HMRC by 31 January and see what you owe.</span></li>
+                </ol>
+                <p class="cs-pull">Miss something in step 1 and you only find out in step 3. Most of the redesign came back to that.</p>
             </section>
-            <section class="case-section" id="problem">
-                <p class="cs-kicker">The problem</p>
-                <h2>What was broken</h2>
-                <p>
-                    The original app did its job. But years of <strong>quick fixes stacked on quick fixes</strong> had
-                    left it inconsistent, and the flows no longer matched how people actually filed.
-                </p>
 
-                <div class="cs-grid2">
-                    <div class="cs-card">
-                        <h4><span>01</span>Navigation</h4>
-                        <p>It wasn't clear how the app was organised, and some features appeared twice. People lost their place and forgot what they'd been doing.</p>
-                        <ul class="cs-chips"><li><a href="#p-recognition">Recognition over recall</a></li><li><a href="#p-status">Visibility of system status</a></li></ul>
-                    </div>
-                    <div class="cs-card">
-                        <h4><span>02</span>Discoverability</h4>
-                        <p>There was no obvious main button, and the input boxes blended into the page. People couldn't tell what to click, so they hesitated.</p>
-                        <ul class="cs-chips"><li><a href="#p-signifiers">Signifiers</a></li><li><a href="#p-fitts">Fitts's law</a></li></ul>
-                    </div>
-                    <div class="cs-card">
-                        <h4><span>03</span>Visual hierarchy</h4>
-                        <p>Everything looked equally important, so nothing stood out. In testing, people kept getting confused about where to look.</p>
-                        <ul class="cs-chips"><li><a href="#p-hierarchy">Visual hierarchy</a></li><li><a href="#p-vonrestorff">Von Restorff effect</a></li></ul>
-                    </div>
-                    <div class="cs-card">
-                        <h4><span>04</span>Scalability</h4>
-                        <p>The company was moving into tax planning. The old layout couldn't fit filing and planning side by side without starting again.</p>
-                        <ul class="cs-chips"><li><a href="#p-progressive">Progressive disclosure</a></li><li><a href="#p-consistency">Consistency</a></li></ul>
-                    </div>
-                </div>
-
-                <h3>Finding where it hurt</h3>
+            <section class="case-section" id="research">
+                <p class="cs-kicker">Finding the problem</p>
+                <h2>Three screens where people gave up</h2>
                 <p>
-                    I didn't want to redesign based on hunches. So I gathered everything we had: recordings of real
-                    sessions, where people dropped out, support tickets, and our own testing.
+                    I didn't want to redesign on hunches, so I put everything we had side by side: recordings of real
+                    sessions, where people dropped out, support tickets, and testing sessions I ran.
                 </p>
                 <div class="cs-research" role="img" aria-label="Diagram: Hotjar, FullStory, Zendesk and user testing are combined to find patterns, which pointed to three moments where people gave up">
                     <div class="col">
@@ -255,363 +148,179 @@
                     <span class="arrow" aria-hidden="true"></span>
                     <div class="col"><div class="box is-key">3 moments<small>Where people gave up</small></div></div>
                 </div>
-                <p style="margin-top:40px">
-                    Between where people were dropping out and the plan to add tax planning, the answer was clear.
-                    Small fixes wouldn't do it. The app needed redesigning and rebuilding.
-                </p>
+                <p style="margin-top:40px">Before touching those screens, I agreed three rules with the team. Every fix had to pass all of them.</p>
+                <ol class="cs-rules">
+                    <li><b>Always show the next step</b><span>You should never wonder where you are or what's left.</span></li>
+                    <li><b>Fewer clicks, less time</b><span>Every extra step is another chance to give up.</span></li>
+                    <li><b>Earn trust</b><span>Catch mistakes early, so people believe the number at the end.</span></li>
+                </ol>
             </section>
-            <section class="case-section" id="goals">
-                <p class="cs-kicker">Design rules</p>
-                <h2>Three rules for every screen</h2>
-                <p>
-                    The hard part of tax software isn't making it look nice. It's asking for a lot of information
-                    without it feeling like a lot.
-                </p>
-                <p>
-                    Before I drew anything, I agreed three rules with the team. Every design decision had to pass all
-                    three.
-                </p>
 
-                <div class="cs-goals">
-                    <div class="cs-goal">
-                        <h4>Always show the next step</h4>
-                        <p>At any point, you know where you are, what's left, and what to do now.</p>
-                        <ul class="cs-chips"><li><a href="#p-status">Visibility of system status</a></li><li><a href="#p-goal">Goal-gradient effect</a></li></ul>
+            <!-- Moment 1 -->
+            <section class="case-section cs-moment" id="moment-1" data-tldr>
+                <p class="cs-kicker">Moment 1 of 3</p>
+                <h2>Losing your place</h2>
+                <p class="cs-lead">
+                    People landed on the property form with nothing telling them where they were, how much was left,
+                    or what to type into a row of empty fields.
+                </p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m1-before.jpg" width="1200" height="800" alt="The old UK property form: a flat menu, no sign of where you are, and empty pale fields" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m1-after.jpg" width="1200" height="800" alt="The new UK property form: the Income menu open with running totals and the current section highlighted" loading="lazy" decoding="async">
+                            <span class="cs-pin" style="left:30%; top:24.8%">1</span>
+                            <span class="cs-pin" style="left:57%; top:20.7%">2</span>
+                            <span class="cs-pin" style="left:86.8%; top:37.9%">3</span>
+                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new property form. Slide right to see more of the old design.">
                     </div>
-                    <div class="cs-goal">
-                        <h4>Fewer clicks, less time</h4>
-                        <p>If a click isn't needed, it goes. Fewer steps means less time, and fewer chances to give up.</p>
-                        <ul class="cs-chips"><li><a href="#p-hicks">Hick's law</a></li><li><a href="#p-fitts">Fitts's law</a></li><li><a href="#p-progressive">Progressive disclosure</a></li></ul>
-                    </div>
-                    <div class="cs-goal">
-                        <h4>Earn trust</h4>
-                        <p>People are trusting us with their money. A calm app that catches mistakes early helps them believe the number at the end.</p>
-                        <ul class="cs-chips"><li><a href="#p-aesthetic">Aesthetic-usability effect</a></li><li><a href="#p-consistency">Consistency</a></li><li><a href="#p-error">Error prevention</a></li></ul>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
+                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
                     </div>
                 </div>
-
+                <ol class="cs-changes">
+                    <li><b>See every income at once</b>The Income menu opens to show each type with a running total.</li>
+                    <li><b>Know where you are</b>A breadcrumb and "2 of 5 done" answer "how much is left?"</li>
+                    <li><b>Confirm, don't type</b>Sensible defaults are already filled in. You check them instead of starting blank.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: always show the next step</p>
             </section>
-            <section class="case-section" id="moments" data-tldr>
-                <p class="cs-kicker">The fixes</p>
-                <h2>Three moments people quit</h2>
-                <p>
-                    Everything kept pointing at the same three screens. Drag the slider on each to compare the old app
-                    with what we shipped.
+
+            <!-- Moment 2 -->
+            <section class="case-section cs-moment" id="moment-2" data-tldr>
+                <p class="cs-kicker">Moment 2 of 3</p>
+                <h2>Thinking you're finished</h2>
+                <p class="cs-lead">
+                    Must-do and optional sections looked exactly the same. People skipped the ones they had to fill in
+                    and only hit errors at the very end. This was one of the biggest reasons people gave up.
                 </p>
-                <p>The numbers on the screens match the notes underneath.</p>
-
-                <!-- Moment 1 -->
-                <div class="cs-pain">
-                    <div class="cs-pain-head"><span class="n">01</span><h3>“Wait, where am I?”</h3></div>
-                    <div class="cs-compare" data-compare>
-                        <div class="cs-frame">
-                            <div class="cs-screen is-before" aria-hidden="true">
-                                <div class="cs-app is-old">
-                                    <div class="cs-top"><b>tallybird</b><span>Dashboard</span><span>Tax filing</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span>Personal info</span>
-                                            <span class="on cs-anchor"><span class="cs-pin" aria-hidden="true">1</span>Income</span>
-                                            <span>Reliefs</span>
-                                            <span>Tax paid</span>
-                                            <span>Summary</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <p class="cs-h">UK Property</p>
-                                            <div class="cs-fields cs-anchor"><span class="cs-pin" aria-hidden="true">2</span>
-                                                <div class="cs-field"><label>Type</label><i>Select</i></div>
-                                                <div class="cs-field"><label>Rent received</label><i>0</i></div>
-                                                <div class="cs-field"><label>Agent fees</label><i>0</i></div>
-                                                <div class="cs-field"><label>Mortgage interest</label><i>0</i></div>
-                                                <div class="cs-field"><label>Co-owner share</label><i>0</i></div>
-                                                <div class="cs-field"><label>Address</label><i></i></div>
-                                            </div>
-                                            <span class="cs-btn">Save</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="cs-screen is-after" aria-hidden="true">
-                                <div class="cs-app">
-                                    <div class="cs-top"><b>tallybird</b><span>Filing</span><span>Planning</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span class="done"><i class="cs-ok"></i>Personal info</span>
-                                            <span class="done"><i class="cs-cur"></i>Income<i class="cs-chev"></i><em>£60,440</em></span>
-                                            <div class="cs-sub cs-anchor"><span class="cs-pin is-good" aria-hidden="true">1</span>
-                                                <span>Employment<em>£42,300</em></span>
-                                                <span class="on">UK property</span>
-                                                <span>Self-employment<em>—</em></span>
-                                                <span>Savings &amp; dividends<em>£640</em></span>
-                                                <span>Capital gains<em>£3,100</em></span>
-                                            </div>
-                                            <span><i class="cs-todo"></i>Reliefs</span>
-                                            <span><i class="cs-todo"></i>Tax paid</span>
-                                            <span><i class="cs-todo"></i>Review &amp; submit</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <span class="cs-crumb">Income / UK property</span>
-                                            <p class="cs-h">How do you let this property?</p>
-                                            <div class="cs-row cs-anchor"><span class="cs-pin is-good" aria-hidden="true">2</span>
-                                                <span class="cs-choice on">Standard let</span>
-                                                <span class="cs-choice">Rent a Room</span>
-                                                <span class="cs-choice">Furnished holiday let</span>
-                                            </div>
-                                            <div class="cs-fields">
-                                                <div class="cs-field"><label>Rent received this year</label><i>£ 14,400</i></div>
-                                                <div class="cs-field"><label>Your share of ownership</label><i>100%</i></div>
-                                            </div>
-                                            <span class="cs-btn">Save &amp; continue</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="cs-handle" aria-hidden="true"></span>
-                            <span class="cs-tag is-l">Before</span>
-                            <span class="cs-tag is-r">After</span>
-                            <input type="range" min="0" max="100" value="50" aria-label="Compare old and new income screen. Slide right to see more of the old design.">
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m2-before.jpg" width="1200" height="800" alt="The old income page: nine identical cards and a Next button, with no progress and nothing marked as required" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m2-after.jpg" width="1200" height="800" alt="The new income page: a row of steps along the top, two must-do items flagged first, and optional items quieter below" loading="lazy" decoding="async">
+                            <span class="cs-pin" style="left:30.2%; top:21.3%">1</span>
+                            <span class="cs-pin" style="left:30.2%; top:37.7%">2</span>
+                            <span class="cs-pin" style="left:30.2%; top:63.1%">3</span>
                         </div>
-                        <div class="cs-compare-bar">
-                            <div class="cs-seg" role="group" aria-label="Show">
-                                <button type="button" data-pos="100">Before</button>
-                                <button type="button" data-pos="50">Split</button>
-                                <button type="button" data-pos="0">After</button>
-                            </div>
-                            <span class="cs-hint">Drag the handle to compare</span>
-                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new income page. Slide right to see more of the old design.">
                     </div>
-                    <div class="cs-notes">
-                        <div>
-                            <h4>Before</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>You're in UK property, but nothing tells you. Nothing hints that Income has five parts, either.</span></li>
-                                <li><span class="cs-num">2</span><span>Pale, empty fields. You have to know what to type before you start.</span></li>
-                            </ol>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
                         </div>
-                        <div class="is-good">
-                            <h4>After</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>The menu expands to show every income type with its running total. You always know where you are.</span></li>
-                                <li><span class="cs-num">2</span><span>Options are shown up front and sensible defaults are pre-filled. Pick, don't type.</span></li>
-                            </ol>
-                            <ul class="cs-chips"><li><a href="#p-status">Visibility of system status</a></li><li><a href="#p-recognition">Recognition over recall</a></li></ul>
-                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
                     </div>
                 </div>
-
-                <!-- Moment 2 -->
-                <div class="cs-pain" data-full>
-                    <div class="cs-pain-head"><span class="n">02</span><h3>“I thought I was done.”</h3></div>
-                    <div class="cs-compare" data-compare>
-                        <div class="cs-frame">
-                            <div class="cs-screen is-before" aria-hidden="true">
-                                <div class="cs-app is-old">
-                                    <div class="cs-top"><b>tallybird</b><span>Dashboard</span><span>Tax filing</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span>Personal info</span>
-                                            <span class="on">Income</span>
-                                            <span>Reliefs</span>
-                                            <span>Tax paid</span>
-                                            <span>Summary</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <p class="cs-h cs-anchor"><span class="cs-pin" aria-hidden="true">1</span>UK Property Summary</p>
-                                            <div class="cs-tiles cs-anchor"><span class="cs-pin" aria-hidden="true">2</span>
-                                                <div class="cs-tile"><b>Property details</b><span>Add</span></div>
-                                                <div class="cs-tile"><b>Mortgage interest</b><span>Add</span></div>
-                                                <div class="cs-tile"><b>Joint owners</b><span>Add</span></div>
-                                                <div class="cs-tile"><b>Expenses</b><span>Add</span></div>
-                                            </div>
-                                            <span class="cs-btn is-end cs-anchor"><span class="cs-pin" aria-hidden="true">3</span>Next</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="cs-screen is-after" aria-hidden="true">
-                                <div class="cs-app">
-                                    <div class="cs-top"><b>tallybird</b><span>Filing</span><span>Planning</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span class="done"><i class="cs-ok"></i>Personal info</span>
-                                            <span class="done"><i class="cs-cur"></i>Income<i class="cs-chev"></i><em>£60,440</em></span>
-                                            <div class="cs-sub">
-                                                <span>Employment<em>£42,300</em></span>
-                                                <span class="on">UK property</span>
-                                                <span>Self-employment<em>—</em></span>
-                                                <span>Savings &amp; dividends<em>£640</em></span>
-                                                <span>Capital gains<em>£3,100</em></span>
-                                            </div>
-                                            <span><i class="cs-todo"></i>Reliefs</span>
-                                            <span><i class="cs-todo"></i>Tax paid</span>
-                                            <span><i class="cs-todo"></i>Review &amp; submit</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <div class="cs-steps cs-anchor"><span class="cs-pin is-good" aria-hidden="true">1</span>
-                                                <span class="on"><i class="cs-cur"></i>Income</span><hr>
-                                                <span><i class="cs-todo"></i>Reliefs</span><hr>
-                                                <span><i class="cs-todo"></i>Tax paid</span><hr>
-                                                <span><i class="cs-todo"></i>Review</span>
-                                            </div>
-                                            <p class="cs-h">UK property summary</p>
-                                            <div class="cs-group">
-                                                <b>Needed to file<em>2 left</em></b>
-                                                <div class="cs-req cs-anchor"><span class="cs-pin is-good" aria-hidden="true">2</span><span>Property address</span><small>Required</small><span class="go">Add</span></div>
-                                                <div class="cs-req"><span>Rent received</span><small>Required</small><span class="go">Add</span></div>
-                                            </div>
-                                            <div class="cs-group">
-                                                <b>Optional</b>
-                                                <div class="cs-opt cs-anchor"><span class="cs-pin is-good" aria-hidden="true">3</span>Joint owners<span class="go">Add</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="cs-handle" aria-hidden="true"></span>
-                            <span class="cs-tag is-l">Before</span>
-                            <span class="cs-tag is-r">After</span>
-                            <input type="range" min="0" max="100" value="50" aria-label="Compare old and new property summary screen. Slide right to see more of the old design.">
-                        </div>
-                        <div class="cs-compare-bar">
-                            <div class="cs-seg" role="group" aria-label="Show">
-                                <button type="button" data-pos="100">Before</button>
-                                <button type="button" data-pos="50">Split</button>
-                                <button type="button" data-pos="0">After</button>
-                            </div>
-                            <span class="cs-hint">Drag the handle to compare</span>
-                        </div>
-                    </div>
-                    <div class="cs-notes">
-                        <div>
-                            <h4>Before</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>No sense of progress. Is this step two, or step twelve?</span></li>
-                                <li><span class="cs-num">2</span><span>Must-do and optional cards look the same. People skipped the must-do ones and hit errors at the very end. This was one of the biggest reasons people gave up.</span></li>
-                                <li><span class="cs-num">3</span><span>“Next” lets you move on with missing information.</span></li>
-                            </ol>
-                        </div>
-                        <div class="is-good">
-                            <h4>After</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>A row of steps along the top shows where you are in the whole return.</span></li>
-                                <li><span class="cs-num">2</span><span>Must-do items are marked, counted and listed first. Mistakes get caught here, not when you submit.</span></li>
-                                <li><span class="cs-num">3</span><span>Optional items are quieter, so they don't fight for attention.</span></li>
-                            </ol>
-                            <ul class="cs-chips"><li><a href="#p-error">Error prevention</a></li><li><a href="#p-vonrestorff">Von Restorff effect</a></li><li><a href="#p-goal">Goal-gradient effect</a></li></ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Moment 3 -->
-                <div class="cs-pain" data-full>
-                    <div class="cs-pain-head"><span class="n">03</span><h3>“What am I supposed to click?”</h3></div>
-                    <div class="cs-compare" data-compare>
-                        <div class="cs-frame">
-                            <div class="cs-screen is-before" aria-hidden="true">
-                                <div class="cs-app is-old">
-                                    <div class="cs-top"><b>tallybird</b><span>Dashboard</span><span>Tax filing</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span>Personal info</span>
-                                            <span class="on">Income</span>
-                                            <span>Reliefs</span>
-                                            <span>Tax paid</span>
-                                            <span>Summary</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <p class="cs-h">Add UK Property</p>
-                                            <div class="cs-illos cs-anchor"><span class="cs-pin" aria-hidden="true">1</span>
-                                                <div class="cs-illo-card"><div class="cs-illo"><i class="cs-house"></i></div>Standard Let</div>
-                                                <div class="cs-illo-card"><div class="cs-illo"><i class="cs-house"></i></div>Rent A Room</div>
-                                                <div class="cs-illo-card cs-anchor"><span class="cs-pin" aria-hidden="true">2</span><div class="cs-illo"><i class="cs-house"></i></div>Furnished Holiday Let</div>
-                                            </div>
-                                            <span class="cs-btn is-end cs-anchor"><span class="cs-pin" aria-hidden="true">3</span>Next</span>
-                                        </div>
-                                    </div>
-                                    <i class="cs-cloud"></i>
-                                </div>
-                            </div>
-                            <div class="cs-screen is-after" aria-hidden="true">
-                                <div class="cs-app">
-                                    <div class="cs-top"><b>tallybird</b><span>Filing</span><span>Planning</span><span>Help</span><i></i></div>
-                                    <div class="cs-body">
-                                        <div class="cs-nav">
-                                            <span class="done"><i class="cs-ok"></i>Personal info</span>
-                                            <span class="done"><i class="cs-cur"></i>Income<i class="cs-chev"></i><em>£60,440</em></span>
-                                            <div class="cs-sub">
-                                                <span>Employment<em>£42,300</em></span>
-                                                <span class="on">UK property</span>
-                                                <span>Self-employment<em>—</em></span>
-                                                <span>Savings &amp; dividends<em>£640</em></span>
-                                                <span>Capital gains<em>£3,100</em></span>
-                                            </div>
-                                            <span><i class="cs-todo"></i>Reliefs</span>
-                                            <span><i class="cs-todo"></i>Tax paid</span>
-                                            <span><i class="cs-todo"></i>Review &amp; submit</span>
-                                        </div>
-                                        <div class="cs-main">
-                                            <span class="cs-crumb">Income / UK property</span>
-                                            <p class="cs-h">How do you let this property?</p>
-                                            <div class="cs-radios cs-anchor"><span class="cs-pin is-good" aria-hidden="true">1</span>
-                                                <div class="cs-radio on"><b>Standard let</b><span>Tenants rent it on a lease</span></div>
-                                                <div class="cs-radio"><b>Rent a Room</b><span>A lodger in the home you live in</span></div>
-                                                <div class="cs-radio"><b>Furnished holiday let</b><span>Short stays, let 105+ days a year</span></div>
-                                            </div>
-                                            <div class="cs-tip cs-anchor"><span class="cs-pin is-good" aria-hidden="true">2</span>Not sure? If tenants live there on a lease, pick Standard let.</div>
-                                            <span class="cs-btn cs-anchor"><span class="cs-pin is-good" aria-hidden="true">3</span>Continue</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="cs-handle" aria-hidden="true"></span>
-                            <span class="cs-tag is-l">Before</span>
-                            <span class="cs-tag is-r">After</span>
-                            <input type="range" min="0" max="100" value="50" aria-label="Compare old and new property type screen. Slide right to see more of the old design.">
-                        </div>
-                        <div class="cs-compare-bar">
-                            <div class="cs-seg" role="group" aria-label="Show">
-                                <button type="button" data-pos="100">Before</button>
-                                <button type="button" data-pos="50">Split</button>
-                                <button type="button" data-pos="0">After</button>
-                            </div>
-                            <span class="cs-hint">Drag the handle to compare</span>
-                        </div>
-                    </div>
-                    <div class="cs-notes">
-                        <div>
-                            <h4>Before</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>Big illustrations steal attention from the actual choice.</span></li>
-                                <li><span class="cs-num">2</span><span>The labels are tiny and unexplained. What counts as a “furnished holiday let”?</span></li>
-                                <li><span class="cs-num">3</span><span>The button is pale and tucked away in a corner.</span></li>
-                            </ol>
-                        </div>
-                        <div class="is-good">
-                            <h4>After</h4>
-                            <ol>
-                                <li><span class="cs-num">1</span><span>Three equal options, so no choice looks more “right” than the others.</span></li>
-                                <li><span class="cs-num">2</span><span>A plain-language line under each one, plus a hint for the unsure.</span></li>
-                                <li><span class="cs-num">3</span><span>One clear main button, right where your eye lands next.</span></li>
-                            </ol>
-                            <ul class="cs-chips"><li><a href="#p-minimal">Aesthetic and minimalist design</a></li><li><a href="#p-hicks">Hick's law</a></li><li><a href="#p-fitts">Fitts's law</a></li></ul>
-                        </div>
-                    </div>
-                </div>
-
-
+                <ol class="cs-changes">
+                    <li><b>A sense of progress</b>A row of steps shows where you are in the whole return.</li>
+                    <li><b>Must-do comes first</b>Based on your answers, required sections are flagged, counted and listed at the top.</li>
+                    <li><b>Optional steps back</b>Everything else is quieter, so it doesn't compete for attention.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: earn trust by catching mistakes early</p>
             </section>
+
+            <!-- Moment 3 -->
+            <section class="case-section cs-moment" id="moment-3" data-tldr>
+                <p class="cs-kicker">Moment 3 of 3</p>
+                <h2>Not knowing what to click</h2>
+                <p class="cs-lead">
+                    Picking a property type meant decoding big illustrations with tiny labels like "FHL", then finding
+                    a pale button tucked in the corner.
+                </p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m3-before.jpg" width="1200" height="800" alt="The old property type screen: three large illustrations with tiny unexplained labels and a pale button in the corner" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m3-after.jpg" width="1200" height="800" alt="The new property type screen: three equal options, each with a plain description, a hint for the unsure, and one clear button" loading="lazy" decoding="async">
+                            <span class="cs-pin" style="left:30.2%; top:35.6%">1</span>
+                            <span class="cs-pin" style="left:30.2%; top:46.5%">2</span>
+                            <span class="cs-pin" style="left:86.8%; top:54.6%">3</span>
+                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new property type screen. Slide right to see more of the old design.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
+                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
+                    </div>
+                </div>
+                <ol class="cs-changes">
+                    <li><b>Three equal choices</b>No option looks more "right" than another, so people read instead of guess.</li>
+                    <li><b>Plain words</b>A one-line description under each, and a short helper for anyone unsure.</li>
+                    <li><b>One clear button</b>It sits right where your eye lands after choosing.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: fewer clicks, less time</p>
+            </section>
+
+            <section class="case-section" id="review">
+                <p class="cs-kicker">The payoff</p>
+                <h2>Catching mistakes before HMRC does</h2>
+                <p>
+                    Review used to be where every earlier slip came back as an error. Because the moments above catch
+                    problems as you go, review becomes a calm final check.
+                </p>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/tallybird-review.jpg" width="1200" height="800" alt="Review and submit: every income total with an edit link, a note that all must-do sections are done, a warning about a low pension figure, and the amount owed with a Submit to HMRC button" loading="lazy" decoding="async">
+                        <span class="cs-pin" style="left:30.2%; top:46%">1</span>
+                        <span class="cs-pin" style="left:30.2%; top:61.9%">2</span>
+                        <span class="cs-pin" style="left:30.2%; top:68.1%">3</span>
+                        <span class="cs-pin" style="left:86.8%; top:37.4%">4</span>
+                    </div>
+                </figure>
+                <ol class="cs-changes is-4">
+                    <li><b>Every total, editable</b>Each figure links straight back to where it came from.</li>
+                    <li><b>Nothing missing</b>A clear confirmation that every must-do section is done.</li>
+                    <li><b>A second look</b>Anything unusual, like a pension figure far lower than last year, is flagged.</li>
+                    <li><b>No surprises</b>What you owe and when, before you press submit.</li>
+                </ol>
+            </section>
+
+            <section class="case-section" id="grow">
+                <p class="cs-kicker">Room to grow</p>
+                <h2>Built to hold tax planning too</h2>
+                <div class="cs-split">
+                    <div>
+                        <p>
+                            The company's next step was tax planning: helping people prepare for next year, not just
+                            file this one. The old structure couldn't fit both without starting again.
+                        </p>
+                        <p>
+                            The new menu, steps and cards work the same way in planning, so learning one part of the
+                            app teaches you the rest.
+                        </p>
+                    </div>
+                    <figure class="case-figure">
+                        <img src="images/case/screens/tallybird-planning.jpg" width="1200" height="800" alt="A tax planning view next to filing: what you've earned so far, what to set aside, the next payment, and ways to pay less" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </section>
+
             <section class="case-section" id="impact" data-tldr>
                 <p class="cs-kicker">Results</p>
-                <h2>What changed</h2>
-                <p>
-                    In the year after the redesign, three times as many people filed their return on their own, without
-                    a tax expert's help.
-                </p>
-
+                <h2>Three times as many people filed on their own</h2>
                 <div class="cs-impact" data-impact>
                     <div class="cs-impact-top">
                         <div class="cs-big"><span data-count-to="3.03" data-decimals="1">3.0</span>×<small>self-filed returns</small></div>
-                        <p>Returns filed through Tallybird by users on their own, without a tax expert's help.</p>
+                        <p>Returns filed through Tallybird by people on their own, without a tax expert's help.</p>
                     </div>
                     <div class="cs-bars">
                         <div class="cs-bar">
@@ -626,46 +335,15 @@
                 </div>
                 <p style="margin-top:24px">A few people even tweeted about it, which honestly made my week.</p>
             </section>
+
             <section class="case-section" id="learnings" data-tldr>
                 <p class="cs-kicker">Lessons</p>
                 <h2>What I learned</h2>
                 <ul class="cs-learn">
                     <li><b>Understand the tax return first</b>I'd never worked in finance. I had to learn how Self Assessment actually works before I could make it simpler for anyone else.</li>
-                    <li><b>Understand the company too</b>Sitting with the people who set the brief showed me what they were aiming for, and why tax planning mattered so much to them.</li>
-                    <li><b>Watch what people do</b>Real sessions told me more than any guess. They kept our goals honest.</li>
-                    <li><b>Stay close to the other teams</b>The data was spread across different teams. Talking to them constantly was the only way to see the whole picture.</li>
-                    <li><b>Keep testing</b>Every feedback session changed something. I kept going until the same problems stopped coming up.</li>
+                    <li><b>Watch what people do</b>Real sessions told me more than any guess, and kept our goals honest.</li>
+                    <li><b>Understand the company too</b>Sitting with the people who set the brief showed me why tax planning mattered so much, which shaped the whole structure.</li>
                 </ul>
-
-                <div data-draft>
-                    <h3>What I'd do differently</h3>
-                    <ul class="cs-learn">
-                        <li><b>Measure each screen, not just the year</b>We could see the yearly total move, but not which change did the most work. I'd set up per-screen funnels before release so every fix gets its own number.</li>
-                        <li><b>Test with tax experts too</b>Accountants see the same filing mistakes over and over. Bringing them into testing early would have surfaced edge cases sooner.</li>
-                        <li><b>Ship in slices</b>I'd release the new navigation on its own first and measure it, before the forms and visual changes land on top.</li>
-                    </ul>
-                </div>
-            </section>
-            <section class="case-section" id="principles">
-                <p class="cs-kicker">Appendix</p>
-                <h2>Principles used</h2>
-                <p>The design principles behind the choices above. Tap one to see how it applied here.</p>
-                <div class="cs-gloss">
-                    <details id="p-status"><summary>Visibility of system status<small>Nielsen #1</small></summary><div><p>Always tell people what's going on. The expandable menu, running totals and the stepper all answer “where am I, and what's left?”</p></div></details>
-                    <details id="p-recognition"><summary>Recognition over recall<small>Nielsen #6</small></summary><div><p>Show options instead of making people remember them. Pre-shown property types beat an empty dropdown.</p></div></details>
-                    <details id="p-error"><summary>Error prevention<small>Nielsen #5</small></summary><div><p>Better than a good error message is no error at all. Flagging required items early stopped failures at submit.</p></div></details>
-                    <details id="p-minimal"><summary>Aesthetic and minimalist design<small>Nielsen #8</small></summary><div><p>Every extra element competes with the ones that matter. The decorative illustrations had to go.</p></div></details>
-                    <details id="p-consistency"><summary>Consistency and standards<small>Nielsen #4</small></summary><div><p>One design language across filing and planning, so learning one part teaches you the rest.</p></div></details>
-                    <details id="p-hierarchy"><summary>Visual hierarchy<small>Gestalt</small></summary><div><p>Size, weight, colour and position tell people what to look at first. If everything is loud, nothing is.</p></div></details>
-                    <details id="p-vonrestorff"><summary>Von Restorff effect<small>Isolation effect</small></summary><div><p>The thing that looks different gets remembered. Required items get a distinct style so they can't be missed.</p></div></details>
-                    <details id="p-hicks"><summary>Hick's law<small>Decision time</small></summary><div><p>More choices, slower decisions. Each screen asks one question with a few clear answers.</p></div></details>
-                    <details id="p-fitts"><summary>Fitts's law<small>Target size</small></summary><div><p>Big, nearby targets are faster to hit. The primary button sits where the eye and cursor already are.</p></div></details>
-                    <details id="p-goal"><summary>Goal-gradient effect<small>Motivation</small></summary><div><p>People speed up as they near the finish. Showing progress, and “2 left”, keeps them going.</p></div></details>
-                    <details id="p-progressive"><summary>Progressive disclosure<small>Complexity</small></summary><div><p>Show only what's needed now, reveal the rest when it's relevant. It's how filing and planning fit in one product.</p></div></details>
-                    <details id="p-signifiers"><summary>Signifiers<small>Don Norman</small></summary><div><p>Things should look like what they do. Fields need to look like fields, and buttons like buttons.</p></div></details>
-                    <details id="p-aesthetic"><summary>Aesthetic-usability effect<small>Trust</small></summary><div><p>People trust, and forgive, interfaces that look considered. With money involved, that trust matters.</p></div></details>
-                </div>
-
             </section>
 
             <nav class="case-pager" aria-label="More case studies">

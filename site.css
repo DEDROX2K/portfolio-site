@@ -2650,6 +2650,7 @@ a:hover kubai-icon { color: var(--ink); }
     object-fit: contain;
 }
 .case-hero.is-cover img { object-fit: cover; object-position: top center; }
+.case-hero.is-wide { aspect-ratio: 2 / 1; }
 
 /* "Older case study" corner ribbon (hero and home cards) */
 .ribbon {
@@ -4126,4 +4127,109 @@ html.js .intro:not(.is-words) :is(.intro-title, .intro-lede, .intro-now) {
 body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: 12.5%; padding-right: 12.5%; }
 @media (max-width: 700px) {
     body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+
+/* Before/after sliders and dashboard switchers that show exported screens
+   (case-studies/assets/*-screens.html) instead of coded mockups */
+.cs-frame.is-shot { aspect-ratio: 3 / 2; background: none; }
+.cs-frame.is-shot .cs-screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rp-shots { aspect-ratio: 3 / 2; background: none; }
+.rp-shots img { display: none; width: 100%; height: 100%; object-fit: cover; }
+.rp-shots[data-state="normal"] img[data-shot="normal"],
+.rp-shots[data-state="vital"] img[data-shot="vital"],
+.rp-shots[data-state="sos"] img[data-shot="sos"],
+.rp-shots[data-state="doctor"] img[data-shot="doctor"] { display: block; }
+.figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.figure-pair img { width: 100%; height: auto; border-radius: var(--radius); }
+.figure-phone { display: grid; place-items: center; padding: 32px; border-radius: var(--radius); background: var(--surface); }
+.figure-phone img { width: min(320px, 70%); height: auto; border-radius: 28px; }
+@media (max-width: 700px) { .figure-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   Case study v3 building blocks: a story told through a few decisions.
+   Snapshot → basics strip → rules → one section per moment (slider with
+   numbered callouts + matching notes) → annotated payoff screen → split.
+   ========================================================================== */
+
+/* the whole story at a glance */
+.cs-snap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
+.cs-snap > div { padding: 22px 24px 4px 0; }
+.cs-snap > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.cs-snap-k { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.cs-snap p { margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.5; color: var(--ink); }
+.cs-snap .is-result b { display: block; font-size: clamp(44px, 4.4vw, 64px); font-weight: 400; line-height: 1; letter-spacing: -.03em; color: var(--accent); margin-bottom: 8px; }
+
+/* four steps in a row */
+.cs-steps4 { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: st; }
+.cs-steps4 li { counter-increment: st; display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: var(--radius); background: var(--surface); }
+.cs-steps4 li::before { content: counter(st); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; corner-shape: round; background: var(--card); font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+.cs-steps4 b { font-weight: 500; font-size: 16px; }
+.cs-steps4 span { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+
+/* one big sentence that matters */
+.case-body .cs-pull { margin: 40px 0 0; padding-left: 20px; border-left: 3px solid var(--accent); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.35; letter-spacing: -.015em; color: var(--ink); max-width: 30ch; }
+
+/* the three rules */
+.cs-rules { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cs-rules li { display: grid; gap: 6px; padding: 18px; border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04); }
+.cs-rules b { font-weight: 500; font-size: 16px; }
+.cs-rules span { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+
+/* a moment: lead → slider → numbered notes → rule */
+.cs-moment .cs-compare { margin-top: 28px; }
+.cs-frame.is-shot .cs-pin,
+.cs-annot-img .cs-pin {
+    width: 28px; height: 28px;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    corner-shape: round;
+    background: var(--accent);
+    font-size: 13px;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 4px 12px rgba(0, 0, 0, .18);
+}
+.cs-changes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: ch; }
+.cs-changes.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+.cs-changes li { counter-increment: ch; position: relative; padding-left: 40px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cs-changes li::before { content: counter(ch); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; corner-shape: round; background: var(--accent); color: #fff; font-size: 13px; }
+.cs-changes b { display: block; margin-bottom: 2px; font-weight: 500; font-size: 15.5px; color: var(--ink); }
+.case-body .cs-rule-tag { display: inline-flex; align-items: center; gap: 8px; margin: 24px 0 0; padding: 6px 12px; border-radius: 99px; background: var(--surface); font-size: 13px; color: var(--ink-2); }
+.case-body .cs-rule-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; corner-shape: round; background: var(--accent); }
+
+/* an annotated screen */
+.cs-annot-img { position: relative; }
+.cs-annot-img img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+
+/* text beside an image */
+.cs-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3vw, 48px); align-items: center; }
+.cs-split .case-figure { margin: 0; }
+
+@media (max-width: 760px) {
+    .cs-snap, .cs-rules, .cs-changes, .cs-changes.is-4, .cs-split { grid-template-columns: minmax(0, 1fr); }
+    .cs-snap > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .cs-steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* two people side by side */
+.cs-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.cs-people > div { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: var(--radius); background: var(--surface); }
+.cs-people b { font-weight: 500; font-size: 18px; letter-spacing: -.01em; color: var(--ink); margin-bottom: 4px; }
+.case-body .cs-people p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cs-people em { font-style: normal; color: var(--ink); font-weight: 500; }
+.cs-changes.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-split h3 { margin-top: 0; }
+@media (max-width: 760px) { .cs-people, .cs-changes.is-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* three people in a row; a timeline of beats for one incident */
+.cs-people.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-beat { position: relative; margin-top: 56px; padding-left: 28px; border-left: 2px solid var(--line); }
+.cs-beat::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; corner-shape: round; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.case-body .cs-beat-time { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+.cs-beat > h3 { margin-top: 0; }
+.cs-split.is-even { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: stretch; }
+.cs-split.is-even .figure-phone { height: 100%; padding: 16px; }
+.cs-split.is-even .figure-phone img { width: 100%; max-width: 220px; }
+@media (max-width: 760px) {
+    .cs-people.is-3, .cs-split.is-even { grid-template-columns: minmax(0, 1fr); }
+    .cs-beat { padding-left: 18px; }
 }
