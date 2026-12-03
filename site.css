@@ -2569,7 +2569,8 @@ a:hover kubai-icon { color: var(--ink); }
    ========================================================================== */
 
 :root {
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    /* Case studies use one typeface: the "mono" slots now use the site sans. */
+    --mono: var(--font);
     --hmw: color-mix(in srgb, var(--verified) 11%, var(--card));
 }
 
@@ -2578,11 +2579,11 @@ a:hover kubai-icon { color: var(--ink); }
 .case-meta dt,
 .cs-kicker {
     margin: 0 0 12px;
-    font-family: var(--mono);
-    font-size: 12px;
+    font-family: var(--font);
+    font-size: 15px;
     font-weight: 400;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--muted);
 }
 
@@ -3540,10 +3541,10 @@ kbd {
 }
 .cs-tradeoff dt {
     margin: 0 0 6px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--muted);
 }
 .cs-tradeoff dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
@@ -4245,3 +4246,74 @@ body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-l
 .about-in-home .about-profile { margin-bottom: clamp(64px, 7vw, 104px); }
 html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 .home-section { scroll-snap-align: start; }
+
+
+/* ==========================================================================
+   Case study type scale (one set of sizes for every case study)
+   Title 48 · subtitle 24 · section heading 28 · sub-heading 20
+   lead 19 · body 17 · secondary 16 · labels 15
+   Loaded last so it wins over the per-component sizes above.
+   ========================================================================== */
+.case-body .case-intro .case-title { font-size: clamp(36px, 3.4vw, 48px); font-weight: 500; letter-spacing: -.025em; margin-bottom: 8px; }
+.case-body .case-sub { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: var(--muted); max-width: 40ch; }
+.case-body .case-intro > p:not(.case-sub) { margin-top: 32px; }
+
+.case-body h2 { font-size: clamp(24px, 2vw, 28px); font-weight: 500; letter-spacing: -.015em; line-height: 1.25; margin-bottom: 20px; }
+.case-body h3,
+.case-body .case-row > h3,
+.case-body .cs-tradeoff h3 { font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+
+.case-body p,
+.case-body li { font-size: 17px; line-height: 1.65; }
+.case-body .cs-lead { font-size: 19px; line-height: 1.55; }
+.case-body .cs-pull { font-size: 22px; line-height: 1.4; }
+
+/* secondary text inside cards, grids and lists */
+.case-body .cs-snap p,
+.case-body .cs-people p,
+.case-body .cs-card p,
+.case-body .case-points p,
+.case-body .cs-rules span,
+.case-body .cs-changes li,
+.case-body .case-meta dd,
+.case-body .cs-tradeoff dd,
+.case-body .stage-panel p,
+.case-body .stage-panel li { font-size: 16px; line-height: 1.55; }
+.case-body .cs-rules b { font-size: 17px; }
+
+/* labels and captions */
+.case-body .cs-snap-k,
+.case-body .case-stats span,
+.case-body .case-row small,
+.case-body .case-figure figcaption,
+.case-body .cs-rule-tag { font-size: 15px; }
+
+.case-body .case-meta { border-block: 0; padding: 0; margin: 40px 0 0; }
+.case-body .case-meta dt { margin-bottom: 4px; }
+.case-body .case-stats b { font-size: clamp(36px, 3.4vw, 48px); }
+.case-body .case-section { padding-bottom: 80px; margin-bottom: 80px; }
+
+/* Topic rows: grey heading on the left, text on the right (see thee.html) */
+.case-body .case-section.case-row { padding: 40px 0; margin: 0; border-bottom: 0; border-top: 1px solid var(--line); }
+.case-body .case-section.case-row + .case-pager { margin-top: 40px; }
+.case-body .case-row code { font-family: inherit; font-size: inherit; }
+.case-stats.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.case-body .case-intro:has(+ .case-hero) { border-bottom: 0; padding-bottom: 0; margin-bottom: 56px; }
+
+/* Name / description list inside a row (lenses, setup, versions) */
+.case-body .cs-defs { display: grid; gap: 14px; margin: 20px 0 0; }
+.case-body .case-row > div > .cs-defs:first-child { margin-top: 0; }
+.case-body .cs-defs > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
+.case-body .cs-defs dt { font-size: 17px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.case-body .cs-defs dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 600px) { .case-body .cs-defs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* No number hints: screenshots carry no pins, and the notes under them are a plain list */
+.case-body .cs-pin { display: none; }
+.case-body .cs-changes { counter-reset: none; }
+.case-body .cs-changes li { padding-left: 0; }
+.case-body .cs-changes li::before { content: none; }
+
+/* A full-width section right after the rows gets its own divider */
+.case-body .case-section.case-row + .case-section:not(.case-row) { border-top: 1px solid var(--line); padding-top: 80px; }
+.case-body .case-section.case-row + .case-section.case-row { border-top: 1px solid var(--line); }

@@ -77,13 +77,8 @@
 
         <main class="case-body has-tldr">
 
-            <figure class="case-hero is-43">
-                <img src="images/CareRelay%20cover.png" width="1600" height="1200" alt="Nurse dashboard during a vital alert: a red banner across the top, the heart rate card flagged in red, and the patient highlighted in the list on the right" loading="eager" fetchpriority="high" decoding="async">
-            </figure>
-
             <!-- Intro: the whole case study in one screen -->
             <section class="case-section case-intro" id="overview" data-tldr>
-                <ul class="tags"><li>Healthcare</li><li>IoT</li><li>Dashboard</li></ul>
                 <h1 class="case-title">CareRelay</h1>
                 <p class="case-sub">Designing the alert system for a remote patient monitoring platform, where eight seconds can matter.</p>
 
@@ -93,20 +88,30 @@
                     <div><dt>Role</dt><dd>Product designer, research to final UI</dd></div>
                     <div><dt>Skills</dt><dd>System mapping, interviews, prioritisation, IA, UI</dd></div>
                 </dl>
+            </section>
 
-                <div class="cs-snap">
-                    <div>
-                        <span class="cs-snap-k">The problem</span>
-                        <p>Patients at home press SOS and someone needs to respond in about eight seconds. The old idea was a screen full of numbers.</p>
-                    </div>
-                    <div>
-                        <span class="cs-snap-k">What I did</span>
-                        <p>Mapped how an alert really travels, and designed the product as a relay: nurse, then supervisor, then doctor.</p>
-                    </div>
-                    <div>
-                        <span class="cs-snap-k">Where it landed</span>
-                        <p>The client took on my recommendations, including several new features, and built the first version around them.</p>
-                    </div>
+            <figure class="case-hero is-43">
+                <img src="images/CareRelay%20cover.png" width="1600" height="1200" alt="Nurse dashboard during a vital alert: a red banner across the top, the heart rate card flagged in red, and the patient highlighted in the list on the right" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="the-problem" data-tldr>
+                <h3>The problem</h3>
+                <div>
+                    <p>Patients at home press SOS and someone needs to respond in about eight seconds. The old idea was a screen full of numbers.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="what-i-did" data-tldr>
+                <h3>What I did</h3>
+                <div>
+                    <p>Mapped how an alert really travels, and designed the product as a relay: nurse, then supervisor, then doctor.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="where-it-landed" data-tldr>
+                <h3>Where it landed</h3>
+                <div>
+                    <p>The client took on my recommendations, including several new features, and built the first version around them.</p>
                 </div>
             </section>
 
@@ -187,9 +192,6 @@
                     <figure class="case-figure cs-annot">
                         <div class="cs-annot-img">
                             <img src="images/case/screens/carerelay-nurse-normal.png" width="1200" height="800" alt="Nurse dashboard on a normal afternoon: Margaret's five readings, recent alerts and a 7-day heart rate chart, with the nurse's patient list on the right" loading="lazy" decoding="async">
-                            <span class="cs-pin" style="left:2%; top:32%">1</span>
-                            <span class="cs-pin" style="left:72.6%; top:20.4%">2</span>
-                            <span class="cs-pin" style="left:2.6%; top:65.1%">3</span>
                         </div>
                     </figure>
                     <ol class="cs-changes">
@@ -206,9 +208,6 @@
                     <figure class="case-figure cs-annot">
                         <div class="cs-annot-img">
                             <img src="images/case/screens/carerelay-vital-alert.png" width="1200" height="800" alt="Vital alert: a red banner names Margaret Ellis and her heart rate of 128, with Acknowledge and Escalate buttons; her heart rate card and her row in the list turn red" loading="lazy" decoding="async">
-                            <span class="cs-pin" style="left:1.6%; top:11.8%">1</span>
-                            <span class="cs-pin" style="left:14.7%; top:40.5%">2</span>
-                            <span class="cs-pin" style="left:72.6%; top:28.9%">3</span>
                         </div>
                     </figure>
                     <ol class="cs-changes">
@@ -225,9 +224,6 @@
                     <figure class="case-figure cs-annot">
                         <div class="cs-annot-img">
                             <img src="images/case/screens/carerelay-supervisor.png" width="1200" height="800" alt="Supervisor view: an amber banner saying the alert was passed up because the nurse didn't respond, a timeline of what happened so far, and Margaret's readings" loading="lazy" decoding="async">
-                            <span class="cs-pin" style="left:1.8%; top:11.7%">1</span>
-                            <span class="cs-pin" style="left:2.6%; top:22.2%">2</span>
-                            <span class="cs-pin" style="left:50%; top:38.6%">3</span>
                         </div>
                     </figure>
                     <ol class="cs-changes">
@@ -244,9 +240,6 @@
                     <figure class="case-figure cs-annot">
                         <div class="cs-annot-img">
                             <img src="images/case/screens/carerelay-patient-detail.png" width="1200" height="800" alt="Patient detail: 24-hour heart rate and blood oxygen charts with her limits as dashed lines, and the doctor changing her heart rate limit with a reason" loading="lazy" decoding="async">
-                            <span class="cs-pin" style="left:2.6%; top:34.7%">1</span>
-                            <span class="cs-pin" style="left:72%; top:20.9%">2</span>
-                            <span class="cs-pin" style="left:72%; top:38.6%">3</span>
                         </div>
                     </figure>
                     <ol class="cs-changes">
@@ -274,8 +267,6 @@
                     <figure class="case-figure cs-annot">
                         <div class="cs-annot-img">
                             <img src="images/case/screens/carerelay-sos.png" width="1200" height="800" alt="SOS: the whole screen turns red with the patient's name, address, a countdown and one big I'm responding button" loading="lazy" decoding="async">
-                            <span class="cs-pin" style="left:56.3%; top:52.5%">1</span>
-                            <span class="cs-pin" style="left:40.7%; top:69.4%">2</span>
                         </div>
                     </figure>
                     <figure class="case-figure">
