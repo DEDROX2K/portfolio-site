@@ -177,12 +177,31 @@
             .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
             .filter(Boolean);
 
+        // one bar that slides to the current row instead of each row drawing its own
+        var tocList = document.querySelector(".case-side .toc");
+        var bar = null;
+        if (tocList) {
+            bar = document.createElement("span");
+            bar.className = "toc-bar";
+            bar.setAttribute("aria-hidden", "true");
+            tocList.appendChild(bar);
+        }
+        var moveBar = function () {
+            if (!bar) return;
+            var a = tocList.querySelector("a.is-active");
+            if (!a || !a.getClientRects().length) { bar.style.opacity = "0"; return; }
+            bar.style.opacity = "1";
+            bar.style.transform = "translateY(" + a.offsetTop + "px)";
+            bar.style.height = a.offsetHeight + "px";
+        };
+
         var setActive = function (id) {
             tocLinks.forEach(function (a) {
                 var on = a.getAttribute("href") === "#" + id;
                 a.classList.toggle("is-active", on);
                 if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
             });
+            moveBar();
             document.dispatchEvent(new CustomEvent("tocchange", { detail: id }));
         };
 
@@ -414,6 +433,9 @@
         l.href = href;
         document.head.appendChild(l);
     }
+    // Light mode only for now: drop any saved reading theme
+    delete document.documentElement.dataset.theme;
+    try { localStorage.removeItem("theme"); } catch (e) { }
     function getPref(k) { return document.documentElement.dataset[k] || PREF_DEFAULTS[k]; }
     function setPref(k, v) {
         var root = document.documentElement;
@@ -719,13 +741,19 @@
             var start = intro ? intro.offsetHeight + (fade ? fade.offsetHeight : 0) : 0;
             var hide = dy > 0 && y > start + header.offsetHeight;
             header.classList.toggle("is-hidden", hide);
+            // the sticky side panel rises with the header (site.css: .header-hidden)
+            document.documentElement.classList.toggle("header-hidden", hide);
             lastY = y;
         }
         window.addEventListener("scroll", update, { passive: true });
     })();
 
-    /* ---------- Collapsible left panel ---------- */
+    /* ---------- Collapsible left panel: retired, the panel always shows ---------- */
     (function () {
+        delete document.documentElement.dataset.side;
+        try { localStorage.removeItem("side"); } catch (e) { }
+    })();
+    false && (function () {
         var side = document.querySelector(".shell > .side");
         var id = document.querySelector(".site-id");
         if (!side || !id) return;
@@ -779,7 +807,8 @@
         var root = document.documentElement;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         // the cord only hangs on case studies and its own demo page (opted in with <body data-pullcord>)
-        if (!document.querySelector(".case-body, [data-pullcord]")) return;
+        // (case studies are light-only for now, so it only hangs on its own demo page)
+        if (!document.querySelector("[data-pullcord]")) return;
 
         var cord = document.createElement("div");
         cord.className = "pullcord";
@@ -1153,12 +1182,8 @@
         panel.setAttribute("aria-label", "Reading settings");
 
         var html = '<div class="a11y-head"><h2>Reading settings</h2><button class="a11y-reset" type="button">Reset</button></div>';
-        html += '<fieldset class="a11y-group"><legend>Colour</legend><div class="a11y-swatches">';
-        THEMES.forEach(function (t) {
-            html += '<label class="a11y-swatch"><input type="radio" name="a11y-theme" value="' + t.v + '">' +
-                '<b style="background:' + t.bg + ';color:' + t.fg + '">Aa</b><small>' + t.name + '</small></label>';
-        });
-        html += '</div></fieldset><fieldset class="a11y-group"><legend>Font</legend><div class="a11y-options">';
+        // colour themes are switched off while the site is light-only
+        html += '<fieldset class="a11y-group"><legend>Font</legend><div class="a11y-options">';
         FONTS.forEach(function (f) {
             html += '<label class="a11y-option" style="font-family:' + f.family.replace(/"/g, "&quot;") + '"><input type="radio" name="a11y-font" value="' + f.v + '">' +
                 '<span>' + f.name + '</span><small style="font-family:var(--font)">' + f.note + '</small></label>';

@@ -32,7 +32,7 @@
        --line-strong is for fills and underlines only, never borders. */
     --line: rgba(23, 23, 23, .1);
     --line-strong: rgba(23, 23, 23, .16);
-    --accent: #c2410c;       /* ember: live dot, current section, cord */
+    --accent: #2563eb;       /* blue: live dot, current section, cord */
     --on-ink: #fbfbfb;
     --header-bg: rgba(251, 251, 251, .88);
     --logo-filter: grayscale(1);
@@ -4317,3 +4317,84 @@ html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; 
 /* A full-width section right after the rows gets its own divider */
 .case-body .case-section.case-row + .case-section:not(.case-row) { border-top: 1px solid var(--line); padding-top: 80px; }
 .case-body .case-section.case-row + .case-section.case-row { border-top: 1px solid var(--line); }
+
+/* ==========================================================================
+   Case study frame
+   A centred column (side panel + body) instead of panel-on-the-left,
+   body-on-the-left with empty space on the right. Blue accent on case pages.
+   ========================================================================== */
+:root {
+    --case-max: 1200px;
+    --case-side-w: 200px;
+}
+
+@media (min-width: 901px) {
+    .shell:has(> .case-side) {
+        grid-template-columns: var(--case-side-w) minmax(0, 1fr);
+        column-gap: 72px;
+        max-width: calc(var(--case-max) + 2 * var(--gutter));
+        margin-inline: auto;
+        padding: 32px var(--gutter) 96px;
+    }
+    .shell:has(> .case-side) > .case-body { max-width: none; }
+    /* the header lines up with the same column */
+    body:has(> .shell > .case-side) > .site-header {
+        padding-inline: max(var(--gutter), calc((100% - var(--case-max)) / 2));
+    }
+}
+
+/* The panel sticks under the header, and rises with it when it slides away */
+.case-side {
+    top: calc(var(--header-h) + 24px);
+    transition: top var(--slow) var(--ease);
+}
+:root.header-hidden .case-side { top: 32px; }
+
+/* Smaller controls so the panel reads as navigation, not content */
+.case-side .back-link { font-size: 14px; }
+.case-side .read-mode { margin-bottom: 20px; }
+.case-side .case-bar { margin-bottom: 24px; }
+
+/* Contents: light rows, one accent bar that slides between them (site.js) */
+.case-side .toc { position: relative; }
+.case-side .toc li + li { margin-top: 2px; }
+.case-side .toc a {
+    height: 32px;
+    font-size: 14px;
+    font-weight: 350;
+    color: color-mix(in srgb, var(--muted) 72%, transparent);
+    border-left-color: transparent;
+    transition: color .35s var(--ease), font-weight .35s var(--ease), transform .35s var(--ease);
+}
+.case-side .toc a:hover { color: var(--ink-2); }
+.case-side .toc a.is-active {
+    color: var(--ink);
+    font-weight: 500;
+    border-left-color: transparent;
+    transform: translateX(3px);
+}
+.toc-bar {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 2px;
+    height: 0;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), height .5s cubic-bezier(.2, .8, .2, 1), opacity .2s var(--ease);
+}
+.toc-sheet .toc-bar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .toc-bar, .case-side, .case-side .toc a { transition: none; }
+}
+
+/* Two things side by side: phone screens, or two short lists */
+.case-body .cs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 40px 0; }
+.case-body .cs-pair .case-figure { margin: 0; }
+.case-body .cs-pair h3 { margin-top: 0; }
+.case-body .cs-pair ul { margin: 0; padding-left: 1.1em; }
+.case-body .cs-pair li + li { margin-top: 6px; }
+@media (max-width: 600px) { .case-body .cs-pair.is-text { grid-template-columns: minmax(0, 1fr); } }
+.case-body .case-row .cs-pull { margin-top: 24px; }
