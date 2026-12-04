@@ -30,6 +30,7 @@
     <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
     <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="carerelay.css">
 </head>
 
 <body>
@@ -186,11 +187,8 @@
                     <p class="cs-beat-time">13:55 · A normal afternoon</p>
                     <h3>Calm by default</h3>
                     <p>When nothing's wrong, nothing shouts. The nurse sees her patients, the one she's looking at, and how their week has gone.</p>
-                    <figure class="case-figure cs-annot">
-                        <div class="cs-annot-img">
-                            <img src="images/case/screens/carerelay-nurse-normal.png" width="1200" height="800" alt="Nurse dashboard on a normal afternoon: Margaret's five readings, recent alerts and a 7-day heart rate chart, with the nurse's patient list on the right" loading="lazy" decoding="async">
-                        </div>
-                    </figure>
+                    <p class="cr-try">Try it: pick another patient from the list</p>
+                    <div class="cr-stage" data-cr="calm"></div>
                     <ol class="cs-changes">
                         <li><b>Five readings, not fifty</b>Only what a nurse acts on, each with its limit underneath.</li>
                         <li><b>Who needs you</b>Every patient has one status dot. Green means you can look away.</li>
@@ -202,11 +200,9 @@
                     <p class="cs-beat-time">14:01 · Her heart rate climbs</p>
                     <h3>The alert finds the nurse</h3>
                     <p>Margaret's heart rate passes the limit her doctor set. The alert reads from anywhere on the screen, with the action right next to it.</p>
-                    <figure class="case-figure cs-annot">
-                        <div class="cs-annot-img">
-                            <img src="images/case/screens/carerelay-vital-alert.png" width="1200" height="800" alt="Vital alert: a red banner names Margaret Ellis and her heart rate of 128, with Acknowledge and Escalate buttons; her heart rate card and her row in the list turn red" loading="lazy" decoding="async">
-                        </div>
-                    </figure>
+                    <p class="cr-try">Try it: watch her heart rate climb, then acknowledge or escalate</p>
+                    <div class="cr-stage" data-cr="alert"></div>
+                    <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
                     <ol class="cs-changes">
                         <li><b>Act in one tap</b>The banner names the patient, the reading and the limit, with Acknowledge right there, and shows when it will pass on.</li>
                         <li><b>The reading turns red</b>Colour, words and the trend line all point at the same problem.</li>
@@ -218,11 +214,9 @@
                     <p class="cs-beat-time">14:02 · No answer in 8 seconds</p>
                     <h3>The supervisor picks it up, with context</h3>
                     <p>The nurse is on a call with another patient. The alert moves to her supervisor, who sees what's happened so far instead of starting from scratch.</p>
-                    <figure class="case-figure cs-annot">
-                        <div class="cs-annot-img">
-                            <img src="images/case/screens/carerelay-supervisor.png" width="1200" height="800" alt="Supervisor view: an amber banner saying the alert was passed up because the nurse didn't respond, a timeline of what happened so far, and Margaret's readings" loading="lazy" decoding="async">
-                        </div>
-                    </figure>
+                    <p class="cr-try">Try it: take the alert, or let the timer run out</p>
+                    <div class="cr-stage" data-cr="supervisor"></div>
+                    <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
                     <ol class="cs-changes">
                         <li><b>Why it's here</b>Who missed it and why, in one line, with "I'll take it" or "Pass to doctor".</li>
                         <li><b>What's been tried</b>A timeline of the alert so far, and how long until it goes to the doctor.</li>
@@ -234,41 +228,29 @@
                     <p class="cs-beat-time">16:30 · The doctor reviews</p>
                     <h3>Adjusting the limit, not ignoring the alert</h3>
                     <p>Margaret's resting heart rate has been higher since a new medication. Instead of the team learning to ignore her alerts, the doctor changes her limit, and sees what that would have meant this week before saving it.</p>
-                    <figure class="case-figure cs-annot">
-                        <div class="cs-annot-img">
-                            <img src="images/case/screens/carerelay-patient-detail.png" width="1200" height="800" alt="Patient detail: 24-hour heart rate and blood oxygen charts with her limits as dashed lines, and the doctor changing her heart rate limit with a reason" loading="lazy" decoding="async">
-                        </div>
-                    </figure>
+                    <p class="cr-try">Try it: drag the red line or the slider, then save</p>
+                    <div class="cr-stage" data-cr="limit"></div>
                     <ol class="cs-changes">
                         <li><b>Limits on the chart</b>Dashed lines show exactly where alerts fire.</li>
                         <li><b>Change it in place</b>The doctor drags or types a new limit, with a reason saved to her record.</li>
                         <li><b>See the effect first</b>"At 110 she'd have had 3 alerts this week. At 115, 1."</li>
                     </ol>
-                    <div class="cs-split" style="margin-top:40px;">
-                        <div>
-                            <h3>The doctor's whole picture</h3>
-                            <p>Nurses spot problems and respond. Doctors manage the bigger picture: every ward, what's been passed up to them, and the limits that drive every alert.</p>
-                        </div>
-                        <figure class="case-figure">
-                            <img src="images/case/screens/carerelay-doctor.png" width="1200" height="800" alt="Doctor view: alert counts, every patient across the wards, and the limits for the selected patient" loading="lazy" decoding="async">
-                        </figure>
-                    </div>
+                    <h3 style="margin-top:56px">The doctor’s whole picture</h3>
+                    <p>Nurses spot problems and respond. Doctors manage the bigger picture: every ward, what’s been passed up to them, and the limits that drive every alert.</p>
+                    <p class="cr-try">Try it: filter by ward, tap Active alerts, or change a patient’s limits</p>
+                    <div class="cr-stage" data-cr="overview"></div>
                 </div>
             </section>
 
             <section class="case-section" id="sos">
                 <h2>When a patient presses SOS</h2>
-                <p>An SOS is the one thing allowed to take over the whole screen. Who, where, a countdown, and one big button.</p>
-                <div class="cs-split is-even">
-                    <figure class="case-figure cs-annot">
-                        <div class="cs-annot-img">
-                            <img src="images/case/screens/carerelay-sos.png" width="1200" height="800" alt="SOS: the whole screen turns red with the patient's name, address, a countdown and one big I'm responding button" loading="lazy" decoding="async">
-                        </div>
-                    </figure>
-                    <figure class="case-figure">
-                        <div class="figure-phone"><img src="images/case/screens/carerelay-sos-mobile.png" width="390" height="844" alt="The SOS screen on a phone: patient, address, countdown and a full-width I'm responding button" loading="lazy" decoding="async"></div>
-                    </figure>
+                <p>An SOS is the one thing allowed to take over the whole screen: who, where, a countdown, and one big button. Both screens below are the same alert, so answering on one clears the other.</p>
+                <p class="cr-try">Try it: respond on either screen, or let the countdown run out</p>
+                <div class="cr-sos-pair" data-cr-sos>
+                    <div class="cr-stage" data-cr-desk></div>
+                    <div class="cr-phone" data-cr-phone></div>
                 </div>
+                <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
                 <ol class="cs-changes is-2">
                     <li><b>A visible countdown</b>Everyone can see exactly when it will pass to the supervisor.</li>
                     <li><b>One obvious action</b>"I'm responding", big enough to hit under pressure, on a desk or on a phone.</li>
@@ -294,12 +276,7 @@
                 </div>
 
                 <h3 style="margin-top:48px">Two ways to show twelve patients</h3>
-                <p>I drew two layouts for the same twelve patients: a dense grid of every number, and one that puts the alert first and keeps everyone else calm. Try finding the patient who needs help in each.</p>
-                <div class="figure-pair">
-                    <img src="images/case/screens/carerelay-variant-a.png" width="1200" height="800" alt="Layout A: twelve patients in a dense grid of numbers, with the urgent one hidden among them" loading="lazy" decoding="async">
-                    <img src="images/case/screens/carerelay-variant-b.png" width="1200" height="800" alt="Layout B: the urgent patient in a red card at the top, everyone else in a calm list below" loading="lazy" decoding="async">
-                </div>
-                <p class="sub" style="margin-top:12px">Layout A, the dense grid, next to layout B, alerts first. The same urgent patient is in both.</p>
+                <p>I drew two layouts for the same twelve patients: a dense grid of every number, and one that puts the alert first and keeps everyone else calm. Try finding the patient who needs help in each, with the test below.</p>
                 <div class="rp-test" data-spot>
                     <div class="rp-test-frame">
                         <div class="rp-wire-head" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -369,6 +346,7 @@
     </div>
 
     <script src="site.js" defer></script>
+    <script src="carerelay.js" defer></script>
 </body>
 
 </html>

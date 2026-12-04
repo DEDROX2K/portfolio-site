@@ -2558,4 +2558,52 @@
             if (dir && step(dir)) e.preventDefault();
         });
     })();
+    /* ---------- Scroll reveal: things ease in as they reach the screen.
+       Siblings that arrive together come in one after another. ---------- */
+    (function () {
+        var root = document.documentElement;
+        if (!("IntersectionObserver" in window) || !root.animate) return;
+        if (root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var SEL = [
+            "main section > *:not(section)", ".home-section section > *:not(section)", ".case-body > figure", ".case-body > nav",
+            ".case-row > div > *", ".project-grid > li", ".case-meta > *", ".case-stats > *", ".cs-people > *", ".cs-pair > *",
+            ".cs-split > *", ".cs-beat > *", ".cs-changes > li", ".cs-learn > li", ".rp-moscow > *", ".figure-pair > *",
+            ".wv-feature > *", ".wv-p-group", ".wv-p-notes > *", ".exp-list > li", ".connect-links > li", ".about-logos > *",
+            ".cr-feature > *"
+        ].join(",");
+        var SKIP = ".wv-phone, .cr-app, .rp-esc, .stage-panels, .rp-test, .site-header, .case-side, .lightbox, .stories, .dock, .a11y-panel, [data-no-reveal]";
+        var els = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
+            return !(el.parentElement && el.parentElement.closest(SKIP)) && !el.matches(SKIP);
+        });
+        if (!els.length) return;
+        root.classList.add("rv-on");
+        els.forEach(function (el) { el.classList.add("rv"); });
+        function done(e) {
+            if (e.target !== this) return;
+            this.classList.add("rv-done");
+            this.style.removeProperty("--rv-d");
+            this.removeEventListener("animationend", done);
+        }
+        var io = new IntersectionObserver(function (entries) {
+            var groups = new Map();
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                io.unobserve(en.target);
+                var k = en.target.parentElement;
+                if (!groups.has(k)) groups.set(k, []);
+                groups.get(k).push(en.target);
+            });
+            groups.forEach(function (list) {
+                list.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+                list.forEach(function (el, i) {
+                    el.style.setProperty("--rv-d", Math.min(i, 9) * 90 + "ms");
+                    el.addEventListener("animationend", done);
+                    el.classList.add("is-in");
+                });
+            });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
+        els.forEach(function (el) { io.observe(el); });
+        // a safety net: never leave anything hidden (printing, odd layouts)
+        window.addEventListener("beforeprint", function () { els.forEach(function (el) { el.classList.add("is-in", "rv-done"); }); });
+    })();
 })();
