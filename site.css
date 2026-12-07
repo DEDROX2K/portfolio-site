@@ -208,39 +208,7 @@ a:hover kubai-icon { color: var(--ink); }
    Header
    -------------------------------------------------------------------------- */
 
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    height: var(--header-h);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    /* the right side leaves room for the pull cord */
-    padding: 0 calc(var(--gutter) + 32px) 0 var(--gutter);
-    background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: background-color var(--slow) var(--ease), transform var(--slow) var(--ease);
-        padding-top: 30px;
-}
-/* slides away while scrolling down, comes back on scroll up (site.js) */
-.site-header.is-hidden { transform: translateY(-100%); }
-.site-header:focus-within { transform: none; }
-
-.site-name { font-size: 16px; font-weight: 500; }
-
-.site-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(16px, 2.2vw, 40px);
-    font-size: 15px;
-    color: var(--ink-2);
-}
-.site-nav a { transition: color var(--fast) var(--ease); }
-.site-nav a:hover,
-.site-nav a[aria-current="page"] { color: var(--ink); }
+/* The floating top bar lives at the end of this file ("Floating top bar"). */
 
 /* Signature: the live London clock with an ember dot */
 .site-clock {
@@ -3827,7 +3795,7 @@ kbd {
 }
 
 /* ---------- Header on the home page: sits under the intro, sticks once reached ---------- */
-.home .site-header { padding-top: 0; padding-right: var(--gutter); }
+
 .header-status {
     margin: 0;
     max-width: 330px;
@@ -4126,10 +4094,7 @@ html.js .intro:not(.is-words) :is(.intro-title, .intro-lede, .intro-now) {
 .intro.is-words :is(.intro-title, .intro-lede, .intro-now) { opacity: 1; }
 
 /* The header lines up with the 75% content column on the pages that use it */
-body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: 12.5%; padding-right: 12.5%; }
-@media (max-width: 700px) {
-    body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-left: var(--gutter); padding-right: var(--gutter); }
-}
+
 
 /* Before/after sliders and dashboard switchers that show exported screens
    (case-studies/assets/*-screens.html) instead of coded mockups */
@@ -4243,6 +4208,29 @@ body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { padding-l
 .home-section { padding: 88px 0 96px; border-top: 1px solid var(--line); }
 .home-section#about { padding-bottom: 140px; }
 .home-section .section-hero { margin-bottom: 48px; }
+
+/* Projects heading row: title on the left, filter + column toggles on the right */
+.section-hero.work-hero {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+.work-hero .section-title { margin-bottom: 0; }
+.work-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cols-toggle button { display: inline-flex; align-items: center; padding: 0 12px; }
+.cols-toggle svg { fill: currentColor; }
+.project-grid.is-3col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-grid.is-3col .card-info { padding-inline: clamp(12px, 5%, 40px); }
+@media (max-width: 900px) {
+    .cols-toggle { display: none; }
+    .project-grid.is-3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .project-grid.is-3col { grid-template-columns: minmax(0, 1fr); }
+}
 .about-in-home .about-profile { margin-bottom: clamp(64px, 7vw, 104px); }
 html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 .home-section { scroll-snap-align: start; }
@@ -4337,10 +4325,7 @@ html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; 
         padding: 32px var(--gutter) 96px;
     }
     .shell:has(> .case-side) > .case-body { max-width: none; }
-    /* the header lines up with the same column */
-    body:has(> .shell > .case-side) > .site-header {
-        padding-inline: max(var(--gutter), calc((100% - var(--case-max)) / 2));
-    }
+
 }
 
 /* The panel sticks under the header, and rises with it when it slides away */
@@ -4348,7 +4333,6 @@ html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; 
     top: calc(var(--header-h) + 24px);
     transition: top var(--slow) var(--ease);
 }
-:root.header-hidden .case-side { top: 32px; }
 
 /* Smaller controls so the panel reads as navigation, not content */
 .case-side .back-link { font-size: 14px; }
@@ -4453,3 +4437,387 @@ input[type="button"], input[type="submit"] {
     font-weight: 500;
     backdrop-filter: blur(8px);
 }
+
+/* ---------- Project cards: live dot, result line, "Currently building" ---------- */
+.live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px;
+    vertical-align: middle;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #15803d;
+}
+.live-dot i {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+.live-dot i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: live-pulse 1.8s ease-out infinite;
+}
+@keyframes live-pulse {
+    from { transform: scale(1); opacity: .7; }
+    to { transform: scale(2.8); opacity: 0; }
+}
+:root[data-motion="reduce"] .live-dot i::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .live-dot i::after { animation: none; } }
+
+.card-result {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 0;
+    max-width: 40ch;
+    font-size: clamp(13px, .95vw, 15px);
+    line-height: 1.4;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+.card-result::before { content: "→"; color: var(--muted); }
+
+.card-building {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    corner-shape: squircle;
+    background: rgba(23, 23, 23, .78);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+}
+.card-building i { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .25); }
+.card-progress {
+    display: grid;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    max-width: 46ch;
+    border-radius: var(--radius-ctl);
+    background: var(--surface);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+.card-progress time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- About: numbers, tools, testimonials ---------- */
+.about-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+}
+.about-numbers > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.about-numbers dt {
+    font-size: clamp(32px, 3.4vw, 52px);
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.about-numbers dd { margin: 10px 0 0; max-width: 24ch; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.about-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.about-tools li {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--ink-2);
+}
+
+.about-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.about-quotes blockquote { margin: 0; }
+.about-quotes blockquote p {
+    margin: 0;
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+.quote-by { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.quote-by b { display: block; font-weight: 500; color: var(--ink); }
+
+[data-draft] { display: none !important; }
+.is-local [data-draft] { display: block !important; outline: 2px dashed #f59e0b; outline-offset: 12px; }
+.is-local [data-draft]::before { content: "Draft · only visible on localhost"; display: block; margin-bottom: 12px; font-size: 12px; color: #b45309; }
+
+@media (max-width: 900px) {
+    .about-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .about-quotes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Floating top bar
+   Name + clock on the left, Projects / Play / About in the middle, Résumé and
+   Hire me on the right. It lines up with the page's content column: the bar
+   pokes out 14px either side so its contents sit exactly on the column edge.
+   Transparent at rest; once it sticks it compacts into a frosted pill
+   (.is-compact, site.js). On case studies the middle swaps to the case study's
+   name (.show-title) and a hairline along the bottom shows reading progress.
+   ========================================================================== */
+.site-header {
+    --bar-pad: 14px;
+    --bar-x: max(8px, calc(var(--gutter) - var(--bar-pad)));
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    height: 60px;
+    margin: 12px var(--bar-x) 0;
+    padding: 0 var(--bar-pad);
+    border-radius: 20px;
+    corner-shape: squircle;
+    background: transparent;
+    box-shadow: 0 0 0 1px transparent;
+    transition:
+        height var(--slow) var(--ease),
+        background-color var(--slow) var(--ease),
+        box-shadow var(--slow) var(--ease),
+        -webkit-backdrop-filter var(--slow) var(--ease),
+        backdrop-filter var(--slow) var(--ease);
+}
+.site-header.is-compact {
+    height: 52px;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .04);
+}
+/* line the bar up with the 75% column (home, Play, About) ... */
+body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { --bar-x: calc(12.5% - var(--bar-pad)); }
+/* ... and with the case study column */
+@media (min-width: 901px) {
+    body:has(> .shell > .case-side) > .site-header {
+        --bar-x: max(calc(var(--gutter) - var(--bar-pad)), calc((100% - var(--case-max)) / 2 - var(--bar-pad)));
+    }
+}
+@media (max-width: 700px) {
+    body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { --bar-x: max(8px, calc(var(--gutter) - var(--bar-pad))); }
+}
+/* the pull cord demo hangs its cord from the top right corner */
+body[data-pullcord] > .site-header { margin-right: max(var(--bar-x), 64px); }
+
+/* left: a smaller name block, with the London clock and what I'm up to under it */
+.site-header .site-id { gap: 10px; min-width: 0; }
+.site-header .avatar-ring { width: 34px; height: 34px; transition: width var(--slow) var(--ease), height var(--slow) var(--ease), transform var(--fast) var(--ease); }
+.site-header.is-compact .avatar-ring { width: 30px; height: 30px; }
+.site-header .site-name { font-size: 15px; white-space: nowrap; }
+.site-header .site-loc {
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+}
+.site-header .site-loc time { color: var(--ink-2); }
+.site-activity:not(:empty)::before { content: " · "; }
+
+/* middle: the three tabs, and on case studies the case study's name */
+.site-nav,
+.nav-title { grid-column: 2; grid-row: 1; }
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition: opacity var(--fast) var(--ease), translate var(--slow) var(--ease), visibility 0s;
+}
+.nav-tab {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 11px;
+    corner-shape: squircle;
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.nav-tab:hover { color: var(--ink); background: color-mix(in srgb, var(--card) 60%, transparent); }
+.nav-tab[aria-current="page"] {
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 0 0 1px var(--line);
+}
+/* keyboard hints: hovering the tabs slides the 1 2 3 key caps out */
+.nav-tab kbd {
+    display: inline-grid;
+    place-items: center;
+    width: 0;
+    min-width: 0;
+    height: 18px;
+    margin-left: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 5px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: none;
+    font-family: var(--code);
+    font-size: 11px;
+    line-height: 1;
+    color: inherit;
+    opacity: 0;
+    transition: width var(--slow) var(--spring), margin var(--slow) var(--spring), opacity var(--fast) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .site-nav:hover .nav-tab kbd,
+    .site-nav:focus-within .nav-tab kbd { width: 18px; margin-left: 8px; opacity: .85; }
+}
+
+.nav-title {
+    justify-self: center;
+    max-width: 36ch;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 0;
+    translate: 0 6px;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--fast) var(--ease), translate var(--slow) var(--ease), visibility 0s linear var(--fast);
+}
+.nav-title:empty { display: none; }
+.site-header.show-title .nav-title { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+.site-header.show-title .site-nav { opacity: 0; translate: 0 -6px; visibility: hidden; transition: opacity var(--fast) var(--ease), translate var(--slow) var(--ease), visibility 0s linear var(--fast); }
+.site-header.show-title:hover .nav-title,
+.site-header.show-title:focus-within .nav-title { opacity: 0; visibility: hidden; }
+.site-header.show-title:hover .site-nav,
+.site-header.show-title:focus-within .site-nav { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+
+/* right: Résumé, and the one obvious action */
+.site-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
+.nav-resume {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 11px;
+    corner-shape: squircle;
+    font-size: 14px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.nav-resume:hover { color: var(--ink); background: var(--surface); }
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px 0 12px;
+    border-radius: 11px;
+    corner-shape: squircle;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: transform var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+.nav-cta:hover { opacity: .88; }
+.nav-cta:active { transform: scale(.97); }
+.nav-cta i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .28); }
+
+/* reading progress along the bottom edge of the bar (case studies) */
+.nav-progress {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--slow) var(--ease);
+}
+.site-header.is-compact .nav-progress { opacity: 1; }
+
+/* the bar now does the dock's job on wider screens */
+@media (min-width: 761px) {
+    .dock { display: none; }
+}
+
+/* the case study side panel sits under the bar */
+.case-side { top: calc(12px + 52px + 24px); }
+
+/* breadcrumb in the side panel (replaces "Back to home") */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.crumbs a { color: var(--ink-2); transition: color var(--fast) var(--ease); }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ink); }
+.crumb-sep { color: var(--line-strong); }
+
+@media (max-width: 1100px) {
+    .site-activity { display: none; }
+    .nav-tab { padding: 0 11px; }
+}
+@media (max-width: 760px) {
+    .site-header { gap: 8px; height: 56px; }
+    .site-header.is-compact { height: 52px; }
+    /* pages with the bottom dock leave the tabs to it */
+    body.has-dock .site-header .site-nav { display: none; }
+    body.has-dock .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+    body.has-dock .site-header .site-actions { grid-column: 2; }
+    .site-header .site-loc { display: none; }
+    .nav-resume .arrow-out kubai-icon { display: none !important; }
+    .nav-title { display: none; }
+    .site-header.show-title .site-nav { opacity: 1; translate: 0 0; visibility: visible; }
+}
+@media (max-width: 600px) {
+    /* case studies and Play pages keep the tabs, so the name and buttons make room */
+    body:not(.has-dock) .site-header .site-id-text { display: none; }
+    body:not(.has-dock) .site-header .site-actions { display: none; }
+    body:not(.has-dock) .site-header { grid-template-columns: auto minmax(0, 1fr); }
+    body:not(.has-dock) .site-header .site-nav { grid-column: 2; justify-self: end; }
+    .nav-tab { padding: 0 10px; font-size: 13px; }
+    .nav-resume { padding: 0 8px; font-size: 13px; }
+    .nav-cta { padding: 0 12px 0 10px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+    body.has-dock .nav-resume { display: none; }
+}
+
+/* the little status dots are circles, not squircles */
+.nav-cta i, .live-dot i, .live-dot i::after, .card-building i { corner-shape: round; }

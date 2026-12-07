@@ -40,22 +40,27 @@
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
             <div class="site-id-text">
                 <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="./#play">Play</a>
-            <a href="./#about">About</a>
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <span class="site-clock"><time data-clock>--:--</time></span>
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
         </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
 
     <div class="shell">
 
         <aside class="side case-side" aria-label="Case study navigation">
             <div class="case-bar">
-                <a class="back-link" href="./" aria-label="Back to home"><span>Back to home</span></a>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Waave</span></nav>
             </div>
             <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
                 <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
@@ -74,6 +79,7 @@
                     <li><a href="#flow">Journey &amp; flow</a></li>
                     <li><a href="#design">The app</a></li>
                     <li><a href="#results">Results</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
                 </ul>
             </nav>
         </aside>
@@ -437,9 +443,18 @@
                 </div>
             </section>
 
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Test with real payments, not a demo</b>The numbers come from testing and post-demo surveys. Next time I'd get a working build onto people's phones for a few weeks, to see if picking a category as you pay holds up in real life.</li>
+                    <li><b>Measure the habit, not the first go</b>The brief was about sticking with it, but testing showed first use. I'd track how many people are still categorising in week three.</li>
+                </ul>
+            </section>
+
             <nav class="case-pager" aria-label="More case studies">
-                <a class="prev-case" href="./" rel="prev"><small>Back to</small><span>All projects</span></a>
-                <a class="next-case" href="thee.html" rel="next"><small>Next case study</small><span>Thee</span></a>
+                <a class="prev-case" href="thee.html" rel="prev"><small>Previous case study</small><span>Thee</span></a>
+                <a class="next-case" href="case3.html" rel="next"><small>Next case study</small><span>Research process</span></a>
             </nav>
 
         </main>

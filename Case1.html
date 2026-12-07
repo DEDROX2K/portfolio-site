@@ -36,27 +36,33 @@
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
             <div class="site-id-text">
                 <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="./#play">Play</a>
-            <a href="./#about">About</a>
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <span class="site-clock"><time data-clock>--:--</time></span>
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
         </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
 
     <div class="shell">
 
         <aside class="side case-side" aria-label="Case study navigation">
             <div class="case-bar">
-                <a class="back-link" href="./" aria-label="Back to home"><span>Back to home</span></a>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Clear Breath</span></nav>
             </div>
             <nav aria-label="On this page">
                 <ul class="toc">
                     <li><a href="#overview">Overview</a></li>
                     <li><a href="#work">The work</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
                 </ul>
             </nav>
         </aside>
@@ -104,9 +110,17 @@
 
             </section>
 
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Test the three-step log with people quitting</b>The 3-step flow is quicker on paper. I'd put it in front of people trying to quit for a week, to see whether faster logging keeps them logging.</li>
+                </ul>
+            </section>
+
             <nav class="case-pager" aria-label="More case studies">
                 <a class="prev-case" href="carerelay.html" rel="prev"><small>Previous case study</small><span>CareRelay</span></a>
-                <a class="next-case" href="Case2.html" rel="next"><small>Next case study</small><span>Air Buddy</span></a>
+                <a class="next-case" href="./#work" rel="next"><small>Back to</small><span>All projects</span></a>
             </nav>
 
         </main>

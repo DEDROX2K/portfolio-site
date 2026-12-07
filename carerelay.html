@@ -39,22 +39,27 @@
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
             <div class="site-id-text">
                 <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="./#play">Play</a>
-            <a href="./#about">About</a>
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <span class="site-clock"><time data-clock>--:--</time></span>
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
         </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
 
     <div class="shell">
 
         <aside class="side case-side" aria-label="Case study navigation">
             <div class="case-bar">
-                <a class="back-link" href="./" aria-label="Back to home"><span>Back to home</span></a>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">CareRelay</span></nav>
             </div>
             <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
                 <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
@@ -72,6 +77,7 @@
                     <li><a href="#scope">The first version</a></li>
                     <li><a href="#outcome">Where it landed</a></li>
                     <li><a href="#learnings">What I learned</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
                 </ul>
             </nav>
         </aside>
@@ -292,6 +298,26 @@
                     </div>
                 </div>
 
+                <p style="margin-top:48px">Here are the two layouts side by side. Drag across to go from the dense grid to the alert-first layout.</p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/carerelay-variant-a.png" width="2400" height="1600" alt="Variant A: twelve patient cards in a grid, each listing heart rate, oxygen, blood pressure, temperature and breathing rate in the same grey text, so K. Brown's heart rate of 118 doesn't stand out" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/carerelay-variant-b.png" width="2400" height="1600" alt="Variant B: a red banner across the top reads K. Brown, heart rate 118, above his 110 limit, with an Acknowledge button. The other eleven patients sit below in a calm list marked all normal" loading="lazy" decoding="async"></div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">A · Dense grid</span>
+                        <span class="cs-tag is-r">B · Alert first</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare variant A and variant B. Slide right to see more of variant A.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">A</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">B</button>
+                        </div>
+                        <span class="cs-hint">Drag to compare</span>
+                    </div>
+                </div>
+
                 <p class="cs-rule-tag">I went with alerts first: one loud thing, everything else calm</p>
             </section>
 
@@ -337,8 +363,17 @@
                 </ul>
             </section>
 
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Test the layout with nurses on shift</b>The spot test shows alerts-first is quicker to read. I'd run it with nurses during a real shift before the layout was locked, not only in a demo.</li>
+                    <li><b>Agree how we'll measure success</b>The client took on the recommendations. I'd also agree a number up front, like time to acknowledge an alert, so the first version can prove itself.</li>
+                </ul>
+            </section>
+
             <nav class="case-pager" aria-label="More case studies">
-                <a class="prev-case" href="case3.html" rel="prev"><small>Previous case study</small><span>Research phase</span></a>
+                <a class="prev-case" href="case3.html" rel="prev"><small>Previous case study</small><span>Research process</span></a>
                 <a class="next-case" href="Case1.html" rel="next"><small>Next case study</small><span>Clear Breath</span></a>
             </nav>
 

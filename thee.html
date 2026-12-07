@@ -39,22 +39,27 @@
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
             <div class="site-id-text">
                 <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="./#play">Play</a>
-            <a href="./#about">About</a>
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <span class="site-clock"><time data-clock>--:--</time></span>
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
         </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
 
     <div class="shell">
 
         <aside class="side case-side" aria-label="Case study navigation">
             <div class="case-bar">
-                <a class="back-link" href="./" aria-label="Back to home"><span>Back to home</span></a>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Thee</span></nav>
             </div>
             <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
                 <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
@@ -73,6 +78,7 @@
                     <li><a href="#failures">When it fails</a></li>
                     <li><a href="#versions">How it evolved</a></li>
                     <li><a href="#next">What's next</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
                 </ul>
             </nav>
         </aside>
@@ -248,9 +254,18 @@
                 </div>
             </section>
 
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Pick the model for the hardware first</b>I built around a 9B model that doesn't fit my 4 GB graphics card, and speed became the biggest limit. I'd start with a model that fits in video memory and move up once the canvas felt right.</li>
+                    <li><b>Write tests as I go</b>Everything was tested by hand against the real model. Automated tests from the start would have made each new version less risky to ship.</li>
+                </ul>
+            </section>
+
             <nav class="case-pager" aria-label="More case studies">
-                <a class="prev-case" href="./" rel="prev"><small>Back to</small><span>All projects</span></a>
-                <a class="next-case" href="case3.html" rel="next"><small>Next case study</small><span>Research process</span></a>
+                <a class="prev-case" href="./#work" rel="prev"><small>Back to</small><span>All projects</span></a>
+                <a class="next-case" href="waave.html" rel="next"><small>Next case study</small><span>Waave</span></a>
             </nav>
 
         </main>

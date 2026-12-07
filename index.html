@@ -68,19 +68,38 @@
             <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
             <div class="site-id-text">
                 <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
             </div>
         </div>
         <nav class="site-nav" aria-label="Main">
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <!-- <p class="header-status" data-status>It's late in London, so I'm probably prototyping, testing, or figuring something out.</p> -->
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
         </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
 
     <div class="shell is-solo" id="work">
         <main>
-            <section class="section-hero">
+            <section class="section-hero work-hero">
                 <h2 class="section-title">Projects</h2>
+                <div class="work-controls">
+                    <div class="filter" data-filter role="group" aria-label="Filter projects">
+                        <span class="filter-thumb" aria-hidden="true"></span>
+                        <button type="button" data-value="built" aria-pressed="true">Live apps</button>
+                        <button type="button" data-value="case">UX case studies</button>
+                    </div>
+                    <div class="filter cols-toggle" data-cols role="group" aria-label="Columns">
+                        <span class="filter-thumb" aria-hidden="true"></span>
+                        <button type="button" data-value="3" aria-pressed="false" aria-label="3 columns" title="3 columns"><svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><rect x="0" y="0" width="4.67" height="14" rx="1"/><rect x="6.67" y="0" width="4.67" height="14" rx="1"/><rect x="13.33" y="0" width="4.67" height="14" rx="1"/></svg></button>
+                        <button type="button" data-value="2" aria-pressed="true" aria-label="2 columns" title="2 columns"><svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><rect x="0" y="0" width="8" height="14" rx="1"/><rect x="10" y="0" width="8" height="14" rx="1"/></svg></button>
+                    </div>
+                </div>
                 <!-- <p class="section-intro">
                     Things I've shipped, and the thinking behind them. Start with <strong>what's live right now,</strong>
                     then the case studies walk through <strong>the research, the decisions I made,</strong>
@@ -89,7 +108,17 @@
             </section>
 
             <ul class="project-grid">
-                <li data-category="built">
+                <li data-category="built" data-pinned class="is-building">
+                    <a class="card" href="thee.html">
+                        <div class="card-media">
+                            <span class="card-building"><i aria-hidden="true"></i>Currently building</span>
+                            <img src="images/Thee%20cover.png" alt="A grey canvas card with the Tamil word எழுது (write) in white" width="1600" height="1200" loading="eager" decoding="async">
+                            <ul class="tags"><li>Personal project</li><li>Local AI</li><li>Prototype</li></ul>
+                        </div>
+                        <div class="card-info"><h3 class="card-name">Thee</h3><p class="card-desc">A thinking canvas for a model running on my own PC</p><p class="card-progress"><span>v0.2 works end to end. Now: a smaller model so all six lenses come back faster.</span><time datetime="2026-12-04">Updated 4 Dec 2026</time></p></div>
+                    </a>
+                </li>
+                <li data-category="built" data-live="https://airpaste.co.uk/">
                     <a class="card" href="https://airpaste.co.uk/" target="_blank" rel="noopener">
                         <div class="card-media">
                             <img src="images/proj-1.png" alt="AirPaste canvas with pinned images, notes and links" width="437" height="437" loading="eager" decoding="async">
@@ -105,19 +134,10 @@
                             <img src="images/case/waave/hero.webp" alt="Waave's dashboard on desktop and phone" width="1600" height="1200" loading="eager" decoding="async">
                             <ul class="tags"><li>Fintech</li><li>Mobile app</li><li>UX design</li></ul>
                         </div>
-                        <div class="card-info"><h3 class="card-name">Waave</h3><p class="card-desc">An all-in-one finance app for payments, budgeting and expense tracking</p></div>
+                        <div class="card-info"><h3 class="card-name">Waave</h3><p class="card-desc">An all-in-one finance app for payments, budgeting and expense tracking</p><p class="card-result">85% categorised their spending with no help in testing</p></div>
                     </a>
                 </li>
-                <li data-category="built">
-                    <a class="card" href="thee.html">
-                        <div class="card-media">
-                            <img src="images/Thee%20cover.png" alt="A grey canvas card with the Tamil word எழுது (write) in white" width="1600" height="1200" loading="eager" decoding="async">
-                            <ul class="tags"><li>Personal project</li><li>Local AI</li><li>Prototype</li></ul>
-                        </div>
-                        <div class="card-info"><h3 class="card-name">Thee</h3><p class="card-desc">A thinking canvas for a model running on my own PC</p></div>
-                    </a>
-                </li>
-                <li data-category="built">
+                <li data-category="built" data-live="https://www.listenr.in/">
                     <a class="card" href="https://www.listenr.in/" target="_blank" rel="noopener">
                         <div class="card-media">
                             <img src="images/proj-2.png" alt="Listenr website homepage" width="437" height="437" loading="eager" decoding="async">
@@ -163,7 +183,7 @@
                             <img src="images/CareRelay%20cover.png" width="1600" height="1200" alt="CareRelay: the nurse dashboard with an SOS on a phone" loading="eager" decoding="async">
                             <ul class="tags"><li>Healthcare</li><li>IoT</li><li>Dashboard</li></ul>
                         </div>
-                        <div class="card-info"><h3 class="card-name">CareRelay</h3><p class="card-desc">Designing an alert system where eight seconds matter</p></div>
+                        <div class="card-info"><h3 class="card-name">CareRelay</h3><p class="card-desc">Designing an alert system where eight seconds matter</p><p class="card-result">The client built v1 around my alerts-first layout</p></div>
                     </a>
                 </li>
                 <li data-category="case">
@@ -173,7 +193,7 @@
                             <div class="ribbon"><span>Older case study</span></div>
                             <ul class="tags"><li>Health</li><li>Mobile app</li><li>CBT</li></ul>
                         </div>
-                        <div class="card-info"><h3 class="card-name">Clear Breath</h3><p class="card-desc">Logging a cigarette in 3 steps instead of 7</p></div>
+                        <div class="card-info"><h3 class="card-name">Clear Breath</h3><p class="card-desc">Logging a cigarette in 3 steps instead of 7</p><p class="card-result">About 3× quicker to log than competing apps</p></div>
                     </a>
                 </li>
                 <!-- <li data-category="case">
@@ -269,6 +289,45 @@
                 </dl>
             </section>
     
+            <section class="about-section" id="numbers">
+                <h2 class="about-heading">In numbers</h2>
+                <dl class="about-numbers">
+                    <div><dt>4+ yrs</dt><dd>of experience in agency work</dd></div>
+                    <div><dt>2</dt><dd>apps live right now: AirPaste and Listenr</dd></div>
+                    <div><dt>85%</dt><dd>of Waave testers categorised spending with no help</dd></div>
+                    <div><dt>7 → 3</dt><dd>steps to log a cigarette in Clear Breath</dd></div>
+                </dl>
+            </section>
+
+            <!-- DRAFT: Claude picked these from the site (Thee uses LM Studio, Cozy Rally is Unity WebGL). Check the list is right. -->
+            <section class="about-section" id="tools">
+                <h2 class="about-heading">Tools I build with</h2>
+                <ul class="about-tools">
+                    <li>Figma</li>
+                    <li>Unity</li>
+                    <li>LM Studio &amp; local LLMs</li>
+                    <li>ComfyUI</li>
+                    <li>HTML, CSS &amp; JavaScript</li>
+                    <li>Claude Code</li>
+                </ul>
+            </section>
+
+            <!-- Testimonials: hidden on the live site until filled in (data-draft only shows on localhost).
+                 Replace the brackets with real quotes, then delete data-draft. -->
+            <section class="about-section" id="kind-words" data-draft>
+                <h2 class="about-heading">What people say</h2>
+                <ul class="about-quotes">
+                    <li>
+                        <blockquote><p>[A one or two line quote from someone you worked with at Aircards.]</p></blockquote>
+                        <p class="quote-by"><b>[Name]</b>[Role, Aircards]</p>
+                    </li>
+                    <li>
+                        <blockquote><p>[A one or two line quote from a client or founder, e.g. CareRelay or Opendatabay.]</p></blockquote>
+                        <p class="quote-by"><b>[Name]</b>[Role, Company]</p>
+                    </li>
+                </ul>
+            </section>
+
             <!-- Logo strip: replace with the logos you want to show (one wide image, black on transparent). -->
             <section class="about-section">
                 <h2 class="about-heading">Brands I've designed for</h2>

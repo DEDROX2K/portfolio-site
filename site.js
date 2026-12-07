@@ -95,6 +95,17 @@
         return "so I'm probably still up with one more tab open.";
     }
 
+    // the header's version: a couple of words after "12:20 in London"
+    function shortActivity(h) {
+        if (h < 7) return "asleep";
+        if (h < 9) return "first coffee";
+        if (h < 13) return "prototyping";
+        if (h < 14) return "at lunch";
+        if (h < 18) return "deep in a build";
+        if (h < 22) return "on a side project";
+        return "still up";
+    }
+
     function tick() {
         var p = londonParts();
         document.querySelectorAll("[data-clock]").forEach(function (el) {
@@ -103,6 +114,9 @@
         });
         document.querySelectorAll("[data-status]").forEach(function (el) {
             el.textContent = "It's " + p.str + " in London, " + activity(p.hour);
+        });
+        document.querySelectorAll("[data-activity]").forEach(function (el) {
+            el.textContent = shortActivity(p.hour);
         });
     }
     tick();
@@ -128,7 +142,7 @@
             moveThumb(btn);
             var shown = 0;
             cards.forEach(function (card) {
-                var match = value === "all" || card.getAttribute("data-category") === value;
+                var match = value === "all" || card.hasAttribute("data-pinned") || card.getAttribute("data-category") === value;
                 card.hidden = !match;
                 card.classList.remove("is-entering");
                 if (match) {
@@ -168,6 +182,60 @@
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(function () { moveThumb(filter.querySelector('[aria-pressed="true"]')); });
         }
+    }
+
+    /* ---------- Drafts: [data-draft] blocks only show while previewing locally ---------- */
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.documentElement.classList.add("is-local");
+
+    /* ---------- Live status dots: ping each live app, show a pulse if it answers ----------
+       no-cors gives an opaque response, so this only proves the site is reachable, which is
+       all the dot claims. A network error or a 6s timeout leaves the dot off. */
+    document.querySelectorAll("[data-live]").forEach(function (card) {
+        var name = card.querySelector(".card-name");
+        if (!name || !window.fetch) return;
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+        fetch(card.getAttribute("data-live"), { mode: "no-cors", cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+            .then(function () {
+                var dot = document.createElement("span");
+                dot.className = "live-dot";
+                dot.innerHTML = '<i aria-hidden="true"></i>Live';
+                dot.title = "Up right now";
+                name.appendChild(dot);
+            })
+            .catch(function () { })
+            .then(function () { clearTimeout(timer); });
+    });
+
+    /* ---------- Project grid: 3 / 2 column toggle ---------- */
+    var colsToggle = document.querySelector("[data-cols]");
+    var workGrid = document.querySelector("#work .project-grid");
+    if (colsToggle && workGrid) {
+        var colBtns = Array.prototype.slice.call(colsToggle.querySelectorAll("button"));
+        var colThumb = colsToggle.querySelector(".filter-thumb");
+        var moveColThumb = function () {
+            var btn = colsToggle.querySelector('[aria-pressed="true"]');
+            if (!colThumb || !btn) return;
+            colThumb.style.width = btn.offsetWidth + "px";
+            colThumb.style.transform = "translateX(" + btn.offsetLeft + "px)";
+        };
+        var setCols = function (value, user) {
+            colBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-value") === value ? "true" : "false"); });
+            workGrid.classList.toggle("is-3col", value === "3");
+            moveColThumb();
+            if (user) {
+                try { localStorage.setItem("workCols", value); } catch (e) { }
+                track("Work columns", { columns: value });
+            }
+        };
+        colBtns.forEach(function (b) { b.addEventListener("click", function () { setCols(b.getAttribute("data-value"), true); }); });
+        var savedCols = "2";
+        try { savedCols = localStorage.getItem("workCols") === "3" ? "3" : "2"; } catch (e) { }
+        if (colThumb) colThumb.style.transition = "none";
+        setCols(savedCols, false);
+        requestAnimationFrame(function () { if (colThumb) colThumb.style.transition = ""; });
+        window.addEventListener("resize", moveColThumb);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveColThumb);
     }
 
     /* ---------- Case-study TOC: highlight the section in view ---------- */
@@ -725,27 +793,42 @@
     });
 
 
-    /* ---------- Header: hide on scroll down, show on scroll up ---------- */
+    /* ---------- Header: a floating bar ----------
+       It stays put. Once it has stuck to the top it compacts (.is-compact, frosted
+       with a shadow). On case studies it also swaps the tabs for the case study's
+       name once the title has scrolled away, and a hairline along its bottom edge
+       shows how far through you are. */
     (function () {
         var header = document.querySelector(".site-header");
         if (!header) return;
-        var lastY = window.scrollY;
+        var title = document.querySelector(".case-title, .lab-title");
+        var body = document.querySelector(".case-body");
+        var slot = header.querySelector(".nav-title");
+        var bar = header.querySelector(".nav-progress");
+        if (slot && title) slot.textContent = title.textContent;
+        if (!body && bar) bar.remove();
+        var queued = false;
         function update() {
+            queued = false;
             var y = Math.max(0, window.scrollY);
-            var dy = y - lastY;
-            if (Math.abs(dy) < 6) return; // ignore tiny jitters
-            // on the home page the header sits under the full-screen intro, so it
-            // only starts hiding once it has actually stuck to the top
+            // on the home page the header sits under the full-screen intro
             var intro = document.querySelector(".intro");
             var fade = document.querySelector(".intro-fade");
             var start = intro ? intro.offsetHeight + (fade ? fade.offsetHeight : 0) : 0;
-            var hide = dy > 0 && y > start + header.offsetHeight;
-            header.classList.toggle("is-hidden", hide);
-            // the sticky side panel rises with the header (site.css: .header-hidden)
-            document.documentElement.classList.toggle("header-hidden", hide);
-            lastY = y;
+            header.classList.toggle("is-compact", intro ? y >= start - 2 : y > 8);
+            if (title && slot) header.classList.toggle("show-title", title.getBoundingClientRect().bottom < header.offsetHeight);
+            if (body && bar) {
+                var top = body.getBoundingClientRect().top + y;
+                var span = body.offsetHeight - window.innerHeight;
+                var p = span > 0 ? Math.min(1, Math.max(0, (y - top + window.innerHeight * .15) / span)) : 1;
+                bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+            }
         }
-        window.addEventListener("scroll", update, { passive: true });
+        function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+        document.addEventListener("readmode", queue);
+        update();
     })();
 
     /* ---------- Collapsible left panel: retired, the panel always shows ---------- */
@@ -2244,6 +2327,24 @@
             }
         });
 
+        // the same three tabs sit in the floating top bar on every page
+        var navTabs = Array.prototype.slice.call(document.querySelectorAll(".nav-tab"));
+        function markTabs(id) {
+            navTabs.forEach(function (a) {
+                if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "page");
+                else a.removeAttribute("aria-current");
+            });
+        }
+        markTabs(isCase && !/^play/.test(path) ? "cases" : current);
+        navTabs.forEach(function (a) {
+            a.addEventListener("click", function (e) {
+                if (!onHome || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                var id = a.getAttribute("data-nav");
+                go(TABS.filter(function (t) { return t.id === id; })[0]);
+            });
+        });
+
         var dock = null, hintTimer = 0;
         function dismissHint() {
             if (!dock || !dock.classList.contains("is-hint")) return;
@@ -2287,6 +2388,7 @@
                 });
                 if (now === current) return;
                 current = now;
+                markTabs(now);
                 Array.prototype.forEach.call(dock.querySelectorAll(".dock-item"), function (a) {
                     if (a.getAttribute("data-dock") === now) a.setAttribute("aria-current", "page");
                     else a.removeAttribute("aria-current");
