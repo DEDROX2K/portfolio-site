@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Highlighter extension: test page</title>
+    <!-- Runs the extension's content script on a plain page, with chrome.storage
+         faked over localStorage, so it can be tried without installing anything.
+         Add ?dark to the address to test a dark page. -->
+    <script>
+        (function () {
+            var listeners = [];
+            function read() { try { return JSON.parse(localStorage.getItem("rph-dev") || "{}"); } catch (e) { return {}; } }
+            function write(o) { localStorage.setItem("rph-dev", JSON.stringify(o)); }
+            window.chrome = {
+                storage: {
+                    local: {
+                        get: function (keys, cb) {
+                            var all = read(), out = {};
+                            [].concat(keys).forEach(function (k) { if (k in all) out[k] = all[k]; });
+                            setTimeout(function () { cb(out); }, 0);
+                        },
+                        set: function (obj) {
+                            var all = read(), ch = {};
+                            Object.keys(obj).forEach(function (k) { ch[k] = { oldValue: all[k], newValue: obj[k] }; all[k] = obj[k]; });
+                            write(all);
+                            listeners.forEach(function (fn) { fn(ch, "local"); });
+                        },
+                        remove: function (k) {
+                            var all = read(), ch = {};
+                            ch[k] = { oldValue: all[k] };
+                            delete all[k];
+                            write(all);
+                            listeners.forEach(function (fn) { fn(ch, "local"); });
+                        }
+                    },
+                    onChanged: { addListener: function (fn) { listeners.push(fn); } }
+                },
+                runtime: { onMessage: { addListener: function () { } } }
+            };
+            if (/[?&]dark\b/.test(location.search)) document.documentElement.className = "is-dark-test";
+        })();
+    </script>
+    <link rel="stylesheet" href="../content.css">
+    <style>
+        body { max-width: 680px; margin: 64px auto; padding: 0 24px; background: #fbfbf8; color: #222; font: 18px/1.65 Georgia, serif; }
+        .is-dark-test body { background: #18181b; color: #e4e4e7; }
+        h1 { font: 600 32px/1.2 system-ui, sans-serif; letter-spacing: -.02em; }
+        aside { padding: 16px 20px; border-radius: 12px; background: rgba(127, 127, 127, .12); font: 15px/1.5 system-ui, sans-serif; }
+        /* a site that styles <mark> itself, to check ours still wins */
+        mark { background: red; padding: 4px; border-radius: 20px; }
+        textarea { width: 100%; height: 80px; font: inherit; }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+    <h1>A page to try the Highlighter on</h1>
+    <aside>Select any text. You should get two blue handles and a glass menu with Copy and Highlight.
+        Click a highlight to recolour or remove it. Reload: highlights stay. <a href="?dark">Dark page</a> · <a href="./">Light page</a></aside>
+
+    <p>Most reading on a computer still treats text as something you scroll past. On a phone, though, a long press gives you
+        <em>handles</em> you can drag, a small menu that floats above your selection, and a highlighter that feels like it belongs to the page.
+        This extension brings that to the desktop.</p>
+
+    <p>Every highlight gets its own random seed, so the marker stroke is never drawn the same way twice: the edges wobble, the tips are
+        cut at slightly different angles, and there's a denser second pass where the nib went over the paper again. It spans
+        <strong>bold</strong>, <a href="#">links</a> and <code>inline code</code> without breaking into separate strokes.</p>
+
+    <p>This paragraph has a page-level <mark>mark element</mark> styled red with rounded corners, to check that the extension's
+        highlights aren't restyled by a site's own CSS.</p>
+
+    <p>Text fields keep their normal selection, with no handles or menu:</p>
+    <textarea>Selecting in here should behave normally.</textarea>
+
+    <p>One more paragraph, long enough to scroll with a selection open, so you can check that the handles and menu follow the text
+        while the page moves. Lorem ipsum is skipped on purpose: real sentences make better test material, because you can see where a
+        word starts and ends and whether the stroke lines up with it.</p>
+    <div style="height: 60vh"></div>
+
+    <script src="../content.js"></script>
+</body>
+</html>

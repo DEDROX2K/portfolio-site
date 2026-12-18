@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Highlighter</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header>
+        <span class="mark" aria-hidden="true"></span>
+        <h1>Highlighter</h1>
+    </header>
+
+    <label class="row">
+        <span>On everywhere</span>
+        <input type="checkbox" id="enabled" role="switch">
+    </label>
+    <label class="row" id="site-row">
+        <span>On <b id="site">this site</b></span>
+        <input type="checkbox" id="site-on" role="switch">
+    </label>
+
+    <div class="page">
+        <p id="count">Select text on a page to start.</p>
+        <button type="button" id="clear" hidden>Clear this page</button>
+    </div>
+
+    <p class="hint">Select text, then pick Copy or Highlight. Click a highlight to change its colour or remove it.</p>
+
+    <script src="popup.js"></script>
+</body>
+</html>
