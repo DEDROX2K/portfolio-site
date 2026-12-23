@@ -1,0 +1,207 @@
+/* icons.css — the icon packs page (icons.html). Builds on site.css tokens. */
+
+.ic { min-width: 0; padding-bottom: 80px; }
+
+/* ---------- The two posters ---------- */
+.ic-posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.ic-posters figure { margin: 0; }
+.ic-posters img { width: 100%; height: auto; border-radius: var(--radius); transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+.ic-posters a:hover img { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, .14); }
+.ic-posters figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.ic-quiet { color: var(--muted); font-size: 14px; }
+.ic-quiet:hover { color: var(--ink); }
+
+/* ---------- One pack ---------- */
+.ic-pack { margin-top: 128px; padding-top: 40px; border-top: 1px solid var(--line); }
+.ic-pack[data-pack="pixel"] { --pack: #ff5a1f; --pack-ink: #140f0c; }
+.ic-pack[data-pack="cove"] { --pack: #1f1e26; --pack-ink: #f4f2ee; }
+
+.ic-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.ic-head > div { max-width: 560px; }
+.ic-head h2 { margin: 0 0 16px; font-size: clamp(40px, 4.5vw, 72px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+.ic-head p { margin: 0; font-size: 18px; color: var(--ink-2); text-wrap: pretty; }
+.ic-head .ic-num { margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+
+.ic-download {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 220px;
+    padding: 16px 24px;
+    border-radius: var(--r-lg);
+    background: var(--pack);
+    color: var(--pack-ink);
+    font-size: 17px;
+    font-weight: 500;
+    transition: transform var(--fast) var(--ease);
+}
+.ic-download:hover { transform: translateY(-2px); }
+.ic-download span { font-size: 13px; font-weight: 400; opacity: .75; }
+
+.ic-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; }
+.ic-specs div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.ic-specs dt { font-size: 13px; color: var(--muted); }
+.ic-specs dd { margin: 4px 0 0; font-size: clamp(18px, 2.2vw, 32px); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+.ic-pack h3 { margin: 56px 0 16px; font-size: 15px; font-weight: 500; }
+
+/* ---------- Animations ---------- */
+.ic-motion { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.ic-motion figure {
+    margin: 0;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    background: var(--pack);
+    color: var(--pack-ink);
+}
+.ic-motion svg { width: 46%; height: 46%; overflow: visible; }
+:root[data-motion="reduce"] .ic-motion svg * { animation: none !important; }
+
+/* ---------- Browse ---------- */
+.ic-browse-link { display: inline-block; margin-top: 24px; font-size: 16px; }
+.ic-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.ic-bar input {
+    flex: 1 1 220px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+.ic-switch { display: inline-flex; padding: 4px; border-radius: var(--radius); background: var(--surface); }
+.ic-switch[hidden] { display: none; }
+.ic-switch button,
+.ic-cats button,
+.ic-more,
+.ic-view button {
+    border: 0;
+    border-radius: var(--radius-ctl);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.ic-switch button { height: 36px; padding: 0 14px; font-variant-numeric: tabular-nums; }
+.ic-switch button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+
+.ic-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ic-cats button { height: 34px; padding: 0 12px; background: var(--surface); color: var(--ink-2); }
+.ic-cats button span { margin-left: 6px; color: var(--muted); font-size: 12px; }
+.ic-cats button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.ic-cats button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.ic-count { margin: 20px 0 12px; font-size: 13px; color: var(--muted); }
+
+.ic-grid { --s: 112px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--s) * 1.4), 100%), 1fr)); gap: 8px; }
+.ic-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: zoom-in;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.ic-grid button:hover { background: var(--pack); color: var(--pack-ink); }
+.ic-grid svg { flex-shrink: 1; width: var(--s); height: var(--s); max-width: 100%; }
+.ic-grid span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; opacity: .65; }
+.ic-grid.is-small span { display: none; }
+.ic-more { margin-top: 16px; width: 100%; height: 44px; background: var(--surface); color: var(--ink); }
+
+/* ---------- One icon, huge ---------- */
+.ic-view {
+    --pack: #ff5a1f;
+    --pack-ink: #140f0c;
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    border: 0;
+    border-radius: var(--r-2xl);
+    background: var(--card);
+    color: var(--ink);
+    text-align: center;
+}
+.ic-view[data-pack="cove"] { --pack: #1f1e26; --pack-ink: #f4f2ee; }
+.ic-view::backdrop { background: rgba(10, 10, 10, .7); }
+.ic-view-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; text-align: left; }
+.ic-view h2 { margin: 0; font-size: 24px; font-weight: 500; overflow-wrap: anywhere; }
+.ic-view-top p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.ic-view button { height: 40px; padding: 0 16px; background: var(--surface); color: var(--ink); }
+.ic-view button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.ic-stage {
+    --side: max(224px, min(672px, 100vw - 80px, 100vh - 300px));
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--side);
+    height: var(--side);
+    margin: 16px auto;
+    border-radius: var(--radius);
+    background: var(--pack);
+    color: var(--pack-ink);
+}
+.ic-stage svg { width: 75%; height: 75%; }
+/* the drawing grid: 7 squares for Pixel, 24 units for Cove, over the icon's own box */
+.ic-stage.has-guides::after {
+    content: "";
+    position: absolute;
+    inset: 12.5%;
+    background-image:
+        linear-gradient(to right, currentColor 1px, transparent 1px),
+        linear-gradient(to bottom, currentColor 1px, transparent 1px);
+    background-size: calc(100% / var(--cells)) calc(100% / var(--cells));
+    box-shadow: 1px 0 0 currentColor, 0 1px 0 currentColor;
+    opacity: .22;
+    pointer-events: none;
+}
+.ic-stage.is-sticker.has-guides::after { display: none; }
+.ic-scale { display: flex; justify-content: center; align-items: flex-end; gap: 24px; margin-bottom: 16px; }
+.ic-scale figure { margin: 0; }
+.ic-scale svg { display: block; margin: 0 auto; }
+.ic-scale figcaption { margin-top: 6px; font-size: 11px; color: var(--muted); }
+.ic-view-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.ic-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    z-index: 30;
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 14px;
+    translate: -50% 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fast) var(--ease), translate var(--fast) var(--ease);
+}
+.ic-toast.is-on { opacity: 1; translate: -50% 0; }
+
+@media (max-width: 900px) {
+    .ic-motion { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .ic-posters { grid-template-columns: minmax(0, 1fr); }
+    .ic-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ic-pack { margin-top: 80px; }
+    .ic-download { width: 100%; }
+}
+
+/* site.css turns every button into a pill with !important; these tiles are far too big for that */
+.ic .ic-grid button { border-radius: var(--radius) !important; }
+
+.ic-licence { max-width: 560px; margin: 96px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
